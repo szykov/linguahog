@@ -1,0 +1,35 @@
+{
+    "name": "@linguahog/extension",
+    "version": "0.0.0",
+    "private": true,
+    "license": "GPL-3.0-only",
+    "type": "module",
+    "scripts": {
+        "postinstall": "wxt prepare",
+        "dev": "wxt",
+        "build": "wxt build",
+        "typecheck": "tsc -p tsconfig.json --noEmit",
+        "lint": "eslint ."
+    },
+    "dependencies": {
+        "@linguahog/card": "workspace:*",
+        "@linguahog/core": "workspace:*"
+    },
+    "devDependencies": {
+        "@analogjs/vite-plugin-angular": "catalog:",
+        "@angular/build": "catalog:",
+        "@angular/compiler": "catalog:",
+        "@angular/compiler-cli": "catalog:",
+        "sass": "catalog:",
+        "typescript": "catalog:",
+        "vite": "catalog:",
+        "wxt": "catalog:"
+    },
+    "nx": {
+        "name": "extension",
+        "tags": [
+            "type:app",
+            "scope:extension"
+        ]
+    }
+}

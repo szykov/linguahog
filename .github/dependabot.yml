@@ -1,0 +1,36 @@
+version: 2
+updates:
+    - package-ecosystem: npm
+      directory: /
+      schedule:
+          interval: weekly
+      cooldown:
+          default-days: 7
+      ignore:
+          # Both must match the versions @angular/build pins. Update them by hand together with it.
+          # This also stops Dependabot's security updates for them, so act on their alerts by hand.
+          - dependency-name: vite
+          - dependency-name: sass
+          # Angular 22 does not support newer versions.
+          - dependency-name: typescript
+            versions: ['>=6.1']
+      groups:
+          angular:
+              patterns: ['@angular/*', '@angular-devkit/*', '@analogjs/*', typescript]
+          lint:
+              patterns: [eslint, lint-suite, prettier]
+          storybook:
+              patterns: [storybook, '@storybook/*']
+          vitest:
+              patterns: [vitest, '@vitest/*', playwright]
+          other:
+              patterns: ['*']
+    - package-ecosystem: github-actions
+      directory: /
+      schedule:
+          interval: weekly
+      cooldown:
+          default-days: 7
+      groups:
+          actions:
+              patterns: ['*']

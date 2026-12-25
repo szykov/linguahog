@@ -1,0 +1,12 @@
+{
+    "extends": "../../tsconfig.base.json",
+    "compilerOptions": {
+        // The Angular plugin always writes .d.ts files for content scripts. This path lands them in apps/extension/.wxt/dts.
+        "rootDir": "../..",
+        "declaration": true,
+        "declarationDir": "../../.wxt/dts"
+    },
+    "include": [".wxt/wxt.d.ts", "wxt.config.ts", "entrypoints/**/*.ts", "../../libs/*/src/**/*.ts"],
+    "exclude": ["../../libs/**/*.spec.ts", "../../libs/**/*.stories.ts"],
+    "angularCompilerOptions": { "strictTemplates": true, "strictInjectionParameters": true, "strictInputAccessModifiers": true }
+}

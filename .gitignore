@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.output/
+storybook-static/
+
+# Generated files and caches
+.wxt/
+.nx/
+.angular/
+
+# Test reports
+coverage/
+
+# Secrets: never commit these
+.env*
+
+# Logs and system files
+*.log
+.DS_Store

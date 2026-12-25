@@ -1,0 +1,20 @@
+{
+    "$schema": "./node_modules/nx/schemas/nx-schema.json",
+    "analytics": false,
+    "neverConnectToCloud": true,
+    "namedInputs": {
+        "default": [
+            "{projectRoot}/**/*",
+            "{workspaceRoot}/tsconfig.base.json",
+            "{workspaceRoot}/pnpm-lock.yaml",
+            { "runtime": "node --version" }
+        ],
+        "lintConfig": ["{workspaceRoot}/eslint.config.mjs", "{workspaceRoot}/.gitignore"]
+    },
+    "targetDefaults": {
+        "build": { "cache": true, "inputs": ["default", "^default"], "outputs": ["{projectRoot}/.output"] },
+        "test": { "cache": true, "inputs": ["default", "^default"] },
+        "typecheck": { "cache": true, "inputs": ["default", "^default"] },
+        "lint": { "cache": true, "inputs": ["default", "^default", "lintConfig"] }
+    }
+}

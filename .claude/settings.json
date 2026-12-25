@@ -1,0 +1,14 @@
+{
+    "extraKnownMarketplaces": {
+        "szykov": {
+            "source": {
+                "source": "github",
+                "repo": "szykov/claude-plugins"
+            }
+        }
+    },
+    "enabledPlugins": {
+        "git-flow@szykov": true,
+        "code-standards@szykov": true
+    }
+}

@@ -1,0 +1,8 @@
+<mat-card aria-label="Word card" role="dialog">
+    <mat-card-header>
+        <mat-card-title>{{ word() }}</mat-card-title>
+    </mat-card-header>
+    <mat-card-actions align="end">
+        <button matButton="filled" type="button" (click)="closed.emit()">Close</button>
+    </mat-card-actions>
+</mat-card>

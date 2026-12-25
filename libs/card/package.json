@@ -1,0 +1,49 @@
+{
+    "name": "@linguahog/card",
+    "version": "0.0.0",
+    "private": true,
+    "license": "GPL-3.0-only",
+    "type": "module",
+    "exports": "./src/index.ts",
+    "scripts": {
+        "storybook": "storybook dev -p 6006",
+        "test": "vitest run",
+        "typecheck": "ngc -p tsconfig.json --noEmit",
+        "lint": "eslint ."
+    },
+    "dependencies": {
+        "@angular/core": "catalog:",
+        "@angular/material": "catalog:",
+        "@angular/platform-browser": "catalog:"
+    },
+    "devDependencies": {
+        "@analogjs/vite-plugin-angular": "catalog:",
+        "@angular-devkit/architect": "catalog:",
+        "@angular-devkit/core": "catalog:",
+        "@angular/build": "catalog:",
+        "@angular/cdk": "catalog:",
+        "@angular/cli": "catalog:",
+        "@angular/common": "catalog:",
+        "@angular/compiler": "catalog:",
+        "@angular/compiler-cli": "catalog:",
+        "@angular/forms": "catalog:",
+        "@storybook/addon-a11y": "catalog:",
+        "@storybook/addon-vitest": "catalog:",
+        "@storybook/angular-vite": "catalog:",
+        "@vitest/browser-playwright": "catalog:",
+        "playwright": "catalog:",
+        "rxjs": "catalog:",
+        "sass": "catalog:",
+        "storybook": "catalog:",
+        "tslib": "catalog:",
+        "vite": "catalog:",
+        "vitest": "catalog:"
+    },
+    "nx": {
+        "name": "card",
+        "tags": [
+            "type:lib",
+            "scope:card"
+        ]
+    }
+}

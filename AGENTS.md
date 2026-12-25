@@ -1,0 +1,62 @@
+# LinguaHog
+
+Browser extension (WXT, Manifest V3, Chrome first) that shows a word card on any page. Keep it simple: add a project, dependency or setting only when something needs it now.
+
+## Layout
+
+- `apps/extension`: WXT. `background.ts` injects `card.content.ts` on a toolbar click.
+- `libs/card`: the word card, Angular and Material. Depends on no other project.
+- `libs/core`: plain TypeScript. No Angular, no other project; ESLint enforces it.
+
+Libraries are used as TypeScript source. They have no build step.
+
+## Commands
+
+- `pnpm check`: format, lint, types, tests and build. Run it before you call work done.
+- `pnpm format`: Prettier. Run it last, after any `eslint --fix`. That fix can also add or remove dependencies in `package.json`, so check the diff.
+- `pnpm nx test card`: one task in one project. All three have `lint` and `typecheck`; only `card` and `core` have `test`; only `extension` has `build`.
+- `pnpm storybook`: the card on its own, port 6006.
+- `pnpm dev`: the extension in a browser. Rebuilds on `.ts` changes only; restart it after `.html` or `.scss` changes.
+- `pnpm --filter @linguahog/card exec playwright install chromium`: needed once for the card tests.
+
+## The card runs on other people's pages
+
+- Nothing may leak into the page. `mount-word-card.ts` keeps Angular's styles in the shadow root and sets its own `APP_ID`; the `LeavesPageStylesAlone` story guards both. One empty `<style>` per click still reaches `<head>`: it comes from Angular CDK and is harmless.
+- No Material overlays (menu, dialog, select, tooltip): they render outside the shadow root. ESLint blocks them.
+- Sizes in px, not rem: rem follows the page's root font size. Override any new Material type token the card uses with `mat.theme-overrides`, in `word-card.component.scss`. It ignores misspelled names without an error.
+- No remote fonts, icons or scripts.
+- Permissions stay `activeTab` and `scripting`. Do not add host permissions, and keep `matches` empty: WXT turns it into host permissions.
+
+## Tests
+
+- Card: stories in `*.stories.ts`, run in Chromium by Vitest. Put assertions in `play`. Every story is also checked for accessibility; a violation fails the test.
+- Core: `*.spec.ts`, run in Node.
+- Nothing tests the toolbar click or the built extension. After changing `apps/extension` or `mount-word-card.ts`, load the build in Chrome and click.
+
+## Dependencies
+
+- Exact versions only, at least 7 days old. Shared ones go in the catalog in `pnpm-workspace.yaml`.
+- `vite` and `sass` must equal the versions `@angular/build` pins. Dependabot ignores both, security updates included, so update them by hand with Angular.
+- TypeScript stays below 6.1 until Angular supports newer.
+- Never weaken the supply-chain settings in `pnpm-workspace.yaml` to get an install through. Pick an older version instead.
+
+## CI
+
+- Pin every action to a full commit SHA with a version comment. Give each job only the permissions it needs.
+- No `pull_request_target`, and no dependency or Nx cache.
+
+## Lint
+
+- One root `eslint.config.mjs`, built on `lint-suite`. Fix the code rather than turn a rule off; if you must, say why in a comment.
+
+## Git
+
+- Branches: `<type>/<issue>/<slug>`, e.g. `feature/123/csv-export`. Types: feature, bugfix, hotfix, release, chore. `release` and `chore` may leave the issue out; for the others, ask for it.
+- Commits and PR titles: Conventional Commits. One concern per commit.
+- Claude Code: you must load the matching skill before you create or rename a branch (`git-flow:branch`), commit (`git-flow:commit`), or open or update a PR (`git-flow:pull-request`). If it is not installed, say so and follow the rules above.
+
+## Skills
+
+- `.claude/skills` is third-party text, pinned in `skills-lock.json`. Do not edit it by hand. Restore it with `skills install --frozen-lockfile`.
+- `angular-developer` assumes an Angular CLI app. There is none here: ignore its `ng` commands and use `pnpm check` where it says `ng build`. This file wins where the two disagree.
+- `code-standards:web-platform-guidance` (Claude Code plugin): load it, when installed, before work on rendering HTML strings, `postMessage` origins, dark mode, showing status with color, text truncation, copy buttons or enter/exit animations. For Angular itself use `angular-developer`. This file wins where they disagree.

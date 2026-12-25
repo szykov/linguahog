@@ -1,12 +1,16 @@
 {
     "extends": "../../tsconfig.base.json",
     "compilerOptions": {
-        // The Angular plugin always writes .d.ts files for content scripts. This path lands them in apps/extension/.wxt/dts.
-        "rootDir": "../..",
-        "declaration": true,
-        "declarationDir": "../../.wxt/dts"
+        // The Angular plugin always writes .d.ts files for content scripts.
+        "rootDir": "../..", // the repository root, because libs are compiled from source
+        "declaration": true, // write .d.ts files
+        "declarationDir": "../../.wxt/dts" // ends up as apps/extension/.wxt/dts
     },
     "include": [".wxt/wxt.d.ts", "wxt.config.ts", "entrypoints/**/*.ts", "../../libs/*/src/**/*.ts"],
     "exclude": ["../../libs/**/*.spec.ts", "../../libs/**/*.stories.ts"],
-    "angularCompilerOptions": { "strictTemplates": true, "strictInjectionParameters": true, "strictInputAccessModifiers": true }
+    "angularCompilerOptions": {
+        "strictTemplates": true, // full type checks in templates
+        "strictInjectionParameters": true, // every injected parameter needs a known type
+        "strictInputAccessModifiers": true // a template cannot set a private, protected or readonly input
+    }
 }

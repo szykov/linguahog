@@ -17,6 +17,12 @@ In Chrome, open `chrome://extensions`, turn on Developer mode, choose **Load unp
 
 Then select a word on any page and click the LinguaHog button in the toolbar.
 
+## Projects
+
+- [Extension](apps/extension): the browser extension itself
+- [Card](libs/card): the word card it shows
+- [Core](libs/core): language logic, without any UI
+
 ## More
 
 - [Contributing](CONTRIBUTING.md)

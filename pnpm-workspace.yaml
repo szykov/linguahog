@@ -11,7 +11,7 @@ minimumReleaseAgeExclude: # maintained by a friend; accepted risk
 trustPolicy: no-downgrade # fail if a release has weaker publishing evidence than earlier ones
 blockExoticSubdeps: true # no git or tarball dependencies of dependencies
 strictDepBuilds: true # an install script not listed in allowBuilds fails the install
-allowBuilds: # none are needed: each of these ships prebuilt binaries
+allowBuilds: # false = blocked on purpose; none are needed, each of these ships prebuilt binaries
     '@parcel/watcher': false
     esbuild: false
     lmdb: false

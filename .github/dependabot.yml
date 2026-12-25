@@ -1,11 +1,12 @@
 version: 2
 updates:
+    # npm registry packages. `npm` is also the right value for pnpm.
     - package-ecosystem: npm
       directory: /
       schedule:
           interval: weekly
       cooldown:
-          default-days: 7
+          default-days: 7 # same as minimumReleaseAge in pnpm-workspace.yaml
       ignore:
           # Both must match the versions @angular/build pins. Update them by hand together with it.
           # This also stops Dependabot's security updates for them, so act on their alerts by hand.
@@ -14,6 +15,7 @@ updates:
           # Angular 22 does not support newer versions.
           - dependency-name: typescript
             versions: ['>=6.1']
+      # One pull request per group. A package joins the first group that matches.
       groups:
           angular:
               patterns: ['@angular/*', '@angular-devkit/*', '@analogjs/*', typescript]
@@ -25,6 +27,7 @@ updates:
               patterns: [vitest, '@vitest/*', playwright]
           other:
               patterns: ['*']
+    # Actions used in .github/workflows.
     - package-ecosystem: github-actions
       directory: /
       schedule:

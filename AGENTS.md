@@ -17,7 +17,7 @@ Libraries are used as TypeScript source. They have no build step.
 - `pnpm nx test card`: one task in one project. All three have `lint` and `typecheck`; only `card` and `core` have `test`; only `extension` has `build`.
 - `pnpm storybook`: the card on its own, port 6006.
 - `pnpm dev`: the extension in a browser. Rebuilds on `.ts` changes only; restart it after `.html` or `.scss` changes.
-- `pnpm --filter @linguahog/card exec playwright install chromium`: needed once for the card tests.
+- `pnpm --filter @linguahog/card exec playwright install chromium`: needed for the card tests, once and again after each Playwright update.
 
 ## The card runs on other people's pages
 

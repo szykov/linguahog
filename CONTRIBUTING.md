@@ -6,7 +6,7 @@ Code contributions need a signed contributor licence agreement. Its text is not 
 
 ## Working on it
 
-After `pnpm install`, download the test browser once:
+After `pnpm install`, download the test browser. Do it again after a Playwright update:
 
 ```sh
 pnpm --filter @linguahog/card exec playwright install chromium

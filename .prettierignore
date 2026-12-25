@@ -1,4 +1,7 @@
-LICENSE
+# Generated files
 pnpm-lock.yaml
 skills-lock.json
+
+# Third-party text: keep it as it came
+LICENSE
 .claude/skills/

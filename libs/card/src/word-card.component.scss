@@ -1,0 +1,28 @@
+@use '@angular/material' as mat;
+
+:host {
+    // Stops inherited page styles (font, colour, line height) at the card's edge.
+    all: initial;
+    display: block;
+    color-scheme: light dark;
+
+    @include mat.theme(
+        (
+            color: mat.$green-palette,
+            typography: system-ui,
+            density: 0
+        )
+    );
+
+    // Material sizes text in rem, which follows the page's root font size. px keeps the card the same on every site.
+    // Material ignores a misspelled name here without an error.
+    @include mat.theme-overrides(
+        (
+            title-large-size: 22px,
+            title-large-line-height: 28px,
+            label-large-size: 14px,
+            label-large-line-height: 20px,
+            label-large-tracking: 0.1px
+        )
+    );
+}

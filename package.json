@@ -1,0 +1,28 @@
+{
+    "name": "linguahog",
+    "private": true,
+    "license": "GPL-3.0-only",
+    "type": "module",
+    "scripts": {
+        "dev": "nx dev extension",
+        "storybook": "nx storybook card",
+        "build": "nx run-many -t build",
+        "test": "nx run-many -t test",
+        "typecheck": "nx run-many -t typecheck",
+        "lint": "nx run-many -t lint",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "check": "pnpm format:check && nx run-many -t lint typecheck test build"
+    },
+    "devDependencies": {
+        "eslint": "10.17.0",
+        "lint-suite": "3.0.4",
+        "nx": "24.1.1",
+        "prettier": "3.10.3",
+        "typescript": "catalog:"
+    },
+    "engines": {
+        "node": ">=26.0.0"
+    },
+    "packageManager": "pnpm@12.30.1"
+}

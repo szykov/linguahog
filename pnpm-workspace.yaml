@@ -1,0 +1,50 @@
+packages:
+    - apps/*
+    - libs/*
+
+# Supply-chain protection. Some of these are pnpm defaults, written out so nobody has to guess.
+minimumReleaseAge: 10080 # 7 days, in minutes: most malicious releases are caught within hours
+minimumReleaseAgeStrict: true
+trustPolicy: no-downgrade # fail if a release has weaker publishing evidence than earlier ones
+blockExoticSubdeps: true # no git or tarball dependencies of dependencies
+strictDepBuilds: true # an install script not listed in allowBuilds fails the install
+allowBuilds: # none are needed: each of these ships prebuilt binaries
+    '@parcel/watcher': false
+    esbuild: false
+    lmdb: false
+    msgpackr-extract: false
+    nx: false
+
+# Fixed versions of vulnerable build-time dependencies. Remove each once `pnpm audit` stays clean without it.
+overrides:
+    domutils@3.2.2: 4.1.2 # through wxt
+    handlebars@4.7.9: 4.7.10 # through lint-suite
+
+# Exact versions, shared by every project. `vite` and `sass` must match the versions @angular/build pins.
+catalog:
+    '@analogjs/vite-plugin-angular': 3.2.0
+    '@angular-devkit/architect': 0.2203.2
+    '@angular-devkit/core': 22.3.2
+    '@angular/build': 22.3.2
+    '@angular/cdk': 22.3.4
+    '@angular/cli': 22.3.2
+    '@angular/common': 22.3.4
+    '@angular/compiler': 22.3.4
+    '@angular/compiler-cli': 22.3.4
+    '@angular/core': 22.3.4
+    '@angular/forms': 22.3.4
+    '@angular/material': 22.3.4
+    '@angular/platform-browser': 22.3.4
+    '@storybook/addon-a11y': 11.0.7
+    '@storybook/addon-vitest': 11.0.7
+    '@storybook/angular-vite': 11.0.7
+    '@vitest/browser-playwright': 5.1.2
+    playwright: 1.66.0
+    rxjs: 7.8.2
+    sass: 1.108.2
+    storybook: 11.0.7
+    tslib: 2.9.1
+    typescript: 6.0.3
+    vite: 8.3.8
+    vitest: 5.1.2
+    wxt: 0.21.5

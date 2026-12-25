@@ -1,17 +1,22 @@
 {
     "compilerOptions": {
-        "target": "ES2022",
-        "module": "ESNext",
-        "moduleResolution": "bundler",
-        "lib": ["ES2024", "DOM", "DOM.Iterable"],
-        "types": [],
-        "strict": true,
-        "noImplicitOverride": true,
-        "noImplicitReturns": true,
-        "noFallthroughCasesInSwitch": true,
-        "noPropertyAccessFromIndexSignature": true,
-        "noUncheckedIndexedAccess": true,
-        "isolatedModules": true,
-        "skipLibCheck": true
+        // Output and environment
+        "target": "ES2022", // JavaScript version to compile to
+        "module": "ESNext", // keep import and export as written
+        "moduleResolution": "bundler", // find imports the way Vite does
+        "lib": ["ES2024", "DOM", "DOM.Iterable"], // built-in APIs the code may use
+        "types": [], // no global types: a file imports what it uses
+
+        // Strictness
+        "strict": true, // the standard set of strict checks; the ones below are extra
+        "noImplicitOverride": true, // overriding a parent's member needs `override`
+        "noImplicitReturns": true, // every path of a function must return
+        "noFallthroughCasesInSwitch": true, // a case with code must end in break or return
+        "noPropertyAccessFromIndexSignature": true, // unknown keys need obj['key'], not obj.key
+        "noUncheckedIndexedAccess": true, // list[0] may be undefined
+
+        // Build
+        "isolatedModules": true, // each file must compile on its own, as the build tools do it
+        "skipLibCheck": true // do not check .d.ts files, mostly those of dependencies
     }
 }

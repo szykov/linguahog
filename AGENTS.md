@@ -35,7 +35,7 @@ Libraries are used as TypeScript source. They have no build step.
 
 ## Dependencies
 
-- Exact versions only, at least 7 days old (`lint-suite` is exempt). Shared ones go in the catalog in `pnpm-workspace.yaml`.
+- Exact versions only, at least 7 days old. Shared ones go in the catalog in `pnpm-workspace.yaml`.
 - `vite` and `sass` must equal the versions `@angular/build` pins. Dependabot ignores both, security updates included, so update them by hand with Angular.
 - TypeScript stays below 6.1 until Angular supports newer.
 - Never weaken the supply-chain settings in `pnpm-workspace.yaml` to get an install through. Pick an older version instead.

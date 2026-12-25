@@ -19,6 +19,8 @@ allowBuilds: # none are needed: each of these ships prebuilt binaries
 overrides:
     domutils@3.2.2: 4.1.2 # through wxt
     handlebars@4.7.9: 4.7.10 # through lint-suite
+    minimatch@11.0.8: 11.0.15 # through nx
+    postcss-selector-parser@7.1.6: 7.2.1 # through lint-suite
 
 # Exact versions, shared by every project. `vite` and `sass` must match the versions @angular/build pins.
 catalog:

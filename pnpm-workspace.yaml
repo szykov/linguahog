@@ -5,11 +5,9 @@ packages:
 # Supply-chain protection. Some of these are pnpm defaults, written out so nobody has to guess.
 minimumReleaseAge: 10080 # 7 days, in minutes: most malicious releases are caught within hours
 minimumReleaseAgeStrict: true
-minimumReleaseAgeExclude: # lint-suite 4.0.1 and its own packages, installed early. Remove after 27 December 2026.
-    - lint-suite@4.0.1
-    - '@lint-suite/*@1.0.1'
-    - '@lint-suite/*@2.0.1'
-    - '@lint-suite/stylelint-no-unused-classes@3.0.1'
+minimumReleaseAgeExclude: # maintained by a friend; accepted risk
+    - lint-suite
+    - '@lint-suite/*'
 trustPolicy: no-downgrade # fail if a release has weaker publishing evidence than earlier ones
 blockExoticSubdeps: true # no git or tarball dependencies of dependencies
 strictDepBuilds: true # an install script not listed in allowBuilds fails the install

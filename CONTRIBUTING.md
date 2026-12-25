@@ -29,5 +29,5 @@ claude plugin install code-standards@szykov --scope project
 ## Dependencies
 
 - Versions are exact. Shared ones are in the catalog in `pnpm-workspace.yaml`.
-- A release must be 7 days old before it can be installed.
+- A release must be 7 days old before it can be installed. Only `lint-suite` is exempt.
 - Install scripts are blocked. Allow one in `allowBuilds` only if something breaks without it, and say why.

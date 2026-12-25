@@ -5,6 +5,9 @@ packages:
 # Supply-chain protection. Some of these are pnpm defaults, written out so nobody has to guess.
 minimumReleaseAge: 10080 # 7 days, in minutes: most malicious releases are caught within hours
 minimumReleaseAgeStrict: true
+minimumReleaseAgeExclude: # maintained by a friend; accepted risk
+    - lint-suite
+    - '@lint-suite/*'
 trustPolicy: no-downgrade # fail if a release has weaker publishing evidence than earlier ones
 blockExoticSubdeps: true # no git or tarball dependencies of dependencies
 strictDepBuilds: true # an install script not listed in allowBuilds fails the install
@@ -18,9 +21,7 @@ allowBuilds: # none are needed: each of these ships prebuilt binaries
 # Fixed versions of vulnerable build-time dependencies. Remove each once `pnpm audit` stays clean without it.
 overrides:
     domutils@3.2.2: 4.1.2 # through wxt
-    handlebars@4.7.9: 4.7.10 # through lint-suite
     minimatch@11.0.8: 11.0.15 # through nx
-    postcss-selector-parser@7.1.6: 7.2.1 # through lint-suite
 
 # Exact versions, shared by every project. `vite` and `sass` must match the versions @angular/build pins.
 catalog:

@@ -2,7 +2,6 @@ import { MatButton } from '@angular/material/button';
 
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { expect } from 'storybook/test';
 
 const template = '<button matButton="filled" type="button">Look up</button>';
 
@@ -19,8 +18,4 @@ const meta: Meta<MatButton> = {
 
 export default meta;
 
-export const Filled: StoryObj<MatButton> = {
-    play: async ({ canvas }) => {
-        await expect(canvas.getByRole('button', { name: 'Look up' })).toBeVisible();
-    }
-};
+export const Filled: StoryObj<MatButton> = {};

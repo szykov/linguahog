@@ -31,7 +31,7 @@ Libraries are used as TypeScript source. They have no build step.
 ## Tests
 
 - Card: stories in `*.stories.ts`, run in Chromium by Vitest. Put assertions in `play`. Every story is also checked for accessibility; a violation fails the test.
-- Design system: the same, but every story runs twice, in light and in dark.
+- Design system: no component tests, so no `play` in component stories. Every story is still rendered and checked for accessibility, in light and in dark. Only the Palette and Colour stories have a `play`: it checks our token values.
 - Core: `*.spec.ts`, run in Node.
 - Nothing tests the toolbar click or the built extension. After changing `apps/extension` or `mount-word-card.ts`, load the build in Chrome and click.
 

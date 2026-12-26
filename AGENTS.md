@@ -51,7 +51,9 @@ Libraries are used as TypeScript source. They have no build step.
 
 ## Git
 
-- Branches: `<type>/<issue>/<slug>`, e.g. `feature/123/csv-export`. Types: feature, bugfix, hotfix, release, chore. `release` and `chore` may leave the issue out; for the others, ask for it.
+- Issues: planned work is in Linear, with IDs such as `LH-22`. Bug reports from outside come in as GitHub issues, with plain numbers.
+- Branches: `<type>/<issue>/<slug>`, e.g. `feature/LH-22/csv-export`. Types: feature, bugfix, hotfix, release, chore. `release` and `chore` may leave the issue out; for the others, ask for it.
+- Linear IDs are in capitals everywhere, branch names included: `Refs: LH-22` in commits, `Closes LH-22` in PRs. Never `#22`: that is a GitHub issue.
 - Commits and PR titles: Conventional Commits. One concern per commit.
 - Claude Code: you must load the matching skill before you create or rename a branch (`dev-flow:branch`), commit (`dev-flow:commit`), or open or update a PR (`dev-flow:pull-request`). If it is not installed, say so and follow the rules above.
 

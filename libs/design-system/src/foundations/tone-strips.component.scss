@@ -12,20 +12,20 @@
     @include foundation-theme;
 }
 
-.tone-strip {
+.tone-strips {
     display: grid;
     grid-template-columns: 112px minmax(0, 1fr);
     gap: lh.$spacing-16;
     align-items: center;
 }
 
-.tone-strip__title {
+.tone-strips__title {
     margin: 0;
     font: inherit;
     font-weight: 600;
 }
 
-.tone-strip__cells {
+.tone-strips__cells {
     display: flex;
     padding: 0;
     margin: 0;
@@ -35,7 +35,7 @@
     box-shadow: 0 0 0 1px var(--mat-sys-outline-variant);
 }
 
-.tone-strip__cell {
+.tone-strips__cell {
     display: grid;
     flex: 1 1 0;
     place-items: center;

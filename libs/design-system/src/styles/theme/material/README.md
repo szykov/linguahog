@@ -2,6 +2,8 @@
 
 Everything that changes Angular Material. We style it only through its own settings, called tokens, and never through its markup, which can change in any release.
 
+**Not built yet:** all of this comes with LH-25, the wrapper and its check of the names included. Until then, `.storybook/theme.scss` calls `mat.theme` and `mat.theme-overrides` directly, so check the names there yourself.
+
 | Place             | What it holds                                                              |
 | ----------------- | -------------------------------------------------------------------------- |
 | `_index.scss`     | Puts the theme and the components together, in that order                  |

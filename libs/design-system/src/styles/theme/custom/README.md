@@ -7,6 +7,8 @@ Our own classes for plain HTML, where Material has no component.
 | `_text.scss` | The look of `h1` to `h6`, and classes for the text styles we choose ourselves, such as `lh-text--body-large` |
 | `_link.scss` | `lh-link`, for a link in text                                                                                |
 
+`_link.scss` and `lh-link` don't exist yet: they come with LH-25.
+
 ```html
 <h2 class="lh-text--headline-medium">hyggelig</h2>
 <p>From <a class="lh-link" href="https://en.wiktionary.org">Wiktionary</a></p>

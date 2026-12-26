@@ -12,7 +12,7 @@ Empty for now. The first shared component adds the `package.json` and the rest o
 | Our icon component, `lh-icon`                                     | `libs/design-system`, see below         |
 | A component of ours that one project uses                         | That project, such as `libs/card`       |
 | Colours, text styles, the theme, stories of Material's components | `libs/design-system`                    |
-| Code without Angular                                              | `libs/core`                             |
+| Plain TypeScript that needs neither Angular nor the browser       | `libs/core`                             |
 | A Material component with other defaults                          | Nowhere: use Material's, with our theme |
 
 Start a component in the project that needs it. Move it here when a second one does.

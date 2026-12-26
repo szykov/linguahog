@@ -4,6 +4,8 @@ One file for each Material component that our design changes, named after it: `_
 
 `_index.scss` includes the mixin of every file here, and both themes include that.
 
+**Not built yet:** the folder is empty. `_index.scss` comes with LH-25, and the first component with LH-26.
+
 ## What a file looks like
 
 ```scss

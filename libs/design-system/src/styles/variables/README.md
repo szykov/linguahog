@@ -18,7 +18,7 @@ primary: light-dark(#46602f, #b5e386);
 ```
 
 - **Material's roles** reach components as `var(--mat-sys-primary)`.
-- **Our own colours,** which Material has no role for, reach them as `var(--lh-gold)`. Add one only if no role fits.
+- **Our own colours,** which Material has no role for, reach them as `var(--lh-gold)`. Add one only if no role fits. For now only Storybook has these variables. The word card gets them with `plain-theme`.
 - **Check the contrast yourself** when you change a value, in light and in dark. Material doesn't do it for values we set.
 - **The roles are values of their own,** not tones of the palette. Changing a tone in `primitives/` doesn't change them.
 

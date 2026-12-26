@@ -2,6 +2,8 @@
 
 Puts our values on Angular Material and on plain HTML. This is the only folder that decides how something looks on screen.
 
+**Not built yet:** `plain-theme`, `brand-theme` and the files of `material/` come with LH-25. Only `custom/_text.scss` exists. Until then, Storybook sets its own theme in `.storybook/theme.scss`.
+
 | Place         | What it holds                                                                                 |
 | ------------- | --------------------------------------------------------------------------------------------- |
 | `_index.scss` | The two themes, `plain-theme` and `brand-theme`. Each puts `material/` and `custom/` together |
@@ -19,7 +21,7 @@ Puts our values on Angular Material and on plain HTML. This is the only folder t
 | Big titles    | The computer's font                    | Literata      |
 | Include it on | `:host`                                | `html`        |
 
-Colours, corners and shadows are the same in both, and both have light and dark. A project includes one of them, once:
+Colours, corners and shadows are the same in both, and both have light and dark. A project will include one of them, once:
 
 ```scss
 @use '@linguahog/design-system/styles' as lh;

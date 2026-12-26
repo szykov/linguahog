@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 
-import { sassValues } from '../sass-values';
+import { sassValues } from '../../../docs/foundations/sass-values';
 import './typography.scss';
 
 type Mode = 'brand' | 'plain';

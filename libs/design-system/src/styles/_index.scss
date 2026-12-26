@@ -1,9 +1,9 @@
 // The only stylesheet other projects import: `@use '@linguahog/design-system/styles' as lh;`.
-@forward 'fonts/literata';
+@forward 'core/fonts/literata';
 @forward 'tokens/color' hide $own-colors;
 @forward 'tokens/corner';
 @forward 'tokens/motion';
 @forward 'tokens/palette';
 @forward 'tokens/shadow';
 @forward 'tokens/spacing';
-@forward 'tokens/typography' show $brand-text-styles, $plain-text-styles;
+@forward 'variables/typography' show $brand-text-styles, $plain-text-styles;

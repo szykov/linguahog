@@ -1,0 +1,10 @@
+// The font of the computer. Needs no file, so the word card can use it.
+$computer:
+    'Segoe UI',
+    system-ui,
+    -apple-system,
+    'Roboto',
+    sans-serif;
+
+// Big titles on pages. Needs the mixin `literata` for its files.
+$literata: 'Literata', 'Georgia', serif;

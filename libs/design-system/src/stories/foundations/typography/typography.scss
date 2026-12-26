@@ -1,6 +1,6 @@
 @use '@angular/material' as mat;
 @use '../../../styles' as lh;
-@use '../../../styles/components/text';
+@use '../../../styles/theme/custom/text';
 @include lh.literata;
 
 .typography-table {

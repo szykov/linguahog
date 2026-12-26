@@ -1,14 +1,7 @@
 @use 'sass:list';
 @use 'sass:map';
 @use 'sass:math';
-
-$computer-font:
-    'Segoe UI',
-    system-ui,
-    -apple-system,
-    'Roboto',
-    sans-serif;
-$literata-font: 'Literata', 'Georgia', serif;
+@use '../primitives/typeface';
 
 // Size, line height, letter spacing, weight. The first map is Literata in the brand set, the second is the computer's font in both sets.
 $literata-styles: (
@@ -85,10 +78,10 @@ $computer-font-styles: (
 // For `mat.theme-overrides`. Both set all 15 styles in full, so `mat.theme` needs no `typography`.
 
 // Plain, for the word card. px: rem would follow the root font size of the page the card is on.
-$plain-text-styles: -tokens(map.merge($literata-styles, $computer-font-styles), $computer-font, $in-rem: false);
+$plain-text-styles: -tokens(map.merge($literata-styles, $computer-font-styles), typeface.$computer, $in-rem: false);
 
 // Brand, for pages. rem: text follows the font size set in the browser. Needs `literata` for the font.
 $brand-text-styles: map.merge(
-    -tokens($literata-styles, $literata-font, $in-rem: true),
-    -tokens($computer-font-styles, $computer-font, $in-rem: true)
+    -tokens($literata-styles, typeface.$literata, $in-rem: true),
+    -tokens($computer-font-styles, typeface.$computer, $in-rem: true)
 );

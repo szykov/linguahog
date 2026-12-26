@@ -22,7 +22,7 @@ export default meta;
 
 type Story = StoryObj<IconComponent>;
 
-// A record, so the type check fails when a new icon is missing here. In the order of the canvas.
+// A record, so the type check fails when a new icon is missing here.
 const drawn: Record<IconName, true> = {
     play: true,
     save: true,

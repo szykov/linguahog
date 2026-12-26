@@ -12,24 +12,27 @@ Our icons, drawn with one thin line, in the colour of the text beside them. They
 <button matIconButton type="button" aria-label="Close"><lh-icon name="close" /></button>
 ```
 
-<Canvas of={IconStories.AllIcons} />
-
 ## When to use it
 
 - **Use it** for every icon, instead of Material's `mat-icon`.
 - **Don't use it** as the only sign of what something means. Put text beside it, or a name on the button around it.
-- **Word card:** yes.
 
 ## Settings
 
-- **`name`:** one of the icons above. Any other name fails the type check.
+- **`name`:** one of the icons below. Any other name fails the type check.
 - **`size`:** `16` inside chips, `20` beside text, `24` on its own. The default is `24`.
 
 It has no setting for colour: it takes the colour of its text. Screen readers always skip it, so an icon button needs an `aria-label`.
 
+## All icons
+
+Each `name`, with `size` at `16`, `20` and `24`.
+
+<Canvas of={IconStories.AllIcons} />
+
 ## In an icon button
 
-No extra attribute is needed.
+Put it in a `matIconButton`. No extra attribute is needed.
 
 <Canvas of={IconStories.InIconButtons} />
 
@@ -51,14 +54,18 @@ Add `matListItemIcon`.
 
 <Canvas of={IconStories.InListRows} />
 
-## Add an icon
+## On the word card
 
-1. Add its name to `common/icon.type.ts`.
-2. Copy its shapes from the canvas into `icon.component.html`, and add its name to `icon.stories.ts`. Until you do both, the type check fails.
+Yes. Its sizes are in px, so they stay the same on every page.
 
 ## Tokens we change
 
 None. In chips and list rows, Material's own tokens colour the icon, such as `list-item-leading-icon-color`.
+
+## Add an icon
+
+1. Add its name to `common/icon.type.ts`.
+2. Copy its shapes from the canvas into `icon.component.html`, and add its name to `icon.stories.ts`. Until you do both, the type check fails.
 
 ## Links
 

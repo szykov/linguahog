@@ -1,6 +1,6 @@
 # Design system
 
-Angular Material styled to match the LinguaHog canvas, plus our own parts, shown and tested in Storybook. Other projects use it as TypeScript and Sass source:
+Angular Material styled to match the LinguaHog canvas, shown and tested in Storybook. Other projects use it as TypeScript and Sass source:
 
 ```scss
 @use '@linguahog/design-system/styles' as lh;

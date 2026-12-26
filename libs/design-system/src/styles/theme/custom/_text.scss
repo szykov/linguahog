@@ -1,0 +1,65 @@
+/// Headings, and classes for the text styles we choose ourselves. Both themes include it.
+@mixin styles {
+    // `:where` makes the defaults weaker than any class, so Material's own headings, such as a dialog title, keep their look.
+    // The parent is in it too, because `:host` alone counts as much as a class.
+    :where(&) {
+        :where(h1, h2, h3, h4, h5, h6) {
+            margin: 0;
+        }
+
+        :where(h1) {
+            font: var(--mat-sys-display-small);
+            letter-spacing: var(--mat-sys-display-small-tracking);
+        }
+
+        :where(h2) {
+            font: var(--mat-sys-title-medium);
+            letter-spacing: var(--mat-sys-title-medium-tracking);
+        }
+
+        :where(h3, h4, h5, h6) {
+            font: var(--mat-sys-title-small);
+            letter-spacing: var(--mat-sys-title-small-tracking);
+        }
+
+        .lh-text--display-large {
+            font: var(--mat-sys-display-large);
+            letter-spacing: var(--mat-sys-display-large-tracking);
+        }
+
+        .lh-text--display-small {
+            font: var(--mat-sys-display-small);
+            letter-spacing: var(--mat-sys-display-small-tracking);
+        }
+
+        .lh-text--headline-medium {
+            font: var(--mat-sys-headline-medium);
+            letter-spacing: var(--mat-sys-headline-medium-tracking);
+        }
+
+        .lh-text--title-medium {
+            font: var(--mat-sys-title-medium);
+            letter-spacing: var(--mat-sys-title-medium-tracking);
+        }
+
+        .lh-text--title-small {
+            font: var(--mat-sys-title-small);
+            letter-spacing: var(--mat-sys-title-small-tracking);
+        }
+
+        .lh-text--body-large {
+            font: var(--mat-sys-body-large);
+            letter-spacing: var(--mat-sys-body-large-tracking);
+        }
+
+        .lh-text--body-medium {
+            font: var(--mat-sys-body-medium);
+            letter-spacing: var(--mat-sys-body-medium-tracking);
+        }
+
+        .lh-text--label-large {
+            font: var(--mat-sys-label-large);
+            letter-spacing: var(--mat-sys-label-large-tracking);
+        }
+    }
+}

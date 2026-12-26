@@ -1,0 +1,84 @@
+@use 'sass:list';
+@use 'sass:map';
+@use '../primitives/typeface';
+@use '../primitives/weight';
+
+// Each line: weight, size, line height, letter spacing, font. Change a style in both lists.
+
+// Brand, for pages. rem, where 16 px is 1 rem: text follows the font size set in the browser.
+$-brand: (
+    display-large: weight.$semi-bold 3.5625rem 4rem -0.0156rem typeface.$literata,
+
+    // Not used. Keeps Material's sizes, and so does headline-large.
+    display-medium: weight.$semi-bold 2.8125rem 3.25rem 0 typeface.$literata,
+    display-small: weight.$semi-bold 2.25rem 2.75rem 0 typeface.$literata,
+    headline-large: weight.$semi-bold 2rem 2.5rem 0 typeface.$literata,
+    headline-medium: weight.$semi-bold 1.75rem 2.25rem 0 typeface.$literata,
+
+    // The same as headline-medium
+    headline-small: weight.$semi-bold 1.75rem 2.25rem 0 typeface.$literata,
+
+    // The same as title-medium. Too small for Literata.
+    title-large: weight.$semi-bold 1rem 1.5rem 0.0094rem typeface.$computer,
+    title-medium: weight.$semi-bold 1rem 1.5rem 0.0094rem typeface.$computer,
+    title-small: weight.$semi-bold 0.875rem 1.25rem 0.0063rem typeface.$computer,
+    body-large: weight.$regular 1rem 1.5rem 0.0313rem typeface.$computer,
+    body-medium: weight.$regular 0.875rem 1.25rem 0.0156rem typeface.$computer,
+
+    // The same as body-medium
+    body-small: weight.$regular 0.875rem 1.25rem 0.0156rem typeface.$computer,
+    label-large: weight.$semi-bold 0.875rem 1.25rem 0.0063rem typeface.$computer,
+
+    // The same as label-large, and so is label-small
+    label-medium: weight.$semi-bold 0.875rem 1.25rem 0.0063rem typeface.$computer,
+    label-small: weight.$semi-bold 0.875rem 1.25rem 0.0063rem typeface.$computer
+);
+
+// Plain, for the word card. The same sizes in px: rem would follow the root font size of the page the card is on.
+$-plain: (
+    display-large: weight.$semi-bold 57px 64px -0.25px typeface.$computer,
+    display-medium: weight.$semi-bold 45px 52px 0 typeface.$computer,
+    display-small: weight.$semi-bold 36px 44px 0 typeface.$computer,
+    headline-large: weight.$semi-bold 32px 40px 0 typeface.$computer,
+    headline-medium: weight.$semi-bold 28px 36px 0 typeface.$computer,
+    headline-small: weight.$semi-bold 28px 36px 0 typeface.$computer,
+    title-large: weight.$semi-bold 16px 24px 0.15px typeface.$computer,
+    title-medium: weight.$semi-bold 16px 24px 0.15px typeface.$computer,
+    title-small: weight.$semi-bold 14px 20px 0.1px typeface.$computer,
+    body-large: weight.$regular 16px 24px 0.5px typeface.$computer,
+    body-medium: weight.$regular 14px 20px 0.25px typeface.$computer,
+    body-small: weight.$regular 14px 20px 0.25px typeface.$computer,
+    label-large: weight.$semi-bold 14px 20px 0.1px typeface.$computer,
+    label-medium: weight.$semi-bold 14px 20px 0.1px typeface.$computer,
+    label-small: weight.$semi-bold 14px 20px 0.1px typeface.$computer
+);
+
+/// The six variables Material has for each style. It does not build the first from the others, so all are set.
+@function -variables($styles) {
+    $variables: ();
+
+    @each $name, $style in $styles {
+        $weight: list.nth($style, 1);
+        $size: list.nth($style, 2);
+        $line-height: list.nth($style, 3);
+        $tracking: list.nth($style, 4);
+        $font: list.nth($style, 5);
+        $variables: map.merge(
+            $variables,
+            (
+                #{$name}: #{$weight} #{$size} / #{$line-height} #{$font},
+                #{$name}-font: $font,
+                #{$name}-size: $size,
+                #{$name}-line-height: $line-height,
+                #{$name}-tracking: $tracking,
+                #{$name}-weight: $weight
+            )
+        );
+    }
+
+    @return $variables;
+}
+
+// For `mat.theme-overrides`. Both set all 15 styles in full, so `mat.theme` needs no `typography`.
+$brand-text-styles: -variables($-brand);
+$plain-text-styles: -variables($-plain);

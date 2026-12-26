@@ -1,0 +1,32 @@
+@use 'sass:meta';
+@use '../../styles/variables/color';
+@use '../../styles/primitives/palette';
+@use '../../styles/variables/typescale';
+
+// Hands the Sass values to the Foundations stories, so a page cannot show anything but the real ones.
+// stylelint-disable-next-line selector-pseudo-class-no-unknown -- CSS modules define it, not CSS.
+:export {
+    @each $name, $value in color.$color-roles {
+        role__#{$name}: #{$value};
+    }
+
+    @each $name, $value in color.$own-colors {
+        own__#{$name}: #{$value};
+    }
+
+    // One entry per tone, such as `tone__neutral-variant__90`.
+    @each $name, $tones in meta.module-variables('palette') {
+        @each $tone, $value in $tones {
+            tone__#{$name}__#{$tone}: #{$value};
+        }
+    }
+
+    // Six entries per text style, such as `brand__body-large-size`.
+    @each $name, $value in typescale.$brand-text-styles {
+        brand__#{$name}: #{$value};
+    }
+
+    @each $name, $value in typescale.$plain-text-styles {
+        plain__#{$name}: #{$value};
+    }
+}

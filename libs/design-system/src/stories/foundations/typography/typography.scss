@@ -1,0 +1,33 @@
+@use '@angular/material' as mat;
+@use '../../../styles' as lh;
+@use '../../../styles/core/fonts/literata';
+@use '../../../styles/theme/custom/text';
+@use '../../../styles/variables/typescale';
+@include literata.literata;
+
+.typography-table {
+    width: 100%;
+    text-align: start;
+    border-collapse: collapse;
+
+    th,
+    td {
+        padding: lh.$spacing-8 lh.$spacing-12;
+        text-align: start;
+    }
+}
+
+// The theme will do this. Until then, the headings get it here.
+.typography-headings {
+    @include mat.theme-overrides(typescale.$brand-text-styles);
+    @include text.styles;
+}
+
+// Each table has the text styles of its mode, whatever theme Storybook shows.
+.typography-table--brand {
+    @include mat.theme-overrides(typescale.$brand-text-styles);
+}
+
+.typography-table--plain {
+    @include mat.theme-overrides(typescale.$plain-text-styles);
+}

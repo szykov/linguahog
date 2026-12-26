@@ -49,7 +49,7 @@ Libraries are used as TypeScript source. They have no build step.
 
 ## Lint
 
-- One root `eslint.config.mjs` and one root `stylelint.config.mjs`, both built on `lint-suite`. Stylelint runs in `card` and `design-system`; it bans `.mat-*` selectors and setting `--mat-*` variables. Fix the code rather than turn a rule off; if you must, say why in a comment.
+- Shared rules are in the root `eslint.config.mjs` and `stylelint.config.mjs`, both built on `lint-suite`. ESLint rules for one project go in that project's own `eslint.config.mjs`, which extends the root one. Stylelint runs in `card` and `design-system`; it bans `.mat-*` selectors and setting `--mat-*` variables. Fix the code rather than turn a rule off; if you must, say why in a comment.
 
 ## Git
 

@@ -1,12 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 
-import { TokenListComponent } from '../token-list/token-list.component';
-import { tokensIn } from '../tokens';
+import { tokenList } from '../token-list/token-list';
 
-const args = { property: 'transition-duration', tokens: tokensIn('motion-') } as const;
-
-const meta: Meta<TokenListComponent> = { title: 'Foundations/Motion', component: TokenListComponent, args };
+const meta: Meta = { title: 'Foundations/Motion' };
 
 export default meta;
 
-export const Motion: StoryObj<TokenListComponent> = {};
+const story = { template: tokenList('motion-', 'transition-duration') };
+
+export const Motion: StoryObj = { render: () => story };

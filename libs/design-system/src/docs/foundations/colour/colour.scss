@@ -1,18 +1,16 @@
 @use '../../../styles' as lh;
 @use '../foundation-theme' as *;
 
-:host {
+.colour {
+    box-sizing: border-box;
     display: grid;
-    gap: lh.$spacing-24;
+    gap: lh.$spacing-12;
+    min-width: 880px;
+    padding: lh.$spacing-16;
+    margin-bottom: lh.$spacing-24;
     font:
         14px/20px system-ui,
         sans-serif;
-}
-
-.colour-board {
-    display: grid;
-    gap: lh.$spacing-12;
-    padding: lh.$spacing-16;
     border: 1px solid var(--mat-sys-outline-variant);
     border-radius: lh.$corner-15;
 
@@ -20,20 +18,20 @@
     @include foundation-theme($background: var(--mat-sys-surface-container));
 }
 
-.colour-board__title {
+.colour__title {
     margin: 0;
     font-size: 16px;
     font-weight: 600;
     line-height: 24px;
 }
 
-.colour-board__modes {
+.colour__modes {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: lh.$spacing-16;
 }
 
-.colour-board__mode {
+.colour__mode {
     display: grid;
     gap: lh.$spacing-8;
     align-content: start;
@@ -52,13 +50,14 @@
     }
 }
 
-.colour-board__mode-title {
+.colour__mode-title {
     margin: 0;
     font: inherit;
     font-weight: 600;
+    text-transform: capitalize;
 }
 
-.colour-board__tiles {
+.colour__tiles {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     padding: 0;
@@ -69,16 +68,23 @@
     box-shadow: 0 0 0 1px var(--mat-sys-outline-variant);
 }
 
-.colour-board__tile {
+.colour__tile {
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     min-height: 88px;
     padding: lh.$spacing-12 lh.$spacing-8;
+    color: contrast-color(var(--shown));
     overflow-wrap: anywhere;
+    background-color: var(--shown);
+
+    // `contrast-color` ignores that this one is see-through.
+    &[data-name='close-circle'] {
+        color: inherit;
+    }
 }
 
-.colour-board__name {
+.colour__name {
     font-weight: 600;
 }

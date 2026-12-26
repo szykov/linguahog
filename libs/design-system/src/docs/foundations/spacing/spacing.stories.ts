@@ -1,12 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 
-import { TokenListComponent } from '../token-list/token-list.component';
-import { tokensIn } from '../tokens';
+import { tokenList } from '../token-list/token-list';
 
-const args = { property: 'width', tokens: tokensIn('spacing-') } as const;
-
-const meta: Meta<TokenListComponent> = { title: 'Foundations/Spacing', component: TokenListComponent, args };
+const meta: Meta = { title: 'Foundations/Spacing' };
 
 export default meta;
 
-export const Spacing: StoryObj<TokenListComponent> = {};
+const story = { template: tokenList('spacing-', 'width') };
+
+export const Spacing: StoryObj = { render: () => story };

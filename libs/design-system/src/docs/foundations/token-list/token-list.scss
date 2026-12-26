@@ -1,19 +1,16 @@
 @use '../../../styles' as lh;
 @use '../foundation-theme' as *;
 
-:host {
-    display: block;
-    padding: lh.$spacing-24;
-
-    @include foundation-theme;
-}
-
 .token-list {
+    box-sizing: border-box;
     display: grid;
     gap: lh.$spacing-16;
-    padding: 0;
+    min-width: 560px;
+    padding: lh.$spacing-24;
     margin: 0;
     list-style: none;
+
+    @include foundation-theme;
 }
 
 .token-list__row {

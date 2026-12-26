@@ -2,12 +2,12 @@
 
 Values with a meaning. A name here says what a value is for, so its value can change without renaming it everywhere.
 
-| File               | What it holds                                                                                                         |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------- |
-| `_color.scss`      | Material's colour roles with our values, and our own colours, such as gold                                            |
-| `_typography.scss` | Material's 15 text styles with our values, in two sets: `brand` and `plain`                                           |
-| `_shadow.scss`     | Shadows by height: `$shadow-low` for panels, `$shadow-middle` for menus, `$shadow-high` for the word card and dialogs |
-| `_motion.scss`     | Durations, and a mixin that turns animations off for people who don't want them                                       |
+| File              | What it holds                                                                                                         |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `_color.scss`     | Material's colour roles with our values, and our own colours, such as gold                                            |
+| `_typescale.scss` | Material's 15 text styles with our values, in two sets: `brand` and `plain`                                           |
+| `_shadow.scss`    | Shadows by height: `$shadow-low` for panels, `$shadow-middle` for menus, `$shadow-high` for the word card and dialogs |
+| `_motion.scss`    | Durations, and a mixin that turns animations off for people who don't want them                                       |
 
 ## Colours
 

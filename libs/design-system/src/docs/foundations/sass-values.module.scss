@@ -1,7 +1,7 @@
 @use 'sass:meta';
 @use '../../styles/tokens/color';
 @use '../../styles/tokens/palette';
-@use '../../styles/variables/typography';
+@use '../../styles/variables/typescale';
 
 // Hands the Sass values to the Foundations stories, so a page cannot show anything but the real ones.
 // stylelint-disable-next-line selector-pseudo-class-no-unknown -- CSS modules define it, not CSS.
@@ -26,11 +26,11 @@
     }
 
     // Six entries per text style, such as `brand__body-large-size`.
-    @each $name, $value in typography.$brand-text-styles {
+    @each $name, $value in typescale.$brand-text-styles {
         brand__#{$name}: #{$value};
     }
 
-    @each $name, $value in typography.$plain-text-styles {
+    @each $name, $value in typescale.$plain-text-styles {
         plain__#{$name}: #{$value};
     }
 }

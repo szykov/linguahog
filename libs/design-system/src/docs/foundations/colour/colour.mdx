@@ -1,0 +1,39 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as ColourStories from './colour.stories';
+
+<Meta of={ColourStories} />
+
+# Colour
+
+Material's colour roles with our values, and the few colours of our own that Material has no role for.
+
+## When to use it
+
+- **Use a role**, such as `var(--mat-sys-primary)`, for everything Material has a role for.
+- **Use one of our own**, such as `var(--lh-gold)`, only for what it is named after. Gold marks the form people clicked, and nothing else.
+- **Don't use** a hex value or a tone of the palette. They don't follow later changes to the theme.
+- **Don't mix pairs.** Put a colour only on the role it belongs to, such as `on-primary` on `primary`. Any other pair needs a check first: text has at least 4.5:1.
+
+## Stories
+
+Every role, grouped by name. In Sass they are in `lh.$color-roles`, for `mat.theme-overrides`.
+
+<Canvas of={ColourStories.MaterialRoles} sourceState="none" />
+
+Every colour of our own. The mixin `lh.tokens` writes them, and the theme calls it once.
+
+<Canvas of={ColourStories.OwnColours} sourceState="none" />
+
+## On the word card
+
+Yes, all of them.
+
+## Tokens we change
+
+Every colour role of Material. Some of ours repeat another one: `src/styles/tokens/_color.scss` says which.
+
+## Links
+
+- [Material Design 3: colour roles](https://m3.material.io/styles/color/roles)
+- [Angular Material: system variables](https://material.angular.dev/guide/system-variables)

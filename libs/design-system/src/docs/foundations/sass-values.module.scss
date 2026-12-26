@@ -1,0 +1,26 @@
+@use 'sass:meta';
+@use '../../styles' as lh;
+@use '../../styles/tokens/color';
+
+// Hands the Sass values to the Foundations stories, so a page cannot show anything but the real ones.
+// stylelint-disable-next-line selector-pseudo-class-no-unknown -- CSS modules define it, not CSS.
+:export {
+    @each $name, $value in lh.$color-roles {
+        role__#{$name}: #{$value};
+    }
+
+    @each $name, $value in color.$own-colors {
+        own__#{$name}: #{$value};
+    }
+
+    // One entry per tone, such as `tone__neutral-variant__90`. The primary tones have no name in the map.
+    @each $key, $value in lh.$palette {
+        @if meta.type-of($value) == 'map' {
+            @each $tone, $tone-value in $value {
+                tone__#{$key}__#{$tone}: #{$tone-value};
+            }
+        } @else {
+            tone__primary__#{$key}: #{$value};
+        }
+    }
+}

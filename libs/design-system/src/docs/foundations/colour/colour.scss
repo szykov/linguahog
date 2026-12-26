@@ -1,0 +1,47 @@
+@use '../../../styles' as lh;
+
+.colour-table {
+    width: 100%;
+    margin-bottom: lh.$spacing-32;
+    text-align: start;
+    border-collapse: collapse;
+
+    caption {
+        padding: lh.$spacing-8 0;
+        font: var(--mat-sys-title-medium);
+        text-align: start;
+    }
+
+    th,
+    td {
+        padding: lh.$spacing-8 lh.$spacing-12;
+        text-align: start;
+    }
+}
+
+// Each column keeps its mode, whatever the toolbar says. It has the background of that mode too, because a see-through
+// colour looks different on another one.
+.colour-table__value {
+    width: 30%;
+    color: var(--mat-sys-on-surface);
+    background: var(--mat-sys-surface);
+
+    &[data-scheme='light'] {
+        color-scheme: light;
+    }
+
+    &[data-scheme='dark'] {
+        color-scheme: dark;
+    }
+}
+
+// The value stands beside the colour, not on it, so it can be read next to every colour.
+.colour-table__swatch {
+    display: inline-block;
+    width: lh.$spacing-48;
+    height: lh.$spacing-24;
+    margin-inline-end: lh.$spacing-12;
+    vertical-align: middle;
+    border: 1px solid var(--mat-sys-outline);
+    border-radius: lh.$corner-9;
+}

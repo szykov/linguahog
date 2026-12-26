@@ -1,0 +1,66 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as IconStories from './icon.stories';
+
+<Meta of={IconStories} />
+
+# Icon
+
+Our icons, drawn with one thin line, in the colour of the text beside them. They are part of the code: no icon font, and nothing loads from a server.
+
+```html
+<button matIconButton type="button" aria-label="Close"><lh-icon name="close" /></button>
+```
+
+<Canvas of={IconStories.AllIcons} />
+
+## When to use it
+
+- **Use it** for every icon, instead of Material's `mat-icon`.
+- **Don't use it** as the only sign of what something means. Put text beside it, or a name on the button around it.
+- **Word card:** yes.
+
+## Settings
+
+- **`name`:** one of the icons above. Any other name fails the type check.
+- **`size`:** `16` inside chips, `20` beside text, `24` on its own. The default is `24`.
+
+It has no setting for colour: it takes the colour of its text. Screen readers always skip it, so an icon button needs an `aria-label`.
+
+## In an icon button
+
+No extra attribute is needed.
+
+<Canvas of={IconStories.InIconButtons} />
+
+## In a button with text
+
+Add `matButtonIcon`, and `iconPositionEnd` to put the icon after the text. Without `matButtonIcon`, the space between the icon and the text is wrong.
+
+<Canvas of={IconStories.InButtons} />
+
+## In a chip
+
+Add `matChipAvatar` for an icon before the text. To remove a chip, put the icon in a `matChipRemove` button.
+
+<Canvas of={IconStories.InChips} />
+
+## In a list row
+
+Add `matListItemIcon`.
+
+<Canvas of={IconStories.InListRows} />
+
+## Add an icon
+
+1. Add its name to `common/icon.type.ts`.
+2. Copy its shapes from the canvas into `icon.component.html`, and add its name to `icon.stories.ts`. Until you do both, the type check fails.
+
+## Tokens we change
+
+None. In chips and list rows, Material's own tokens colour the icon, such as `list-item-leading-icon-color`.
+
+## Links
+
+- [Material Design 3: icons](https://m3.material.io/styles/icons/overview)
+- [Angular Material: icon](https://material.angular.dev/components/icon), for comparison

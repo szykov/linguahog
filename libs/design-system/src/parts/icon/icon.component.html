@@ -1,0 +1,48 @@
+<!-- Copied from the canvas (Content board, "Icons and grid list"). Do not redraw. -->
+<svg
+    [class]="`icon icon--${size()}`"
+    fill="none"
+    stroke="currentColor"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="1.8"
+    viewBox="0 0 24 24">
+    @let icon = name();
+    @switch (icon) {
+        @case ('play') {
+            <path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor" stroke="none" />
+            <path d="M16.5 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13" />
+        }
+        @case ('save') {
+            <path d="M6 3.5h12v17l-6-4.5-6 4.5z" />
+        }
+        @case ('search') {
+            <circle cx="10.5" cy="10.5" r="6.5" />
+            <path d="M15.5 15.5l5 5" />
+        }
+        @case ('close') {
+            <path d="M6 6l12 12M18 6L6 18" />
+        }
+        @case ('more') {
+            <circle cx="12" cy="5.5" fill="currentColor" r="1.2" />
+            <circle cx="12" cy="12" fill="currentColor" r="1.2" />
+            <circle cx="12" cy="18.5" fill="currentColor" r="1.2" />
+        }
+        @case ('remove') {
+            <path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13" />
+        }
+        @case ('settings') {
+            <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
+            <circle cx="15" cy="7" r="2" />
+            <circle cx="9" cy="17" r="2" />
+        }
+        @case ('languages') {
+            <circle cx="12" cy="12" r="8.5" />
+            <path d="M3.5 12h17M12 3.5c5 5 5 12 0 17c-5-5-5-12 0-17" />
+        }
+        @case ('open-page') {
+            <path d="M9 5H5v14h14v-4M13 4.5h6.5V11M19 5l-8 8" />
+        }
+        @default never;
+    }
+</svg>

@@ -43,7 +43,7 @@ Our own theme is still to come. Until then, this Storybook shows Material's defa
 3. **Plain Material markup** in the template, so people can copy it. Set the same template as `parameters.docs.source.code`, because the snippet Storybook makes itself leaves it out. Use a demo component only when the story needs state or a trigger, such as a dialog. Keep it in the story file and don't export it.
 4. **The same order on every docs page:** what it is, when to use it and when not, the stories, on the word card (yes or no), the tokens we change, links. One sentence above each story names the class or setting it shows.
 5. **Word card stories:** where the word card has another size, add a story `OnWordCard`. It fixes the word card theme with Storybook's `globals` on the story, because the tests otherwise only see the page theme. This works once the theme has that switch (LH-25).
-6. **Tests:** no `play` tests of Material components, only of our tokens, our theme and our own parts.
+6. **Tests:** no `play` tests of Material components, only of our own parts and our theme. The tests of our tokens are in `*.spec.ts` files, not in stories.
 
 Each story file has its own markup and styles, even when they repeat. Only token values may be shared between stories.
 

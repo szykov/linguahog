@@ -1,8 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
-import { expect } from 'storybook/test';
 
 import { sassValues } from '../sass-values';
-import paletteTheme from './palette-theme.scss?inline';
 import './palette.scss';
 
 const meta: Meta = { title: 'Foundations/Palette' };
@@ -40,15 +38,4 @@ const palettes = Object.entries(Object.groupBy(tones, ({ palette }) => palette))
 const props = { palettes };
 const story = { template, props };
 
-export const Palette: StoryObj = {
-    render: () => story,
-    play: async () => {
-        // Material's violet: `mat.theme` uses it, without an error, when a primary tone is missing.
-        await expect(paletteTheme).not.toContain('#7d00fa');
-
-        // A tone missing from another palette gives no error either, so compare the names of all tones.
-        const namesIn = (group: string): Set<string> => new Set(sassValues(group).map(([name]) => name));
-
-        await expect(namesIn('tone')).toEqual(namesIn('material-tone'));
-    }
-};
+export const Palette: StoryObj = { render: () => story };

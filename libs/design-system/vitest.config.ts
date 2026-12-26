@@ -13,5 +13,16 @@ const storiesIn = (colorScheme: 'dark' | 'light'): TestProjectInlineConfiguratio
     return project;
 };
 
+// The tests of our tokens. They run in Node and read the compiled Sass, which Vitest leaves out unless `css` is on.
+const tokens: TestProjectInlineConfiguration = {
+    test: {
+        name: 'tokens',
+        include: ['src/**/*.spec.ts'],
+        css: true,
+        // The cache misses a change in a Sass file that another one imports, so the tests would pass on old values.
+        fsModuleCache: false
+    }
+};
+
 // Every story runs as a test in real Chromium, once in light and once in dark.
-export default defineConfig({ test: { projects: [storiesIn('light'), storiesIn('dark')] } });
+export default defineConfig({ test: { projects: [tokens, storiesIn('light'), storiesIn('dark')] } });

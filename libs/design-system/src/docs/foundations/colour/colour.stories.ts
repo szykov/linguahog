@@ -1,9 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
-import { expect } from 'storybook/test';
 
 import { sassValues } from '../sass-values';
 import './colour.scss';
-import materialTheme from './material-theme.scss?inline';
 
 type Colour = { readonly name: string; readonly variable: string; readonly light: string; readonly dark: string };
 type ColourTable = { readonly title: string; readonly colours: Colour[] };
@@ -64,16 +62,7 @@ const roleTables = Object.entries(Object.groupBy(roles, ([role]) => familyOf(rol
 const rolesProps = { tables: roleTables };
 const rolesStory = { template, props: rolesProps };
 
-export const MaterialRoles: StoryObj = {
-    render: () => rolesStory,
-    play: async () => {
-        const materialRoles = Array.from(materialTheme.matchAll(/--mat-sys-([\w-]+): light-dark\(/gu), ([, role]) => role);
-        const ourRoles = roles.map(([role]) => role);
-
-        // `mat.theme-overrides` ignores a name it does not know, and a new Angular Material can add a role.
-        await expect(new Set(ourRoles)).toEqual(new Set(materialRoles));
-    }
-};
+export const MaterialRoles: StoryObj = { render: () => rolesStory };
 
 const ownColours = sassValues('own').map(([name, value]) => toColour(`--lh-${name}`, value));
 const ownTables: ColourTable[] = [{ title: 'Our own', colours: ownColours }];

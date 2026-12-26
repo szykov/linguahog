@@ -6,10 +6,10 @@ Code contributions need a signed contributor licence agreement. Its text is not 
 
 ## Working on it
 
-After `pnpm install`, download the test browser. One download serves the card and the design system. Do it again after a Playwright update:
+After `pnpm install`, download the test browser. One download serves every library. Do it again after a Playwright update:
 
 ```sh
-pnpm --filter @linguahog/card exec playwright install chromium
+pnpm exec playwright install chromium
 ```
 
 - `pnpm storybook` shows the design system. Start with its **Start here** page.

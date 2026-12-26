@@ -70,5 +70,3 @@ html {
 2. It has a meaning, or differs between light and dark: `variables/`.
 3. It is a plain step on a scale: `primitives/`.
 4. Only one component needs it: keep it in that component's file.
-
-`tokens/` is the old place for values. Its files move to `primitives/` and `variables/`; add nothing new there.

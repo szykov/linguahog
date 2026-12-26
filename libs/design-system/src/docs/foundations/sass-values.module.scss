@@ -1,6 +1,6 @@
 @use 'sass:meta';
-@use '../../styles/tokens/color';
-@use '../../styles/tokens/palette';
+@use '../../styles/variables/color';
+@use '../../styles/primitives/palette';
 @use '../../styles/variables/typescale';
 
 // Hands the Sass values to the Foundations stories, so a page cannot show anything but the real ones.

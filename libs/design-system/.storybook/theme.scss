@@ -1,5 +1,5 @@
 @use '@angular/material' as mat;
-@use '../src/styles/tokens/color';
+@use '../src/styles/variables/color';
 
 // Material's default theme with our colours, for this Storybook only. Our own theme replaces it (LH-25).
 html {

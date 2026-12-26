@@ -23,4 +23,13 @@
             tone__primary__#{$key}: #{$value};
         }
     }
+
+    // Six entries per text style, such as `page__body-large-size`.
+    @each $name, $value in lh.$page-text-styles {
+        page__#{$name}: #{$value};
+    }
+
+    @each $name, $value in lh.$word-card-text-styles {
+        word-card__#{$name}: #{$value};
+    }
 }

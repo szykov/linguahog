@@ -1,0 +1,94 @@
+@use 'sass:list';
+@use 'sass:map';
+@use 'sass:math';
+
+$computer-font:
+    'Segoe UI',
+    system-ui,
+    -apple-system,
+    'Roboto',
+    sans-serif;
+$literata-font: 'Literata', 'Georgia', serif;
+
+// Size, line height, letter spacing, weight. Material calls the styles in the first map "brand", the rest "plain".
+$literata-styles: (
+    display-large: 57px 64px -0.25px 600,
+
+    // The design doesn't use this one and headline-large, so both keep Material's sizes.
+    display-medium: 45px 52px 0 600,
+    display-small: 36px 44px 0 600,
+    headline-large: 32px 40px 0 600,
+    headline-medium: 28px 36px 0 600,
+
+    // The same as headline-medium
+    headline-small: 28px 36px 0 600
+);
+$computer-font-styles: (
+    // The same as title-medium. "Brand" in Material, but too small here for Literata.
+    title-large: 16px 24px 0.15px 600,
+
+    title-medium: 16px 24px 0.15px 600,
+    title-small: 14px 20px 0.1px 600,
+    body-large: 16px 24px 0.5px 400,
+    body-medium: 14px 20px 0.25px 400,
+
+    // The same as body-medium
+    body-small: 14px 20px 0.25px 400,
+
+    label-large: 14px 20px 0.1px 600,
+
+    // The same as label-large
+    label-medium: 14px 20px 0.1px 600,
+    label-small: 14px 20px 0.1px 600
+);
+
+@function -rem($length) {
+    @return if(sass($length == 0): 0; else: math.div($length, 16px) * 1rem);
+}
+
+/// Every variable that Material has for the given styles.
+@function -tokens($styles, $font, $in-rem) {
+    $tokens: ();
+
+    @each $name, $style in $styles {
+        $size: list.nth($style, 1);
+        $line-height: list.nth($style, 2);
+        $tracking: list.nth($style, 3);
+        $weight: list.nth($style, 4);
+
+        @if $in-rem {
+            $size: -rem($size);
+            $line-height: -rem($line-height);
+            $tracking: -rem($tracking);
+        }
+
+        $tokens: map.merge(
+            $tokens,
+            (
+                // Material does not build this one from the others, so changing only the size would leave it behind.
+                #{$name}: #{$weight}
+                    #{$size} /
+                    #{$line-height}
+                    #{$font},
+                #{$name}-font: $font,
+                #{$name}-size: $size,
+                #{$name}-line-height: $line-height,
+                #{$name}-tracking: $tracking,
+                #{$name}-weight: $weight
+            )
+        );
+    }
+
+    @return $tokens;
+}
+
+// For `mat.theme-overrides`. Both set all 15 styles in full, so `mat.theme` needs no `typography`.
+
+// px: rem would follow the root font size of the page the card is on.
+$word-card-text-styles: -tokens(map.merge($literata-styles, $computer-font-styles), $computer-font, $in-rem: false);
+
+// rem: text follows the font size set in the browser. Needs `literata` for the font.
+$page-text-styles: map.merge(
+    -tokens($literata-styles, $literata-font, $in-rem: true),
+    -tokens($computer-font-styles, $computer-font, $in-rem: true)
+);

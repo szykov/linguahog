@@ -1,0 +1,24 @@
+@use '@angular/material' as mat;
+@use '../../../styles' as lh;
+@include lh.literata;
+
+.typography-table {
+    width: 100%;
+    text-align: start;
+    border-collapse: collapse;
+
+    th,
+    td {
+        padding: lh.$spacing-8 lh.$spacing-12;
+        text-align: start;
+    }
+}
+
+// Each table has the text styles of its mode, whatever theme Storybook shows.
+.typography-table--page {
+    @include mat.theme-overrides(lh.$page-text-styles);
+}
+
+.typography-table--word-card {
+    @include mat.theme-overrides(lh.$word-card-text-styles);
+}

@@ -1,0 +1,54 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as TypographyStories from './typography.stories';
+
+<Meta of={TypographyStories} />
+
+# Typography
+
+Material's 15 text styles with our values, once for pages and once for the word card. Both have the same sizes and weights, but not the same font and unit.
+
+## When to use it
+
+- **Use a whole style:** `font: var(--mat-sys-body-large)`. Letter spacing is separate: `letter-spacing: var(--mat-sys-body-large-tracking)`.
+- **Don't use** a font, size or weight of your own.
+
+Which style to use:
+
+- `display-large`: the headline of the landing page, once. On phones, `display-small`
+- `display-small`: the title of a page, once a page
+- `headline-medium`: a saved word as a title, or the translation on the word card
+- `title-medium`: headings of panels
+- `title-small`: tabs and table headings
+- `body-large`: text to read, fields and list rows
+- `body-medium`: hints and second lines
+- `label-large`: buttons and chips
+
+Leave `headline-small`, `title-large`, `body-small`, `label-medium` and `label-small` to Material's components. Each looks the same as one in the list. Don't use `display-medium` and `headline-large`: the design has no place for them.
+
+## Stories
+
+Pages, with `lh.$page-text-styles`. The big titles are in Literata, the rest in the computer's font. Sizes are in rem, so text follows the font size set in the browser.
+
+<Canvas of={TypographyStories.Pages} sourceState="none" />
+
+The word card, with `lh.$word-card-text-styles`. Everything is in the computer's font, Segoe UI first. Sizes are in px, because rem would follow the website the card is on.
+
+<Canvas of={TypographyStories.WordCard} sourceState="none" />
+
+## Literata
+
+The mixin `lh.literata` loads the font from our own files. Only the theme for pages may include it, once. It has weight 600 only, for Latin and Cyrillic. Other alphabets show in Georgia or the next font the computer has.
+
+## On the word card
+
+Yes, all of them, but only with the word card's values and never with `lh.literata`.
+
+## Tokens we change
+
+All 15 styles, for `mat.theme-overrides`. Each has six variables, such as `body-large`, `body-large-font`, `body-large-size`, `body-large-line-height`, `body-large-tracking` and `body-large-weight`. When you change a style, edit `src/styles/tokens/_typography.scss`, which sets all six: Material doesn't build the first one from the others.
+
+## Links
+
+- [Material Design 3: type scale](https://m3.material.io/styles/typography/type-scale-tokens)
+- [Angular Material: theming](https://material.angular.dev/guide/theming)

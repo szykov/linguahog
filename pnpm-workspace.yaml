@@ -38,6 +38,7 @@ catalog:
     '@angular/forms': 22.3.4
     '@angular/material': 22.3.4
     '@angular/platform-browser': 22.3.4
+    '@lucide/angular': 1.94.0
     '@storybook/addon-a11y': 11.0.7
     '@storybook/addon-docs': 11.0.7
     '@storybook/addon-vitest': 11.0.7

@@ -1,4 +1,6 @@
+import { provideLucideConfig } from '@lucide/angular';
 import type { Decorator, Preview } from '@storybook/angular-vite';
+import { applicationConfig } from '@storybook/angular-vite';
 
 import { applyColorScheme } from './color-scheme';
 import { docsContainer } from './docs-container';
@@ -12,6 +14,10 @@ const withColorScheme: Decorator = (story, { globals }) => {
 
     return story();
 };
+
+// The line of our icons. Every app that shows icons provides the same.
+const providers = [provideLucideConfig({ strokeWidth: 1.8 })];
+const withIcons = applicationConfig({ providers });
 
 // An accessibility problem in any story fails the tests.
 const a11y = { test: 'error' };
@@ -30,6 +36,6 @@ const globalTypes = { colorScheme };
 // The tests override this: `vitest.config.ts` runs every story in both modes.
 const initialGlobals = { colorScheme: 'light' };
 
-const preview: Preview = { decorators: [withColorScheme], parameters, globalTypes, initialGlobals };
+const preview: Preview = { decorators: [withColorScheme, withIcons], parameters, globalTypes, initialGlobals };
 
 export default preview;

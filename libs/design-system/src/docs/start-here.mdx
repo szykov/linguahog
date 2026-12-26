@@ -1,0 +1,53 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Start here" />
+
+# LinguaHog design system
+
+Angular Material that looks like LinguaHog, plus the few parts Material doesn't have. The word card uses it first. Pages can use it later.
+
+The sun or moon button in the toolbar switches between light and dark. Every story is tested in both.
+
+## Use it
+
+Add `"@linguahog/design-system": "workspace:*"` to the dependencies of the project, then import the styles:
+
+```scss
+@use '@linguahog/design-system/styles' as lh;
+```
+
+- **Material components:** import them from `@angular/material`. There are no wrappers.
+- **Our own parts:** import them from `@linguahog/design-system`. There are none yet.
+- **Colours:** Foundations shows each name and value.
+- **Spacing, corners, shadows and motion:** Sass variables, such as `lh.$spacing-16`. The files in `src/styles/tokens/` say what each one is for.
+
+Our own theme is still to come. Until then, this Storybook shows Material's default theme with our colours.
+
+## Rules
+
+1. **Whole theme:** `mat.theme`, then `mat.theme-overrides`.
+2. **One component:** only its own overrides mixin, such as `mat.button-overrides`. Never its `-base`, `-color`, `-theme` or `-density` mixins: only the overrides mixin stops the build on a wrong name. Write colours as variables, `var(--mat-sys-error)` or `var(--lh-gold)`, never as a hex value, `lh.$color-roles` or `lh.$palette`: a fixed colour doesn't follow later changes to the theme. Shadows have no variable, so use `lh.$shadow-low` and the others.
+3. **Our own parts:** Material's variables, such as `var(--mat-sys-primary)`. Add an `--lh-*` variable only for what Material lacks, such as gold.
+4. **Never** style `.mat-*` classes or set `--mat-*` variables by hand. Stylelint reports both. Where no token exists, a class of ours on the element may set plain CSS, but only where an issue says so.
+5. **Heights:** density stays at 0. Set each height in the overrides of that component. Don't call the separate density mixins with a bare number: they give Material 2 heights.
+6. **Accepted differences:** Material has no setting for the 4 px corners of select lists, lists that are square where they touch their field, menu rows of at least 48 px, the shadow of the snack bar, the 16 px inside a card, and the faint hover of the radio button. We accept these. Anything else that tokens can't do needs a part of our own.
+7. **Two modes:** the word card uses px and the computer's font. Pages use rem, and Literata for titles.
+8. **Overlays** (menu, dialog, select, autocomplete, snack bar, tooltip and so on) get stories here, but stay banned in the word card.
+9. **Styles are mixins,** not a global stylesheet, because a global stylesheet can't reach into the shadow root of the word card.
+10. **No wrappers:** don't wrap Material components in components of our own. People use Material's directly, with our theme.
+
+## Adding a story
+
+1. **One folder per component** in `src/docs/material/`, with one story file and one docs page written by hand, such as `button/button.stories.ts` and `button/button.mdx`. No generated docs pages (`autodocs`).
+2. **One story per kind or state,** not one big grid. Use the same names everywhere: `Default` or the kind (`Filled`, `Outlined`), then `Small`, `Disabled`, `WithIcon`, `Error`. Add one only if the design shows it: every story is tested in light and in dark.
+3. **Plain Material markup** in the template, so people can copy it. Set the same template as `parameters.docs.source.code`, because the snippet Storybook makes itself leaves it out. Use a demo component only when the story needs state or a trigger, such as a dialog. Keep it in the story file and don't export it.
+4. **The same order on every docs page:** what it is, when to use it and when not, the stories, on the word card (yes or no), the tokens we change, links. One sentence above each story names the class or setting it shows.
+5. **Word card stories:** where the word card has another size, add a story `OnWordCard`. It fixes the word card theme with Storybook's `globals` on the story, because the tests otherwise only see the page theme. This works once the theme has that switch (LH-25).
+6. **Tests:** no `play` tests of Material components, only of our tokens, our theme and our own parts.
+
+Each story file has its own markup and styles, even when they repeat. Only token values may be shared between stories.
+
+## Links
+
+- [Material Design 3](https://m3.material.io/)
+- [Angular Material](https://material.angular.dev/) and its [theming guide](https://material.angular.dev/guide/theming)

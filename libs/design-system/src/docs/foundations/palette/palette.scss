@@ -1,0 +1,27 @@
+@use '../../../styles' as lh;
+
+.palette {
+    margin-bottom: lh.$spacing-32;
+
+    h3 {
+        margin: 0 0 lh.$spacing-8;
+        font: var(--mat-sys-title-medium);
+    }
+}
+
+.palette__tones {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: lh.$spacing-12 lh.$spacing-8;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+// The value stands under the colour, not on it, so it can be read next to every tone.
+.palette__swatch {
+    height: lh.$spacing-48;
+    margin-bottom: lh.$spacing-4;
+    border: 1px solid var(--mat-sys-outline);
+    border-radius: lh.$corner-9;
+}

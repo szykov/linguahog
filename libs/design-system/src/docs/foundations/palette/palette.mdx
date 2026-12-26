@@ -1,0 +1,33 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as PaletteStories from './palette.stories';
+
+<Meta of={PaletteStories} />
+
+# Palette
+
+The tones Material makes its colours from. 0 is black and 100 is white.
+
+## When to use it
+
+- **Use it** only in the theme: `lh.$palette` has the shape `mat.theme` accepts.
+- **Don't use it** anywhere else. Take a role from the Colour page instead. The roles replace the colours Material makes from these tones.
+
+## Stories
+
+Every tone of every palette in `lh.$palette`.
+
+<Canvas of={PaletteStories.Palette} sourceState="none" />
+
+## On the word card
+
+Only through the theme, never directly.
+
+## Tokens we change
+
+None directly: `mat.theme` takes the whole palette. Every tone must stay. If a primary tone is missing, Material uses its violet palette and gives no error.
+
+## Links
+
+- [Material Design 3: how the colour system works](https://m3.material.io/styles/color/system/how-the-system-works)
+- [Angular Material: theming](https://material.angular.dev/guide/theming)

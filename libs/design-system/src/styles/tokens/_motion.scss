@@ -1,0 +1,15 @@
+// From the "Motion" part of the Sizes board. Material keeps its own timing inside its components.
+
+// Something appears: hover, the card opening.
+$motion-in: 0.15s;
+
+// Something goes away.
+$motion-out: 0.1s;
+
+/// Put every transition and animation of ours in here, so there is none when the person has turned animations off:
+/// `@include lh.motion { transition: opacity lh.$motion-in; }`
+@mixin motion {
+    @media (prefers-reduced-motion: no-preference) {
+        @content;
+    }
+}

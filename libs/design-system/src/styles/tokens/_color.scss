@@ -1,0 +1,103 @@
+// The roles on the "Colour palette" board, under Material's names, for `mat.theme-overrides`.
+$color-roles: (
+    primary: light-dark(#46602f, #b5e386),
+    on-primary: light-dark(#fff, #141a14),
+    primary-container: light-dark(#d5e0b8, #4a6735),
+    on-primary-container: light-dark(#23251d, #fff),
+    inverse-primary: light-dark(#b5e386, #46602f),
+    error: light-dark(#9c3a24, #f2a48e),
+    on-error: light-dark(#fff, #141a14),
+    error-container: light-dark(#f6ddd3, #6e2a18),
+    surface: light-dark(#eef0e6, #141a14),
+    surface-container: light-dark(#fff, #262f26),
+    surface-variant: light-dark(#e2e6d8, #374336),
+    on-surface: light-dark(#23251d, #f1f3ea),
+    on-surface-variant: light-dark(#4d5046, #bcc6b6),
+    inverse-surface: light-dark(#2e372d, #eef0e6),
+    outline: light-dark(#7d8471, #9aa694),
+    outline-variant: light-dark(#b3baa4, #61705c),
+
+    // The board says so in a sentence: these use the primary container's colour.
+    secondary-container: light-dark(#d5e0b8, #4a6735),
+    tertiary-container: light-dark(#d5e0b8, #4a6735),
+
+    // Not listed by name, but the board writes its text in them on the error container and the inverse surface.
+    on-error-container: light-dark(#5c1c0c, #ffdad0),
+    inverse-on-surface: light-dark(#f1f3ea, #23251d),
+
+    // Not on the board. Each takes the nearest role that is, named here.
+    // on-primary-container
+    on-secondary-container: light-dark(#23251d, #fff),
+    on-tertiary-container: light-dark(#23251d, #fff),
+
+    // on-surface-variant: Material's secondary is a greyer, quieter primary
+    secondary: light-dark(#4d5046, #bcc6b6),
+
+    // primary: Material makes tertiary from the primary palette when it gets one palette
+    tertiary: light-dark(#46602f, #b5e386),
+    surface-tint: light-dark(#46602f, #b5e386),
+
+    // on-primary
+    on-secondary: light-dark(#fff, #141a14),
+    on-tertiary: light-dark(#fff, #141a14),
+
+    // surface and on-surface
+    background: light-dark(#eef0e6, #141a14),
+    surface-bright: light-dark(#eef0e6, #141a14),
+    surface-dim: light-dark(#eef0e6, #141a14),
+    on-background: light-dark(#23251d, #f1f3ea),
+
+    // surface-container: the board has one colour for everything that lies on the surface
+    surface-container-lowest: light-dark(#fff, #262f26),
+    surface-container-low: light-dark(#fff, #262f26),
+    surface-container-high: light-dark(#fff, #262f26),
+
+    // surface-variant: nearest in tone
+    surface-container-highest: light-dark(#e2e6d8, #374336),
+
+    // "Fixed" roles look the same in both themes, so both take a light value: primary-container, inverse-primary,
+    // on-primary-container and primary
+    primary-fixed: light-dark(#d5e0b8, #d5e0b8),
+    secondary-fixed: light-dark(#d5e0b8, #d5e0b8),
+    tertiary-fixed: light-dark(#d5e0b8, #d5e0b8),
+    primary-fixed-dim: light-dark(#b5e386, #b5e386),
+    secondary-fixed-dim: light-dark(#b5e386, #b5e386),
+    tertiary-fixed-dim: light-dark(#b5e386, #b5e386),
+    on-primary-fixed: light-dark(#23251d, #23251d),
+    on-secondary-fixed: light-dark(#23251d, #23251d),
+    on-tertiary-fixed: light-dark(#23251d, #23251d),
+    on-primary-fixed-variant: light-dark(#46602f, #46602f),
+    on-secondary-fixed-variant: light-dark(#46602f, #46602f),
+    on-tertiary-fixed-variant: light-dark(#46602f, #46602f),
+
+    // Black, as in Material: tone 0 of the neutral palette
+    scrim: light-dark(#000, #000),
+    shadow: light-dark(#000, #000)
+);
+
+// "LinguaHog's own" on the same board: Material has no role for these. Other files read them as `var(--lh-gold)`.
+$own-colors: (
+    'gold': light-dark(#f2c230, #f2c230),
+    gold-pale: light-dark(#f8efc4, #4f5b4a),
+    // The light theme's text colour in both themes: gold is equally light in both.
+    on-gold: light-dark(#23251d, #23251d),
+    // The grey behind Close. From the Buttons boards.
+    close-circle: light-dark(rgb(35 37 29 / 13%), rgb(255 255 255 / 13%)),
+    drawing-line: light-dark(#4d5046, #aebaa6),
+    ground: light-dark(#d5e0b8, #2c3f2f),
+    credits: light-dark(#4d5046, #c3cfbb),
+    panel-line: light-dark(#e2e6d8, #465244),
+    selected-row: light-dark(#e3ebcf, #3b562b),
+    selected-tab: light-dark(#46602f, #5d7a44),
+    disabled-text: light-dark(#73766b, #939e8e),
+    hedgehog-spines: light-dark(#4d5046, #74866c),
+    hedgehog-face: light-dark(#eef0e6, #e6eadc),
+    leaf-dark: light-dark(#8fa96a, #6f9152)
+);
+
+/// Writes our own colours as `--lh-*` variables. The themes call it once; nothing else sets these variables.
+@mixin tokens {
+    @each $name, $value in $own-colors {
+        --lh-#{$name}: #{$value};
+    }
+}

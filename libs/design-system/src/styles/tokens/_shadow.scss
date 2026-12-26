@@ -1,0 +1,18 @@
+// From the "Shadows" part of the Sizes board. `light-dark()` takes only colours, so where the dark shadow has another size,
+// both are in the list and the colour of the other theme's one is transparent.
+
+// Panels. Dark has none.
+$shadow-low:
+    0 0 0 1px light-dark(rgb(35 37 29 / 4%), transparent),
+    0 1px 3px 1px light-dark(rgb(35 37 29 / 7%), transparent);
+
+// Menus and opened lists.
+$shadow-middle:
+    0 0 0 1px light-dark(rgb(35 37 29 / 8%), rgb(255 255 255 / 20%)),
+    0 3px 12px 1px light-dark(rgb(35 37 29 / 16%), transparent),
+    0 3px 14px 2px light-dark(transparent, rgb(0 0 0 / 55%));
+
+// The word card and dialogs.
+$shadow-high:
+    0 0 0 1px light-dark(rgb(35 37 29 / 14%), rgb(255 255 255 / 18%)),
+    0 0 14px 5px light-dark(rgb(35 37 29 / 13%), rgb(0 0 0 / 40%));

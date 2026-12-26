@@ -39,6 +39,7 @@ catalog:
     '@angular/material': 22.3.4
     '@angular/platform-browser': 22.3.4
     '@storybook/addon-a11y': 11.0.7
+    '@storybook/addon-docs': 11.0.7
     '@storybook/addon-vitest': 11.0.7
     '@storybook/angular-vite': 11.0.7
     '@vitest/browser-playwright': 5.1.2

@@ -5,7 +5,8 @@
     "type": "module",
     "scripts": {
         "dev": "nx dev extension",
-        "storybook": "nx storybook card",
+        "storybook": "nx storybook design-system",
+        "storybook:card": "nx storybook card",
         "build": "nx run-many -t build",
         "test": "nx run-many -t test",
         "typecheck": "nx run-many -t typecheck",

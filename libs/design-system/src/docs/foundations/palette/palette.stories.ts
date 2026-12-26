@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
 import { expect } from 'storybook/test';
 
-import { tokensIn } from '../tokens';
+import { coloursIn } from '../colours';
 import paletteTheme from './palette-theme.scss?inline';
 import './palette.scss';
 
@@ -24,14 +24,14 @@ const strip = (title: string, tones: [string, string][]): string => {
         </div>`;
 };
 
-const allNeutral = tokensIn('neutral-');
+const allNeutral = coloursIn('neutral-');
 const neutral = allNeutral.filter(([tone]) => !tone.startsWith('variant'));
 const strips = [
-    strip('Primary', tokensIn('primary-')),
-    strip('Secondary', tokensIn('secondary-')),
+    strip('Primary', coloursIn('primary-')),
+    strip('Secondary', coloursIn('secondary-')),
     strip('Neutral', neutral),
-    strip('Neutral variant', tokensIn('neutral-variant-')),
-    strip('Error', tokensIn('error-'))
+    strip('Neutral variant', coloursIn('neutral-variant-')),
+    strip('Error', coloursIn('error-'))
 ];
 const story = {
     template: `<mat-card class="palette" appearance="outlined"><mat-card-content>${strips.join('')}</mat-card-content></mat-card>`
@@ -46,7 +46,7 @@ export const Palette: StoryObj = {
         // Also fails when a tone is missing further down, and when a new Angular Material adds a role we have not set.
         const pairs = paletteTheme.matchAll(/--mat-sys-([\w-]+): light-dark\(#[\da-f]{3,6}, #[\da-f]{3,6}\)/gu);
         const materialRoles = Array.from(pairs, ([, role]) => role ?? '');
-        const ourRoles = tokensIn('role-').map(([role]) => role);
+        const ourRoles = coloursIn('role-').map(([role]) => role);
 
         await expect(ourRoles.toSorted()).toEqual(materialRoles.toSorted());
     }

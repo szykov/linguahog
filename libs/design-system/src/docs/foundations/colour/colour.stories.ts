@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
 import { expect } from 'storybook/test';
 
-import { tokensIn } from '../tokens';
+import { coloursIn } from '../colours';
 import { ownGroups, roleGroups } from './colour-groups';
 import './colour.scss';
 
@@ -70,7 +70,7 @@ const expectTiles = async (canvas: HTMLElement, tokens: [string, string][]): Pro
     }
 };
 
-const roles = tokensIn('role-');
+const roles = coloursIn('role-');
 const rolesStory = { template: board(roles, '--mat-sys-', roleGroups) };
 
 export const Roles: StoryObj = {
@@ -80,7 +80,7 @@ export const Roles: StoryObj = {
     }
 };
 
-const own = tokensIn('own-');
+const own = coloursIn('own-');
 const ownStory = { template: board(own, '--lh-', ownGroups) };
 
 export const OwnColours: StoryObj = {

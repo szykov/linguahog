@@ -22,7 +22,6 @@
             letter-spacing: var(--mat-sys-title-small-tracking);
         }
 
-        // The other styles are for Material's components, or not used. CSS gives no error for a misspelled variable.
         .lh-text--display-large {
             font: var(--mat-sys-display-large);
             letter-spacing: var(--mat-sys-display-large-tracking);

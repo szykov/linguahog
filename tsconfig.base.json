@@ -23,5 +23,11 @@
         "isolatedModules": true, // each file must compile on its own, as the build tools do it
         "verbatimModuleSyntax": true, // type imports must say `import type`
         "skipLibCheck": true // do not check .d.ts files, mostly those of dependencies
+    },
+    // Angular's own checks. Projects without Angular, such as libs/core, ignore them.
+    "angularCompilerOptions": {
+        "strictTemplates": true, // full type checks in templates
+        "strictInjectionParameters": true, // every injected parameter needs a known type
+        "strictInputAccessModifiers": true // a template cannot set a private, protected or readonly input
     }
 }

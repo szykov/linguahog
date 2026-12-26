@@ -15,10 +15,10 @@
 }
 
 // Each table has the text styles of its mode, whatever theme Storybook shows.
-.typography-table--page {
-    @include mat.theme-overrides(lh.$page-text-styles);
+.typography-table--brand {
+    @include mat.theme-overrides(lh.$brand-text-styles);
 }
 
-.typography-table--word-card {
-    @include mat.theme-overrides(lh.$word-card-text-styles);
+.typography-table--plain {
+    @include mat.theme-overrides(lh.$plain-text-styles);
 }

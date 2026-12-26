@@ -24,12 +24,12 @@
         }
     }
 
-    // Six entries per text style, such as `page__body-large-size`.
-    @each $name, $value in lh.$page-text-styles {
-        page__#{$name}: #{$value};
+    // Six entries per text style, such as `brand__body-large-size`.
+    @each $name, $value in lh.$brand-text-styles {
+        brand__#{$name}: #{$value};
     }
 
-    @each $name, $value in lh.$word-card-text-styles {
-        word-card__#{$name}: #{$value};
+    @each $name, $value in lh.$plain-text-styles {
+        plain__#{$name}: #{$value};
     }
 }

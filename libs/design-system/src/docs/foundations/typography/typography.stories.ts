@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { sassValues } from '../sass-values';
 import './typography.scss';
 
-type Mode = 'page' | 'word-card';
+type Mode = 'brand' | 'plain';
 type TextStyle = {
     readonly name: string;
     readonly lang: string;
@@ -86,10 +86,10 @@ const propsOf = (mode: Mode): TypographyProps => {
     return props;
 };
 
-const pagesStory = { template, props: propsOf('page') };
+const brandStory = { template, props: propsOf('brand') };
 
-export const Pages: StoryObj = { render: () => pagesStory };
+export const Brand: StoryObj = { render: () => brandStory };
 
-const wordCardStory = { template, props: propsOf('word-card') };
+const plainStory = { template, props: propsOf('plain') };
 
-export const WordCard: StoryObj = { render: () => wordCardStory };
+export const Plain: StoryObj = { render: () => plainStory };

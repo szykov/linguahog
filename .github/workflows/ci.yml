@@ -51,6 +51,32 @@ jobs:
               with:
                   advanced-security: false
 
+    # Looks for leaked secrets. GitHub's own scanning finds known token types; this also finds generic keys and passwords.
+    secrets:
+        name: Scan for secrets
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        permissions:
+            contents: read
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+                  # The whole history: a deleted secret is still leaked.
+                  fetch-depth: 0
+            - name: Install gitleaks
+              working-directory: ${{ runner.temp }}
+              env:
+                  VERSION: 8.30.1
+                  SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+              run: |
+                  archive="gitleaks_${VERSION}_linux_x64.tar.gz"
+                  curl -fsSLO --retry 5 --retry-all-errors "https://github.com/gitleaks/gitleaks/releases/download/v$VERSION/$archive"
+                  echo "$SHA256  $archive" | sha256sum --check
+                  tar -xzf "$archive" gitleaks
+            - name: Scan
+              run: $RUNNER_TEMP/gitleaks git --redact --verbose
+
     # Blocks a pull request that adds a dependency with a known vulnerability of high severity or worse.
     dependencies:
         name: Review dependencies

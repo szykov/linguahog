@@ -1,4 +1,4 @@
-// The roles on the "Colour palette" board, under Material's names, for `mat.theme-overrides`.
+// Material's colour roles, for `mat.theme-overrides`.
 $color-roles: (
     primary: light-dark(#46602f, #b5e386),
     on-primary: light-dark(#fff, #141a14),
@@ -17,15 +17,15 @@ $color-roles: (
     inverse-primary: light-dark(#b5e386, #46602f),
     on-primary-container: light-dark(#23251d, #fff),
 
-    // The board says so in a sentence: these use the primary container's colour.
+    // The same as primary-container
     secondary-container: light-dark(#d5e0b8, #4a6735),
     tertiary-container: light-dark(#d5e0b8, #4a6735),
 
-    // Not listed by name, but the board writes its text in them on the error container and the inverse surface.
+    // Text on error-container and on inverse-surface
     on-error-container: light-dark(#5c1c0c, #ffdad0),
     inverse-on-surface: light-dark(#f1f3ea, #23251d),
 
-    // Not on the board. Each takes the nearest role that is, named here.
+    // From here on, each role repeats the nearest role above, named in its comment.
     // on-primary-container
     on-secondary-container: light-dark(#23251d, #fff),
     on-tertiary-container: light-dark(#23251d, #fff),
@@ -47,7 +47,7 @@ $color-roles: (
     surface-dim: light-dark(#eef0e6, #141a14),
     on-background: light-dark(#23251d, #f1f3ea),
 
-    // surface-container: the board has one colour for everything that lies on the surface
+    // surface-container: one colour for everything that lies on the surface
     surface-container-lowest: light-dark(#fff, #262f26),
     surface-container-low: light-dark(#fff, #262f26),
     surface-container-high: light-dark(#fff, #262f26),
@@ -75,13 +75,13 @@ $color-roles: (
     shadow: light-dark(#000, #000)
 );
 
-// "LinguaHog's own" on the same board: Material has no role for these. Other files read them as `var(--lh-gold)`.
+// Our own colours: Material has no role for these. Other files read them as `var(--lh-gold)`.
 $own-colors: (
     'gold': light-dark(#f2c230, #f2c230),
     gold-pale: light-dark(#f8efc4, #4f5b4a),
     // The light theme's text colour in both themes: gold is equally light in both.
     on-gold: light-dark(#23251d, #23251d),
-    // The grey behind Close. From the Buttons boards.
+    // The grey behind Close.
     close-circle: light-dark(rgb(35 37 29 / 13%), rgb(255 255 255 / 13%)),
     drawing-line: light-dark(#4d5046, #aebaa6),
     ground: light-dark(#d5e0b8, #2c3f2f),

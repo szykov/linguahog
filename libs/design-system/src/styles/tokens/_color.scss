@@ -1,4 +1,4 @@
-@use 'color-values' as *;
+@use '../primitives/color' as *;
 
 // The colours that more than one role uses.
 $-primary: light-dark($green-38, $green-85);

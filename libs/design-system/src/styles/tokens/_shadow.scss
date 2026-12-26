@@ -1,4 +1,4 @@
-@use 'color-values' as *;
+@use '../primitives/color' as *;
 
 // `light-dark()` takes only colours, not sizes. So a layer whose size differs in dark is listed twice, each transparent in
 // the other mode.

@@ -1,15 +1,20 @@
 @for (board of boards(); track board.scheme) {
     <section [attr.data-scheme]="board.scheme" class="colour-board">
         <h3 class="colour-board__title">{{ board.title }}</h3>
-        <ul class="colour-board__tiles">
-            @for (tile of board.tiles; track tile.name) {
-                <!-- The style is the colour on show, so no class can hold it. -->
-                <!-- eslint-disable-next-line @angular-eslint/template/no-inline-styles -->
-                <li [style]="tile.style" class="colour-board__tile">
-                    <b class="colour-board__name">{{ tile.name }}</b>
-                    <span>{{ tile.value }}</span>
-                </li>
-            }
-        </ul>
+        @for (group of board.groups; track group.title) {
+            <div class="colour-board__group">
+                <h4 class="colour-board__group-title">{{ group.title }}</h4>
+                <ul class="colour-board__tiles">
+                    @for (tile of group.tiles; track tile.name) {
+                        <!-- The style is the colour on show, so no class can hold it. -->
+                        <!-- eslint-disable-next-line @angular-eslint/template/no-inline-styles -->
+                        <li [attr.data-name]="tile.name" [style]="tile.style" class="colour-board__tile">
+                            <b class="colour-board__name">{{ tile.name }}</b>
+                            <span>{{ tile.value }}</span>
+                        </li>
+                    }
+                </ul>
+            </div>
+        }
     </section>
 }

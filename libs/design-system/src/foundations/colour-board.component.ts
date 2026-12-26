@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 
-import type { ColourTile } from './common/colour-tile.type';
+import type { ColourGroup } from './common/colour-group.type';
+import type { ColourTile, TileGroup } from './common/colour-tile.type';
 import type { Token } from './common/token.type';
 import { textColourOn } from './text-colour';
 
@@ -19,13 +20,24 @@ export class ColourBoardComponent {
     /** What code puts before a name to read the colour, such as `--lh-`. */
     public readonly prefix = input.required<string>();
     public readonly tokens = input.required<Token[]>();
+    public readonly groups = input.required<ColourGroup[]>();
 
     protected readonly boards = computed(() => {
-        const light = { scheme: 'light', title: `Light ${this.title()}`, tiles: this.tilesIn('light') };
-        const dark = { scheme: 'dark', title: `Dark ${this.title()}`, tiles: this.tilesIn('dark') };
+        const light = { scheme: 'light', title: `Light ${this.title()}`, groups: this.groupsIn('light') };
+        const dark = { scheme: 'dark', title: `Dark ${this.title()}`, groups: this.groupsIn('dark') };
 
         return [light, dark];
     });
+
+    private groupsIn(scheme: 'dark' | 'light'): TileGroup[] {
+        const tiles = this.tilesIn(scheme);
+
+        return this.groups().map(({ title, names }) => {
+            const group = { title, tiles: names.flatMap((name) => tiles.filter((tile) => tile.name === name)) };
+
+            return group;
+        });
+    }
 
     private tilesIn(scheme: 'dark' | 'light'): ColourTile[] {
         const prefix = this.prefix();

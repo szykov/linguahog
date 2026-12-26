@@ -36,6 +36,17 @@
     line-height: 24px;
 }
 
+.colour-board__group {
+    display: grid;
+    gap: lh.$spacing-8;
+}
+
+.colour-board__group-title {
+    margin: 0;
+    font: inherit;
+    font-weight: 600;
+}
+
 .colour-board__tiles {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -52,7 +63,7 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    min-height: 112px;
+    min-height: 88px;
     padding: lh.$spacing-12 lh.$spacing-8;
     overflow-wrap: anywhere;
 }

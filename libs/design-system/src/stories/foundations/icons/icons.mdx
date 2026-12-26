@@ -1,0 +1,65 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as IconsStories from './icons.stories';
+
+<Meta of={IconsStories} />
+
+# Icons
+
+[Lucide](https://lucide.dev), with its own Angular package. There is no icon component of ours: import an icon from `@lucide/angular` and put it on an `svg`.
+
+```html
+<button matIconButton type="button" aria-label="Close"><svg lucideX></svg></button>
+```
+
+## When to use it
+
+- **Use Lucide** for every icon, never another set or Material's `mat-icon`.
+- **Pick from the ones below first,** so one thing always has the same icon.
+- **One arrow, one meaning:** `lucideChevronDown` opens something in place, `lucideChevronRight` goes to another word or page.
+- **A saved word** has a filled bookmark: add `fill="currentColor"`. All other Lucide icons stay outlines.
+
+## Settings
+
+- **`size`:** `16` inside chips, `20` beside text. The default is 24, for an icon on its own. In an icon button, Material decides the size: change it with its token, `icon-size`.
+- **The line** is 1.8, not Lucide's 2. Each app sets it once: `provideLucideConfig({ strokeWidth: 1.8 })`.
+- **Colour** is that of the text beside it.
+
+Lucide hides icons from screen readers, so an icon button needs an `aria-label`. On pages it also needs a tooltip. The word card can't show tooltips.
+
+## Stories
+
+The icons the design uses.
+
+<Canvas of={IconsStories.InUse} sourceState="none" />
+
+In a `matIconButton`. Play is our own drawing, `playIcon` from `@linguahog/design-system`, shown with Lucide's `lucideIcon`.
+
+<Canvas of={IconsStories.InIconButtons} />
+
+In a button with text: add `matButtonIcon`, and `iconPositionEnd` to put the icon after the text.
+
+<Canvas of={IconsStories.InButtons} />
+
+In a chip: put the icon in a `span` with `matChipAvatar` and `aria-hidden="true"`. Never put `matChipAvatar` on the `svg`: Lucide then removes Material's classes.
+
+<Canvas of={IconsStories.InChips} />
+
+In a list row: put the icon in a `span` with `matListItemIcon` at the start, or `matListItemMeta` at the end. On the `svg` itself, Material fills the drawing.
+
+<Canvas of={IconsStories.InListRows} />
+
+## On the word card
+
+Yes. Sizes are in px, and nothing loads from a server.
+
+## Which file to edit
+
+How icons sit in Material's components is in `src/styles/theme/custom/_icon.scss`.
+
+`src/icons/LICENSE.txt` is Lucide's licence. It must ship with every product that shows the icons.
+
+## Links
+
+- [Lucide: all icons](https://lucide.dev/icons)
+- [Lucide for Angular](https://lucide.dev/guide/packages/angular)

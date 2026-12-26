@@ -1,4 +1,2 @@
-// Our own components are exported here, never Material's.
-export type { IconName, IconSize } from './icon/common/icon.type';
-
-export { IconComponent } from './icon/icon.component';
+// Our own parts are exported here, never Material's or Lucide's.
+export { playIcon } from './icons/play';

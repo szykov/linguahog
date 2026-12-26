@@ -17,7 +17,8 @@ Add `"@linguahog/design-system": "workspace:*"` to the dependencies of the proje
 ```
 
 - **Material components:** import them from `@angular/material`. There are no wrappers.
-- **Our own components:** one that several projects use goes in `libs/ui`, any other in the project that uses it. `libs/ui` is still empty. The one exception is the icon component, `lh-icon`: import `IconComponent` from `@linguahog/design-system`. It is in this library because the stories here need it.
+- **Our own components:** one that several projects use goes in `libs/ui`, any other in the project that uses it. `libs/ui` is still empty.
+- **Icons:** from [Lucide](https://lucide.dev), with `@lucide/angular`. Foundations shows which ones we use, and for what.
 - **Colours:** Foundations shows each name and value.
 - **Text:** a class such as `lh-text--body-large`, or `font: var(--mat-sys-body-large)` in a stylesheet. Foundations shows each style and when to use it. `h1` to `h6` have a style of their own.
 - **Spacing, corners, shadows and motion:** Sass variables, such as `lh.$spacing-16`. The files in `src/styles/primitives/` and `src/styles/variables/` say what each one is for.

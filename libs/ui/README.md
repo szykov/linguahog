@@ -6,18 +6,20 @@ Empty for now. The first shared component adds the `package.json` and the rest o
 
 ## Does it go here?
 
-| The code                                                          | Goes in                                 |
-| ----------------------------------------------------------------- | --------------------------------------- |
-| A component of ours that at least two projects use                | Here                                    |
-| Our icon component, `lh-icon`                                     | `libs/design-system`, see below         |
-| A component of ours that one project uses                         | That project, such as `libs/card`       |
-| Colours, text styles, the theme, stories of Material's components | `libs/design-system`                    |
-| Plain TypeScript that needs neither Angular nor the browser       | `libs/core`                             |
-| A Material component with other defaults                          | Nowhere: use Material's, with our theme |
+| The code                                                          | Goes in                                   |
+| ----------------------------------------------------------------- | ----------------------------------------- |
+| A component of ours that at least two projects use                | Here                                      |
+| An icon                                                           | Nowhere: use `@lucide/angular`, see below |
+| A component of ours that one project uses                         | That project, such as `libs/card`         |
+| Colours, text styles, the theme, stories of Material's components | `libs/design-system`                      |
+| Plain TypeScript that needs neither Angular nor the browser       | `libs/core`                               |
+| A Material component with other defaults                          | Nowhere: use Material's, with our theme   |
 
 Start a component in the project that needs it. Move it here when a second one does.
 
-**Icons are the one exception.** The stories of Material's buttons, fields and menus need them, and `design-system` can't import from here. A story that shows another component of ours with Material, such as the hedgehog on a dialog, goes here, beside that component.
+**Icons need no component of ours.** They come from Lucide: Foundations/Icons in the design system's Storybook shows which ones, and how to use them.
+
+A story that shows a component of ours with Material, such as the hedgehog on a dialog, goes here, beside that component.
 
 ## One folder per component
 

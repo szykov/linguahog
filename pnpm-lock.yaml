@@ -222,6 +222,9 @@ catalogs:
     '@angular/platform-browser':
       specifier: 22.3.4
       version: 22.3.4
+    '@lucide/angular':
+      specifier: 1.94.0
+      version: 1.94.0
     '@storybook/addon-a11y':
       specifier: 11.0.7
       version: 11.0.7
@@ -413,12 +416,12 @@ importers:
 
   libs/design-system:
     dependencies:
-      '@angular/core':
-        specifier: 'catalog:'
-        version: 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)
       '@angular/material':
         specifier: 'catalog:'
         version: 22.3.4(74adc102f89988593fa415996fbb02b8)
+      '@lucide/angular':
+        specifier: 'catalog:'
+        version: 1.94.0(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))
     devDependencies:
       '@analogjs/vite-plugin-angular':
         specifier: 'catalog:'
@@ -447,6 +450,9 @@ importers:
       '@angular/compiler-cli':
         specifier: 'catalog:'
         version: 22.3.4(@angular/compiler@22.3.4)(typescript@6.0.3)
+      '@angular/core':
+        specifier: 'catalog:'
+        version: 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)
       '@angular/forms':
         specifier: 'catalog:'
         version: 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2)
@@ -1520,6 +1526,12 @@ packages:
     resolution: {integrity: sha512-UP0dMDLQ9z8V7VcasGsd9zvHdwwsYT2tQ7u37h5sGzoyLB+S3UHPEzj9lssH7JqF/U8kB3IwJGkYwLTOkoEzNw==}
     cpu: [x64]
     os: [win32]
+
+  '@lucide/angular@1.94.0':
+    resolution: {integrity: sha512-nY1hUfAkJEXOZNEf86Fx8KN4w8oFbiMWg+D1wxdMF4145Xu2wp9NnOkhBKgvvgbNJpWQXgPKMW86eNOhupw40w==}
+    peerDependencies:
+      '@angular/common': '>=17.0.0'
+      '@angular/core': '>=17.0.0'
 
   '@mdx-js/react@3.1.1':
     resolution: {integrity: sha512-f++rKLQgUVYDAtECQ6fn/is15GkEH9+nZPM3MS0RcxVqoTfawHvDlSCH7JbMhAM6uJ32v3eXLvLmLvjGu7PTQw==}
@@ -6394,6 +6406,12 @@ snapshots:
 
   '@lmdb/lmdb-win32-x64@3.5.9':
     optional: true
+
+  '@lucide/angular@1.94.0(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))':
+    dependencies:
+      '@angular/common': 22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2)
+      '@angular/core': 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)
+      tslib: 2.9.1
 
   '@mdx-js/react@3.1.1(@types/react@19.3.4)(react@19.3.1)':
     dependencies:

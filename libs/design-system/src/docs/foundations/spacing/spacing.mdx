@@ -1,0 +1,11 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as Stories from './spacing.stories';
+
+<Meta of={Stories} />
+
+# Spacing
+
+Sass variables, such as `lh.$spacing-16`, for padding, margins and gaps. The values are in `src/styles/tokens/_spacing.scss`. They are in px on pages too: only text sizes become rem there.
+
+<Canvas of={Stories.Spacing} sourceState="none" />

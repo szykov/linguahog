@@ -1,48 +1,38 @@
-import { MatCardModule } from '@angular/material/card';
-
 import type { Meta, StoryObj } from '@storybook/angular-vite';
-import { moduleMetadata } from '@storybook/angular-vite';
 
 import './typography.scss';
 
-const meta: Meta = {
-    title: 'Foundations/Typography',
-    decorators: [moduleMetadata({ imports: [MatCardModule] })]
-};
+const meta: Meta = { title: 'Foundations/Typography' };
 
 export default meta;
 
 const websiteAndWordCard = {
     template: `
         <div class="typography__columns">
-            <mat-card class="typography__panel typography--page" appearance="outlined">
-                <mat-card-header><mat-card-title>On the website</mat-card-title></mat-card-header>
-                <mat-card-content>
-                    <p>Titles and saved words in Literata, the rest in the computer’s font. Sizes in rem.</p>
-                    <div style="font: var(--mat-sys-display-large)">Look up a word where you read it</div>
-                    <p>57/64, semibold</p>
-                    <div style="font: var(--mat-sys-display-small)">Saved words</div>
-                    <p>36/44, semibold</p>
-                    <div style="font: var(--mat-sys-headline-medium)" lang="da">stærk</div>
-                    <p>28/36, semibold</p>
-                    <div style="font: var(--mat-sys-body-large)">I’ll stop underlining it on the pages you read.</div>
-                    <p>16/24, regular</p>
-                    <div><span style="font: var(--mat-sys-label-large)">Add a language</span> 64 of 100</div>
-                    <p>14/20, semibold and regular</p>
-                </mat-card-content>
-            </mat-card>
-            <mat-card class="typography__panel typography--word-card" appearance="outlined">
-                <mat-card-header><mat-card-title>On other people’s websites</mat-card-title></mat-card-header>
-                <mat-card-content>
-                    <p>Everything in the computer’s font, Segoe UI first. Sizes in px.</p>
-                    <div style="font: var(--mat-sys-headline-medium)">strong, spicy</div>
-                    <p>28/36, semibold</p>
-                    <div style="font: var(--mat-sys-body-large)" lang="da">Hun er stærkere end mig.</div>
-                    <p>16/24, regular</p>
-                    <div><span style="font: var(--mat-sys-label-large)">Meanings</span> Danish adjective</div>
-                    <p>14/20, semibold and regular</p>
-                </mat-card-content>
-            </mat-card>
+            <section class="typography__samples typography--page">
+                <h2 class="typography__title">On the website</h2>
+                <p>Titles and saved words in Literata, the rest in the computer’s font. Sizes in rem.</p>
+                <div style="font: var(--mat-sys-display-large)">Look up a word where you read it</div>
+                <p>57/64, semibold</p>
+                <div style="font: var(--mat-sys-display-small)">Saved words</div>
+                <p>36/44, semibold</p>
+                <div style="font: var(--mat-sys-headline-medium)" lang="da">stærk</div>
+                <p>28/36, semibold</p>
+                <div style="font: var(--mat-sys-body-large)">I’ll stop underlining it on the pages you read.</div>
+                <p>16/24, regular</p>
+                <div><span style="font: var(--mat-sys-label-large)">Add a language</span> 64 of 100</div>
+                <p>14/20, semibold and regular</p>
+            </section>
+            <section class="typography__samples typography--word-card">
+                <h2 class="typography__title">On other people’s websites</h2>
+                <p>Everything in the computer’s font, Segoe UI first. Sizes in px.</p>
+                <div style="font: var(--mat-sys-headline-medium)">strong, spicy</div>
+                <p>28/36, semibold</p>
+                <div style="font: var(--mat-sys-body-large)" lang="da">Hun er stærkere end mig.</div>
+                <p>16/24, regular</p>
+                <div><span style="font: var(--mat-sys-label-large)">Meanings</span> Danish adjective</div>
+                <p>14/20, semibold and regular</p>
+            </section>
         </div>`
 };
 
@@ -94,29 +84,23 @@ export const AllStyles: StoryObj = {
     render: () => allStyles
 };
 
-const schemes = ['light', 'dark'];
-
-const weightPanels = schemes.map((scheme) => {
-    return `
-        <mat-card class="typography__panel typography__panel--${scheme} typography--page" appearance="outlined">
-            <mat-card-content>
-                <div class="typography__weight">
-                    <span style="font: var(--mat-sys-display-small); font-weight: 400">Look up a word</span>
-                    <span class="typography__quiet">Regular 400</span>
-                </div>
-                <div class="typography__weight">
-                    <span style="font: var(--mat-sys-display-small); font-weight: 500">Look up a word</span>
-                    <span class="typography__quiet">Medium 500</span>
-                </div>
-                <div class="typography__weight">
-                    <span style="font: var(--mat-sys-display-small)">Look up a word</span>
-                    <span class="typography__name">Semibold 600, ours</span>
-                </div>
-            </mat-card-content>
-        </mat-card>`;
-});
-
-const weights = { template: `<div class="typography__columns">${weightPanels.join('')}</div>` };
+const weights = {
+    template: `
+        <div class="typography--page">
+            <div class="typography__weight">
+                <span class="typography__quiet">Regular 400</span>
+                <span style="font: var(--mat-sys-display-small); font-weight: 400">Look up a word</span>
+            </div>
+            <div class="typography__weight">
+                <span class="typography__quiet">Medium 500</span>
+                <span style="font: var(--mat-sys-display-small); font-weight: 500">Look up a word</span>
+            </div>
+            <div class="typography__weight">
+                <span class="typography__name">Semibold 600, ours</span>
+                <span style="font: var(--mat-sys-display-small)">Look up a word</span>
+            </div>
+        </div>`
+};
 
 export const LiterataWeights: StoryObj = {
     name: 'Weights of Literata',

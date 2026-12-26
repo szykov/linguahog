@@ -32,8 +32,8 @@ jobs:
                   node-version-file: .node-version
                   package-manager-cache: false
             - run: pnpm install --frozen-lockfile
-            # The card tests run headless, so the smaller headless browser is enough.
-            - run: pnpm --filter @linguahog/card exec playwright install --with-deps --only-shell chromium
+            # One browser for the tests of every library. They run headless, so the smaller headless browser is enough.
+            - run: pnpm exec playwright install --with-deps --only-shell chromium
             - run: pnpm check
 
     # Looks for security mistakes in the workflow files.

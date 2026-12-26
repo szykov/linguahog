@@ -6,6 +6,7 @@ Browser extension (WXT, Manifest V3, Chrome first) that shows a word card on any
 
 - `apps/extension`: WXT. `background.ts` injects `card.content.ts` on a toolbar click.
 - `libs/card`: the word card, Angular and Material. Depends on no other project.
+- `libs/design-system`: Angular Material styles and our own parts, as TypeScript and Sass. Other projects import `src/index.ts` and `@use '@linguahog/design-system/styles' as lh;`, nothing deeper. Its rules are in `src/start-here.mdx`.
 - `libs/core`: plain TypeScript. No Angular, no other project; ESLint enforces it.
 
 Libraries are used as TypeScript source. They have no build step.
@@ -14,10 +15,10 @@ Libraries are used as TypeScript source. They have no build step.
 
 - `pnpm check`: format, lint, types, tests and build. Run it before you call work done.
 - `pnpm format`: Prettier. Run it last, after any `eslint --fix`. That fix can also add or remove dependencies in `package.json`, so check the diff.
-- `pnpm nx test card`: one task in one project. All three have `lint` and `typecheck`; only `card` and `core` have `test`; only `extension` has `build`.
-- `pnpm storybook`: the card on its own, port 6006.
+- `pnpm nx test card`: one task in one project. All have `lint` and `typecheck`; all but `extension` have `test`; only `extension` has `build`.
+- `pnpm storybook`: the design system, port 6007. `pnpm storybook:card`: the card on its own, port 6006.
 - `pnpm dev`: the extension in a browser. Rebuilds on `.ts` changes only; restart it after `.html` or `.scss` changes.
-- `pnpm --filter @linguahog/card exec playwright install chromium`: needed for the card tests, once and again after each Playwright update.
+- `pnpm exec playwright install chromium`: needed for the card and design system tests, once and again after each Playwright update.
 
 ## The card runs on other people's pages
 
@@ -30,6 +31,7 @@ Libraries are used as TypeScript source. They have no build step.
 ## Tests
 
 - Card: stories in `*.stories.ts`, run in Chromium by Vitest. Put assertions in `play`. Every story is also checked for accessibility; a violation fails the test.
+- Design system: the same, but every story runs twice, in light and in dark.
 - Core: `*.spec.ts`, run in Node.
 - Nothing tests the toolbar click or the built extension. After changing `apps/extension` or `mount-word-card.ts`, load the build in Chrome and click.
 
@@ -47,7 +49,7 @@ Libraries are used as TypeScript source. They have no build step.
 
 ## Lint
 
-- One root `eslint.config.mjs`, built on `lint-suite`. Fix the code rather than turn a rule off; if you must, say why in a comment.
+- Shared rules are in the root `eslint.config.mjs` and `stylelint.config.mjs`, both built on `lint-suite`. ESLint rules for one project go in that project's own `eslint.config.mjs`, which extends the root one. Stylelint runs in `card` and `design-system`; it bans `.mat-*` selectors and setting `--mat-*` variables. Fix the code rather than turn a rule off; if you must, say why in a comment.
 
 ## Git
 

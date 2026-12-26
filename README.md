@@ -21,6 +21,7 @@ Then select a word on any page and click the LinguaHog button in the toolbar.
 
 - [Extension](apps/extension): the browser extension itself
 - [Card](libs/card): the word card it shows
+- [Design system](libs/design-system): Angular Material in our style, and our own parts
 - [Core](libs/core): language logic, without any UI
 
 ## More

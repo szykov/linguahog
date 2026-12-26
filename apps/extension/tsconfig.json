@@ -7,10 +7,5 @@
         "declarationDir": "../../.wxt/dts" // ends up as apps/extension/.wxt/dts
     },
     "include": [".wxt/wxt.d.ts", "wxt.config.ts", "entrypoints/**/*.ts", "../../libs/*/src/**/*.ts"],
-    "exclude": ["../../libs/**/*.spec.ts", "../../libs/**/*.stories.ts"],
-    "angularCompilerOptions": {
-        "strictTemplates": true, // full type checks in templates
-        "strictInjectionParameters": true, // every injected parameter needs a known type
-        "strictInputAccessModifiers": true // a template cannot set a private, protected or readonly input
-    }
+    "exclude": ["../../libs/**/*.spec.ts", "../../libs/**/*.stories.ts"]
 }

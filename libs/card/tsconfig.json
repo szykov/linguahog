@@ -1,9 +1,4 @@
 {
     "extends": "../../tsconfig.base.json",
-    "include": ["src/**/*.ts", ".storybook/*.ts", "vitest.config.ts"],
-    "angularCompilerOptions": {
-        "strictTemplates": true, // full type checks in templates
-        "strictInjectionParameters": true, // every injected parameter needs a known type
-        "strictInputAccessModifiers": true // a template cannot set a private, protected or readonly input
-    }
+    "include": ["src/**/*.ts", ".storybook/*.ts", "vitest.config.ts"]
 }

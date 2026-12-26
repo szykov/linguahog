@@ -20,7 +20,7 @@ updates:
           angular:
               patterns: ['@angular/*', '@angular-devkit/*', '@analogjs/*', typescript]
           lint:
-              patterns: [eslint, lint-suite, prettier]
+              patterns: [eslint, lint-suite, prettier, stylelint]
           storybook:
               patterns: [storybook, '@storybook/*']
           vitest:

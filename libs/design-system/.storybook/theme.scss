@@ -1,0 +1,18 @@
+@use '@angular/material' as mat;
+
+// Material's default theme, for this Storybook only. Our own theme replaces it (LH-25).
+html {
+    @include mat.theme(
+        (
+            color: mat.$azure-palette,
+            typography: system-ui,
+            density: 0
+        )
+    );
+}
+
+// Puts stories on the theme's background. Keep this when the theme changes.
+body {
+    color: var(--mat-sys-on-surface);
+    background: var(--mat-sys-surface);
+}

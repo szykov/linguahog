@@ -1,0 +1,40 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Start here" />
+
+# LinguaHog design system
+
+Angular Material, styled to match the LinguaHog canvas, plus the few parts Material does not have. The word card uses it first. Pages can use it later.
+
+Use the sun or moon button in the toolbar to switch between light and dark. Every story is tested in both.
+
+## Use it
+
+Add `"@linguahog/design-system": "workspace:*"` to the project's dependencies, then import the styles:
+
+```scss
+@use '@linguahog/design-system/styles' as lh;
+```
+
+- **Material components:** import them from `@angular/material`. The theme styles them, so there are no wrappers.
+- **Our own parts:** import them from `@linguahog/design-system`.
+
+The theme and the parts are still to come. Until then, this Storybook shows Material's default theme.
+
+## Rules
+
+1. **Whole theme:** `mat.theme`, then `mat.theme-overrides`.
+2. **One component:** its own overrides mixin, such as `mat.button-overrides`.
+3. **Our own parts:** Material's variables, such as `var(--mat-sys-primary)`. Add an `--lh-*` variable only for what Material lacks, such as gold.
+4. **Never** style `.mat-*` classes or set `--mat-*` variables by hand; Stylelint reports both. Where no token exists, a class of ours on the element may set plain CSS, but only where an issue says so.
+5. **Heights:** density stays at 0. Set each height in that component's overrides. Do not call the separate density mixins with a bare number: they give Material 2 heights.
+6. **Accepted differences** from the canvas are listed on its Change board, under "What Material's settings can't change". Anything else that tokens cannot do needs a part of our own.
+7. **Two modes:** the word card uses px and the computer's font. Pages use rem, and Literata for titles.
+8. **Overlays** (menu, dialog, select, autocomplete, snack bar, tooltip and so on) get stories here, but stay banned in the word card.
+9. **Styles are mixins,** not a global stylesheet, because a global stylesheet cannot reach into the word card's shadow root.
+10. **No wrappers:** do not wrap Material components in components of our own.
+
+## Links
+
+- [Material Design 3](https://m3.material.io/)
+- [Angular Material](https://material.angular.dev/) and its [theming guide](https://material.angular.dev/guide/theming)

@@ -1,0 +1,7 @@
+{
+    "extends": "../../tsconfig.base.json",
+    "include": ["src/**/*.ts", ".storybook/*.ts", "vitest.config.ts"],
+    "compilerOptions": {
+        "types": ["vite/client"] // lets Storybook's preview import a stylesheet
+    }
+}

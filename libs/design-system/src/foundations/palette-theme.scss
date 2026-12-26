@@ -1,0 +1,11 @@
+@use '@angular/material' as mat;
+@use '../styles' as lh;
+
+// What Material makes of our palette, for the tests in `colour.stories.ts`. No page loads it.
+html {
+    @include mat.theme(
+        (
+            color: lh.$palette
+        )
+    );
+}

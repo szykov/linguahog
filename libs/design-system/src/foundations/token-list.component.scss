@@ -1,0 +1,71 @@
+@use '@angular/material' as mat;
+@use '../styles' as lh;
+
+:host {
+    display: block;
+    padding: lh.$spacing-24;
+    color: var(--mat-sys-on-surface);
+    background: var(--mat-sys-surface);
+
+    // Until the themes do both (LH-25).
+    @include mat.theme-overrides(lh.$color-roles);
+    @include lh.tokens;
+}
+
+.token-list {
+    display: grid;
+    gap: lh.$spacing-16;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.token-list__row {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 2fr) minmax(0, 3fr);
+    gap: lh.$spacing-24;
+    align-items: center;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.token-list__sample {
+    box-sizing: border-box;
+    height: 48px;
+    background-color: var(--mat-sys-surface-container);
+
+    &[data-property='background-color'],
+    &[data-property='border-radius'] {
+        border: 1px solid var(--mat-sys-outline-variant);
+    }
+
+    &[data-property='width'] {
+        height: 16px;
+        background-color: var(--mat-sys-primary);
+    }
+
+    &[data-property='transition-duration'] {
+        border: 1px solid var(--mat-sys-outline-variant);
+
+        // The default is `all`, which would animate even with animations off.
+        transition-property: none;
+
+        @include lh.motion {
+            transition-property: background-color;
+        }
+
+        &:hover {
+            background-color: var(--mat-sys-primary);
+        }
+    }
+}
+
+.token-list__name {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.token-list__value {
+    color: var(--mat-sys-on-surface-variant);
+    overflow-wrap: anywhere;
+}

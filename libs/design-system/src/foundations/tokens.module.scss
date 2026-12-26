@@ -1,0 +1,31 @@
+@use 'sass:meta';
+@use '../styles' as lh;
+@use '../styles/tokens/color';
+
+// Hands the Sass values to the Foundations stories, so the pages cannot show anything but the real ones.
+// stylelint-disable-next-line selector-pseudo-class-no-unknown -- CSS modules define it, not CSS.
+:export {
+    @each $name, $value in color.$own-colors {
+        own-#{$name}: #{$value};
+    }
+
+    @each $name, $value in lh.$color-roles {
+        role-#{$name}: #{$value};
+    }
+
+    @each $tone, $value in lh.$palette {
+        @if meta.type-of($value) == 'map' {
+            @each $inner-tone, $inner-value in $value {
+                #{$tone}-#{$inner-tone}: #{$inner-value};
+            }
+        } @else {
+            primary-#{$tone}: #{$value};
+        }
+    }
+
+    @each $name, $value in meta.module-variables('lh') {
+        @if meta.type-of($value) != 'map' {
+            #{$name}: #{$value};
+        }
+    }
+}

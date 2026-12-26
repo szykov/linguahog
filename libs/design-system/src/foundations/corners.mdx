@@ -1,0 +1,22 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as Stories from './corners.stories';
+
+<Meta of={Stories} />
+
+# Corners
+
+Sass variables, such as `lh.$corner-9`. The word card may use all of them.
+
+- `$corner-9`: buttons, fields, chips, menus, tooltips
+- `$corner-12`: cards, panels, message boxes
+- `$corner-15`: windows: the word card, dialogs
+- `$corner-full`: icon buttons, switches, badges
+
+Two exceptions: select lists have 4 px corners, because Material fixes them. Select, autocomplete and time lists are square on the side that touches the field.
+
+<Canvas of={Stories.Corners} sourceState="none" />
+
+## Links
+
+- [Material Design 3: corner radius](https://m3.material.io/styles/shape/corner-radius-scale)

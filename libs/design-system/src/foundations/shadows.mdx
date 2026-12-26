@@ -1,0 +1,21 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as Stories from './shadows.stories';
+
+<Meta of={Stories} />
+
+# Shadows
+
+Sass variables, such as `lh.$shadow-low`. Each one works in light and dark. The word card may use all of them.
+
+- `$shadow-low`: panels; none in dark
+- `$shadow-middle`: menus and opened lists
+- `$shadow-high`: the word card, dialogs
+
+The snack bar keeps Material's own shadow, because no setting changes it.
+
+<Canvas of={Stories.Shadows} sourceState="none" />
+
+## Links
+
+- [Material Design 3: elevation](https://m3.material.io/styles/elevation/overview)

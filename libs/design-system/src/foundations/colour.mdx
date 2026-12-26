@@ -1,0 +1,63 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as Stories from './colour.stories';
+
+<Meta of={Stories} />
+
+# Colour
+
+Each value is `light-dark(light, dark)`. The sample shows the mode picked in the toolbar. The word card may use all of them.
+
+Use a role, such as `var(--mat-sys-primary)`, never a hex value or a tone. Take one of our own `--lh-*` colours only for what it is named after.
+
+**Contrast:** put a colour only on the role it belongs to, such as `on-primary` on `primary`. Check any other pair first: 4.5 : 1 for text.
+
+## Material's roles
+
+`lh.$color-roles`, for `mat.theme-overrides`. Roles that the canvas does not list take the nearest one that it does; `tokens/_color.scss` says which.
+
+<Canvas of={Stories.Roles} sourceState="none" />
+
+## Our own
+
+Material has no role for these. `lh.tokens` writes them, and the theme calls it once.
+
+- `--lh-gold`, `--lh-gold-pale`: the clicked form of a word, and the pale part of it
+- `--lh-on-gold`: text on gold, the same in both modes
+- `--lh-close-circle`: the circle behind Close
+- `--lh-ground`, `--lh-credits`: the ground on the word card, and the credits on it
+- `--lh-panel-line`: lines inside panels
+- `--lh-selected-row`, `--lh-selected-tab`: the selected table row, and the selected tab
+- `--lh-disabled-text`: text of disabled controls
+- `--lh-drawing-line`, `--lh-hedgehog-spines`, `--lh-hedgehog-face`, `--lh-leaf-dark`: drawings only
+
+<Canvas of={Stories.OwnColours} sourceState="none" />
+
+## Tones
+
+`lh.$palette`, for `mat.theme`. Only the theme uses it. The roles above replace the colours Material makes from it.
+
+### Primary
+
+<Canvas of={Stories.PrimaryTones} sourceState="none" />
+
+### Secondary
+
+<Canvas of={Stories.SecondaryTones} sourceState="none" />
+
+### Neutral
+
+<Canvas of={Stories.NeutralTones} sourceState="none" />
+
+### Neutral variant
+
+<Canvas of={Stories.NeutralVariantTones} sourceState="none" />
+
+### Error
+
+<Canvas of={Stories.ErrorTones} sourceState="none" />
+
+## Links
+
+- [Material Design 3: colour roles](https://m3.material.io/styles/color/roles)
+- [Angular Material: system variables](https://material.angular.dev/guide/system-variables)

@@ -1,13 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 
 import type { ColourGroup } from './common/colour-group.type';
-import type { ColourTile, TileGroup } from './common/colour-tile.type';
+import type { ColourTile } from './common/colour-tile.type';
 import type { Token } from './common/token.type';
 import { textColourOn } from './text-colour';
 
 const LIGHT_DARK = /^light-dark\((?<light>rgba?\([^)]*\)|[^,]+), (?<dark>.+)\)$/u;
 
-/** Shows colours as tiles, in light and in dark, like the "Colour palette" board. Only for the Foundations pages. */
+/** Shows each group of colours as tiles, in light and in dark, like the "Colour palette" board. Only for the Foundations pages. */
 @Component({
     selector: 'lh-colour-board',
     templateUrl: './colour-board.component.html',
@@ -15,29 +15,25 @@ const LIGHT_DARK = /^light-dark\((?<light>rgba?\([^)]*\)|[^,]+), (?<dark>.+)\)$/
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ColourBoardComponent {
-    /** What the colours are, such as `roles`. */
-    public readonly title = input.required<string>();
     /** What code puts before a name to read the colour, such as `--lh-`. */
     public readonly prefix = input.required<string>();
     public readonly tokens = input.required<Token[]>();
     public readonly groups = input.required<ColourGroup[]>();
 
     protected readonly boards = computed(() => {
-        const light = { scheme: 'light', title: `Light ${this.title()}`, groups: this.groupsIn('light') };
-        const dark = { scheme: 'dark', title: `Dark ${this.title()}`, groups: this.groupsIn('dark') };
-
-        return [light, dark];
-    });
-
-    private groupsIn(scheme: 'dark' | 'light'): TileGroup[] {
-        const tiles = this.tilesIn(scheme);
+        const light = this.tilesIn('light');
+        const dark = this.tilesIn('dark');
 
         return this.groups().map(({ title, names }) => {
-            const group = { title, tiles: names.flatMap((name) => tiles.filter((tile) => tile.name === name)) };
+            // In the group's order, not the order of the tokens.
+            const inGroup = (tiles: ColourTile[]): ColourTile[] => names.flatMap((name) => tiles.filter((tile) => tile.name === name));
+            const lightMode = { scheme: 'light', title: 'Light', tiles: inGroup(light) };
+            const darkMode = { scheme: 'dark', title: 'Dark', tiles: inGroup(dark) };
+            const board = { title, modes: [lightMode, darkMode] };
 
-            return group;
+            return board;
         });
-    }
+    });
 
     private tilesIn(scheme: 'dark' | 'light'): ColourTile[] {
         const prefix = this.prefix();

@@ -3,19 +3,42 @@
 
 :host {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
-    gap: lh.$spacing-16;
+    gap: lh.$spacing-24;
     font:
         14px/20px system-ui,
         sans-serif;
 }
 
 .colour-board {
-    display: flex;
-    flex-direction: column;
-    gap: lh.$spacing-16;
-    padding: lh.$spacing-24;
+    display: grid;
+    gap: lh.$spacing-12;
+    padding: lh.$spacing-16;
+    border: 1px solid var(--mat-sys-outline-variant);
     border-radius: lh.$corner-15;
+
+    // Not the surface colour: one of the two modes on it always has that.
+    @include foundation-theme($background: var(--mat-sys-surface-container));
+}
+
+.colour-board__title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+}
+
+.colour-board__modes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: lh.$spacing-16;
+}
+
+.colour-board__mode {
+    display: grid;
+    gap: lh.$spacing-8;
+    align-content: start;
+    padding: lh.$spacing-16;
+    border-radius: lh.$corner-12;
 
     @include foundation-theme;
 
@@ -29,19 +52,7 @@
     }
 }
 
-.colour-board__title {
-    margin: 0;
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 24px;
-}
-
-.colour-board__group {
-    display: grid;
-    gap: lh.$spacing-8;
-}
-
-.colour-board__group-title {
+.colour-board__mode-title {
     margin: 0;
     font: inherit;
     font-weight: 600;
@@ -54,7 +65,7 @@
     margin: 0;
     overflow: hidden;
     list-style: none;
-    border-radius: lh.$corner-12;
+    border-radius: lh.$corner-9;
     box-shadow: 0 0 0 1px var(--mat-sys-outline-variant);
 }
 

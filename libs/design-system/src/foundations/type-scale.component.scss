@@ -1,0 +1,34 @@
+@use '@angular/material' as mat;
+@use '../styles/fonts/literata';
+@use '../styles/tokens/typography';
+
+.type-scale {
+    font: var(--mat-sys-body-medium);
+
+    // Each mode sets its own tokens, whatever theme Storybook uses.
+    &--page {
+        @include literata.font-faces;
+        @include mat.theme-overrides(typography.overrides(page));
+    }
+
+    &--word-card {
+        @include mat.theme-overrides(typography.overrides(word-card));
+    }
+
+    &__row {
+        display: grid;
+        grid-template-columns: 152px 72px minmax(0, 1fr);
+        gap: 16px;
+        align-items: center;
+        padding: 8px 0;
+        border-top: 1px solid var(--mat-sys-outline-variant);
+    }
+
+    @each $role in display, headline, title, body, label {
+        @each $size in large, medium, small {
+            &__sample--#{$role}-#{$size} {
+                font: var(--mat-sys-#{$role}-#{$size});
+            }
+        }
+    }
+}

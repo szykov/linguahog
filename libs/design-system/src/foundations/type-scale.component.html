@@ -1,0 +1,11 @@
+<div [class.type-scale--page]="mode() === 'page'" [class.type-scale--word-card]="mode() === 'word-card'" class="type-scale">
+    @for (style of styles; track style.name) {
+        <div class="type-scale__row">
+            <span>{{ style.name }}</span>
+            <span>{{ style.size }}/{{ style.line }}</span>
+            <span [attr.data-style]="style.name" [class]="`type-scale__sample--${style.name}`" [lang]="style.lang">{{
+                style.text
+            }}</span>
+        </div>
+    }
+</div>

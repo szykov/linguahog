@@ -1,0 +1,51 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as TypographyStories from './typography.stories';
+
+<Meta of={TypographyStories} />
+
+# Typography
+
+Material has 15 text styles. Ours have the same names, with the sizes and weights of the canvas. The values are in `src/styles/tokens/_typography.scss`.
+
+Titles and labels are semibold (600), body text is regular (400). There is no letter spacing.
+
+## Which style to use
+
+- `display-large`: the headline of the landing page, once
+- `display-small`: page titles, and the landing page headline on phones
+- `headline-medium`, `headline-small`: titles: saved words, dialogs, the translation
+- `title-large`, `title-medium`: headings of cards, toolbars and panels
+- `title-small`: tabs and table headings
+- `body-large`: reading text, fields, lists
+- `body-medium`, `body-small`: hints, second lines, tooltips
+- `label-large`, `label-medium`, `label-small`: buttons, chips, badges
+
+Do not use `display-medium` and `headline-large`: nothing on the canvas needs them.
+
+In our own parts, use the whole style: `font: var(--mat-sys-body-large);`.
+
+## Pages
+
+Display and headline styles use Literata. The rest use the computer's font. Sizes are in rem.
+
+<Canvas of={TypographyStories.Page} />
+
+Literata comes from files in this library, in semibold only, for Latin and Cyrillic. Greek and Vietnamese titles fall back to Georgia. It is free to use under the [Open Font License](https://openfontlicense.org/); its text is next to the files.
+
+## Word card
+
+The word card may use all of these styles. It uses the computer's font everywhere, Segoe UI first, and never loads Literata. Sizes are in px, because rem follows the website's own root font size.
+
+<Canvas of={TypographyStories.WordCard} />
+
+## Tokens we change
+
+For each style: its short token, such as `body-large`, and `-font`, `-size`, `-line-height`, `-weight` and `-tracking`. For `label-large` and `label-medium` also `-weight-prominent`.
+
+Change values in `_typography.scss`, never one token on its own: components read the separate tokens, our parts read the short one.
+
+## Links
+
+- [Material Design 3: typography](https://m3.material.io/styles/typography/overview)
+- [Angular Material: theming](https://material.angular.dev/guide/theming)

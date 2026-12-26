@@ -1,0 +1,87 @@
+@use 'sass:list';
+@use 'sass:map';
+@use 'sass:math';
+
+// Text styles, as on the canvas's Typography board. `$mode` is `word-card` (px, the computer's font everywhere) or `page`
+// (rem, Literata for the big titles).
+
+$-plain: ('Segoe UI', system-ui, -apple-system, 'Roboto', sans-serif);
+$-brand: ('Literata', 'Georgia', serif);
+$-regular: 400;
+$-semibold: 600;
+
+// Size, line height, weight, and `brand` for the styles that get Literata on pages.
+$-styles: (
+    display-large: 57px 64px $-semibold brand,
+    display-medium: 45px 52px $-semibold brand,
+    display-small: 36px 44px $-semibold brand,
+    headline-large: 32px 40px $-semibold brand,
+    headline-medium: 28px 36px $-semibold brand,
+    headline-small: 28px 36px $-semibold brand,
+    title-large: 16px 24px $-semibold plain,
+    title-medium: 16px 24px $-semibold plain,
+    title-small: 14px 20px $-semibold plain,
+    body-large: 16px 24px $-regular plain,
+    body-medium: 14px 20px $-regular plain,
+    body-small: 14px 20px $-regular plain,
+    label-large: 14px 20px $-semibold plain,
+    label-medium: 14px 20px $-semibold plain,
+    label-small: 14px 20px $-semibold plain
+);
+
+@function -family($name, $mode) {
+    @if $mode != word-card and $mode != page {
+        @error 'Unknown mode "#{$mode}". Use word-card or page.';
+    }
+
+    @return if(sass($name == brand and $mode == page): $-brand; else: $-plain);
+}
+
+@function -length($px, $mode) {
+    @return if(sass($mode == page): math.div($px, 16px) * 1rem; else: $px);
+}
+
+/// The `typography` value for `mat.theme`. Material has one weight for titles and body text, so this is not enough:
+/// add `overrides` too.
+@function fonts($mode) {
+    @return (
+        plain-family: -family(plain, $mode),
+        brand-family: -family(brand, $mode),
+        bold-weight: $-semibold,
+        medium-weight: $-semibold,
+        regular-weight: $-regular
+    );
+}
+
+/// Every type token of the 15 styles, for `mat.theme-overrides`.
+@function overrides($mode) {
+    $tokens: ();
+
+    @each $style, $values in $-styles {
+        $size: -length(list.nth($values, 1), $mode);
+        $line-height: -length(list.nth($values, 2), $mode);
+        $weight: list.nth($values, 3);
+        $family: -family(list.nth($values, 4), $mode);
+
+        // Components read the separate tokens. `font: var(--mat-sys-body-large)` reads the short one. Set both.
+        $tokens: map.merge(
+            $tokens,
+            (
+                $style: $weight #{$size} #{'/'} #{$line-height} $family,
+                #{$style}-font: $family,
+                #{$style}-size: $size,
+                #{$style}-line-height: $line-height,
+                #{$style}-weight: $weight,
+                // The canvas has no letter spacing.
+                #{$style}-tracking: 0
+            )
+        );
+    }
+
+    // Material has no such token for label-small.
+    @each $label in label-large, label-medium {
+        $tokens: map.set($tokens, #{$label}-weight-prominent, $-semibold);
+    }
+
+    @return $tokens;
+}

@@ -1,5 +1,5 @@
 @use '@angular/material' as mat;
-@use '../src/styles' as lh;
+@use '../src/styles/tokens/color';
 
 // Material's default theme with our colours, for this Storybook only. Our own theme replaces it (LH-25).
 html {
@@ -10,8 +10,8 @@ html {
             density: 0
         )
     );
-    @include mat.theme-overrides(lh.$color-roles);
-    @include lh.tokens;
+    @include mat.theme-overrides(color.$color-roles);
+    @include color.tokens;
 }
 
 // Puts stories on the theme's background. Keep this when the theme changes.

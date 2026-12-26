@@ -1,7 +1,9 @@
 @use '@angular/material' as mat;
 @use '../../../styles' as lh;
+@use '../../../styles/core/fonts/literata';
 @use '../../../styles/theme/custom/text';
-@include lh.literata;
+@use '../../../styles/variables/typography';
+@include literata.literata;
 
 .typography-table {
     width: 100%;
@@ -17,15 +19,15 @@
 
 // The theme will do this. Until then, the headings get it here.
 .typography-headings {
-    @include mat.theme-overrides(lh.$brand-text-styles);
+    @include mat.theme-overrides(typography.$brand-text-styles);
     @include text.styles;
 }
 
 // Each table has the text styles of its mode, whatever theme Storybook shows.
 .typography-table--brand {
-    @include mat.theme-overrides(lh.$brand-text-styles);
+    @include mat.theme-overrides(typography.$brand-text-styles);
 }
 
 .typography-table--plain {
-    @include mat.theme-overrides(lh.$plain-text-styles);
+    @include mat.theme-overrides(typography.$plain-text-styles);
 }

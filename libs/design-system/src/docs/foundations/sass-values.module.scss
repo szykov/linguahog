@@ -1,11 +1,12 @@
 @use 'sass:meta';
-@use '../../styles' as lh;
 @use '../../styles/tokens/color';
+@use '../../styles/tokens/palette';
+@use '../../styles/variables/typography';
 
 // Hands the Sass values to the Foundations stories, so a page cannot show anything but the real ones.
 // stylelint-disable-next-line selector-pseudo-class-no-unknown -- CSS modules define it, not CSS.
 :export {
-    @each $name, $value in lh.$color-roles {
+    @each $name, $value in color.$color-roles {
         role__#{$name}: #{$value};
     }
 
@@ -14,7 +15,7 @@
     }
 
     // One entry per tone, such as `tone__neutral-variant__90`. The primary tones have no name in the map.
-    @each $key, $value in lh.$palette {
+    @each $key, $value in palette.$palette {
         @if meta.type-of($value) == 'map' {
             @each $tone, $tone-value in $value {
                 tone__#{$key}__#{$tone}: #{$tone-value};
@@ -25,11 +26,11 @@
     }
 
     // Six entries per text style, such as `brand__body-large-size`.
-    @each $name, $value in lh.$brand-text-styles {
+    @each $name, $value in typography.$brand-text-styles {
         brand__#{$name}: #{$value};
     }
 
-    @each $name, $value in lh.$plain-text-styles {
+    @each $name, $value in typography.$plain-text-styles {
         plain__#{$name}: #{$value};
     }
 }

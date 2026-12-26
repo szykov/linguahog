@@ -25,19 +25,29 @@ Do not use `display-medium` and `headline-large`: nothing on the canvas needs th
 
 In our own parts, use the whole style: `font: var(--mat-sys-body-large);`.
 
-## Pages
+## Website and word card
+
+<Canvas of={TypographyStories.WebsiteAndWordCard} sourceState="none" />
+
+### Website
 
 Display and headline styles use Literata. The rest use the computer's font. Sizes are in rem.
 
-<Canvas of={TypographyStories.Page} />
-
 Literata comes from files in this library, in semibold only, for Latin and Cyrillic. Greek and Vietnamese titles fall back to Georgia. It is free to use under the [Open Font License](https://openfontlicense.org/); its text is next to the files.
 
-## Word card
+### Word card
 
 The word card may use all of these styles. It uses the computer's font everywhere, Segoe UI first, and never loads Literata. Sizes are in px, because rem follows the website's own root font size.
 
-<Canvas of={TypographyStories.WordCard} />
+## All 15 styles
+
+<Canvas of={TypographyStories.AllStyles} sourceState="none" />
+
+## Weights of Literata
+
+Material's own titles are regular. Ours are semibold, so they hold up in dark and at 28 px. Regular and medium are here only to compare: no theme loads them.
+
+<Canvas of={TypographyStories.LiterataWeights} sourceState="none" />
 
 ## Tokens we change
 

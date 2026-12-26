@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 type TypeStyle = {
     readonly name: string;
@@ -29,7 +29,7 @@ export const typeStyles: TypeStyle[] = [
     { name: 'label-small', size: 14, line: 20, weight: 600, brand: false, lang: 'en', text: '4 new' }
 ];
 
-/** Shows every text style in one mode. For the Typography page only. */
+/** Shows every text style, for pages and for the word card. For the Typography page only. */
 @Component({
     selector: 'lh-type-scale',
     templateUrl: './type-scale.component.html',
@@ -37,6 +37,6 @@ export const typeStyles: TypeStyle[] = [
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class TypeScaleComponent {
-    public readonly mode = input.required<'page' | 'word-card'>();
+    protected readonly modes = ['page', 'word-card'];
     protected readonly styles = typeStyles;
 }

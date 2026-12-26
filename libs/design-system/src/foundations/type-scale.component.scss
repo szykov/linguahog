@@ -3,21 +3,32 @@
 @use '../styles/tokens/typography';
 
 .type-scale {
-    font: var(--mat-sys-body-medium);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 640px), 1fr));
+    gap: 32px;
 
     // Each mode sets its own tokens, whatever theme Storybook uses.
-    &--page {
+    &__mode--page {
         @include literata.font-faces;
         @include mat.theme-overrides(typography.overrides(page));
     }
 
-    &--word-card {
+    &__mode--word-card {
         @include mat.theme-overrides(typography.overrides(word-card));
+    }
+
+    &__mode {
+        font: var(--mat-sys-body-medium);
+    }
+
+    &__title {
+        margin: 0 0 8px;
+        font: var(--mat-sys-title-medium);
     }
 
     &__row {
         display: grid;
-        grid-template-columns: 152px 72px minmax(0, 1fr);
+        grid-template-columns: 128px 48px minmax(0, 1fr);
         gap: 16px;
         align-items: center;
         padding: 8px 0;

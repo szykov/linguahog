@@ -1,0 +1,63 @@
+@use '@angular/material' as mat;
+@use '../styles/fonts/literata';
+@use '../styles/tokens/typography';
+
+.type-in-use {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+    gap: 32px;
+
+    &__panel {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        padding: 32px;
+        background: var(--mat-sys-surface-container);
+        border-radius: var(--mat-sys-corner-extra-large);
+    }
+
+    // Each panel sets its own tokens, whatever theme Storybook uses.
+    &__panel--page {
+        @include literata.font-faces;
+        @include mat.theme-overrides(typography.overrides(page));
+    }
+
+    &__panel--word-card {
+        @include mat.theme-overrides(typography.overrides(word-card));
+    }
+
+    &__title {
+        margin: 0;
+        font: var(--mat-sys-title-medium);
+    }
+
+    &__note {
+        margin: 0;
+        font: var(--mat-sys-body-medium);
+        color: var(--mat-sys-on-surface-variant);
+    }
+
+    &__headline {
+        font: var(--mat-sys-display-large);
+    }
+
+    &__page-title {
+        font: var(--mat-sys-display-small);
+    }
+
+    &__word {
+        font: var(--mat-sys-headline-medium);
+    }
+
+    &__body {
+        font: var(--mat-sys-body-large);
+    }
+
+    &__small {
+        font: var(--mat-sys-body-medium);
+    }
+
+    &__label {
+        font: var(--mat-sys-label-large);
+    }
+}

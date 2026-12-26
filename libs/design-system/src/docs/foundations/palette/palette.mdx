@@ -1,0 +1,20 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as Stories from './palette.stories';
+
+<Meta of={Stories} />
+
+# Palette
+
+The tones, where 0 is black and 100 is white. Point at one to see its value.
+
+`lh.$palette` is for `mat.theme`, and only the theme uses it. Everything else takes a role from the Colour page: the roles replace the colours Material makes from the tones.
+
+Some tones, such as 25, 35 and 99, are calculated from their two neighbours; `tokens/_palette.scss` lists them.
+
+<Canvas of={Stories.Palette} sourceState="none" />
+
+## Links
+
+- [Material Design 3: colour roles](https://m3.material.io/styles/color/roles)
+- [Angular Material: theming](https://material.angular.dev/guide/theming)

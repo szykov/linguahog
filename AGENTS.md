@@ -6,7 +6,7 @@ Browser extension (WXT, Manifest V3, Chrome first) that shows a word card on any
 
 - `apps/extension`: WXT. `background.ts` injects `card.content.ts` on a toolbar click.
 - `libs/card`: the word card, Angular and Material. Depends on no other project.
-- `libs/design-system`: Angular Material styles and our own parts, as TypeScript and Sass. Other projects import `src/index.ts` and `@use '@linguahog/design-system/styles' as lh;`, nothing deeper. Its rules are in `src/start-here.mdx`.
+- `libs/design-system`: Angular Material styles and our own parts, as TypeScript and Sass. Other projects import `src/index.ts` and `@use '@linguahog/design-system/styles' as lh;`, nothing deeper. Its rules are in `src/docs/start-here.mdx`.
 - `libs/core`: plain TypeScript. No Angular, no other project; ESLint enforces it.
 
 Libraries are used as TypeScript source. They have no build step.
@@ -31,7 +31,7 @@ Libraries are used as TypeScript source. They have no build step.
 ## Tests
 
 - Card: stories in `*.stories.ts`, run in Chromium by Vitest. Put assertions in `play`. Every story is also checked for accessibility; a violation fails the test.
-- Design system: the same, but every story runs twice, in light and in dark.
+- Design system: no tests of Material components. `play` tests are only for our tokens, our theme and our own parts (`src/parts`). Every story is still rendered and checked for accessibility, in light and in dark.
 - Core: `*.spec.ts`, run in Node.
 - Nothing tests the toolbar click or the built extension. After changing `apps/extension` or `mount-word-card.ts`, load the build in Chrome and click.
 

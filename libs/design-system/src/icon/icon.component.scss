@@ -1,0 +1,43 @@
+// Material gives this box a size of its own in chips and list rows. The drawing keeps the size it was asked for and
+// stays in the middle of the box.
+:host {
+    display: inline-grid;
+    flex-shrink: 0;
+    place-content: center;
+    vertical-align: middle;
+}
+
+// Material spaces only its own `mat-icon`. `matButtonIcon` is its attribute for any other icon in a button with text.
+:host([matButtonIcon]) {
+    // Above the hover and press colour, like the button's text.
+    position: relative;
+    z-index: 1;
+    margin-inline-end: 8px;
+}
+
+:host([matButtonIcon][iconPositionEnd]) {
+    margin-inline: 8px 0;
+}
+
+// Fills the button, so the drawing is in the middle at any size, whatever the button's font.
+:host-context([matIconButton]) {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-rows: 100%;
+    height: 100%;
+
+    // Buttons in a row line up on the bottom of what is in them. At full height for every size, they stay level. The
+    // drawing itself does not grow, because its width stays the same.
+    .icon {
+        min-height: 100%;
+    }
+}
+
+// Classes, not width and height attributes: Material sets its own size on every svg in an icon button, and that would win.
+@each $size in 16, 20, 24 {
+    .icon--#{$size} {
+        width: #{$size}px;
+        height: #{$size}px;
+    }
+}

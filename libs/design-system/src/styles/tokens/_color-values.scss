@@ -1,0 +1,57 @@
+// Every colour value, once. Only the files in this folder read them; everything else takes a role or an `--lh-*` variable.
+// The number is the lightness, from 0 for black to 100 for white, as in Material's tones.
+// The tones in `_palette.scss` are separate: they are made for Material, and no role uses them.
+
+// Green.
+$green-34: #3b562b;
+$green-38: #46602f;
+$green-40: #4a6735;
+$green-48: #5d7a44;
+$green-56: #6f9152;
+$green-66: #8fa96a;
+$green-85: #b5e386;
+$green-87: #d5e0b8;
+$green-92: #e3ebcf;
+
+// Olive: warm greys, mostly for light.
+$olive-14: #23251d;
+$olive-34: #4d5046;
+$olive-49: #73766b;
+$olive-54: #7d8471;
+$olive-74: #b3baa4;
+$olive-91: #e2e6d8;
+$olive-92: #e6eadc;
+$olive-94: #eef0e6;
+$olive-96: #f1f3ea;
+
+// Moss: cool greys, mostly for dark.
+$moss-9: #141a14;
+$moss-18: #262f26;
+$moss-22: #2e372d;
+$moss-25: #2c3f2f;
+$moss-27: #374336;
+$moss-34: #465244;
+$moss-37: #4f5b4a;
+$moss-46: #61705c;
+$moss-54: #74866c;
+$moss-64: #939e8e;
+$moss-67: #9aa694;
+$moss-74: #aebaa6;
+$moss-79: #bcc6b6;
+$moss-82: #c3cfbb;
+
+// Red.
+$red-21: #5c1c0c;
+$red-27: #6e2a18;
+$red-38: #9c3a24;
+$red-74: #f2a48e;
+$red-90: #f6ddd3;
+$pink-90: #ffdad0;
+
+// Gold.
+$gold-81: #f2c230;
+$gold-94: #f8efc4;
+
+// Ends of the scale.
+$black: #000;
+$white: #fff;

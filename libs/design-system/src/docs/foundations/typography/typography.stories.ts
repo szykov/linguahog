@@ -93,3 +93,27 @@ export const Brand: StoryObj = { render: () => brandStory };
 const plainStory = { template, props: propsOf('plain') };
 
 export const Plain: StoryObj = { render: () => plainStory };
+
+const headingsTemplate = `
+    <h1>Saved words</h1>
+    <h2>Appearance</h2>
+    <h3>Theme</h3>
+    <h4>Light</h4>
+    <h5>Contrast</h5>
+    <h6>Text</h6>`;
+
+const headingWithClassTemplate = `<h2 class="lh-text--headline-medium">stærk</h2>`;
+
+const headingStory = (code: string): StoryObj => {
+    const source = { code };
+    const docs = { source };
+    const parameters = { docs };
+    const content = { template: `<div class="typography-headings">${code}</div>` };
+    const story: StoryObj = { parameters, render: () => content };
+
+    return story;
+};
+
+export const Headings: StoryObj = headingStory(headingsTemplate);
+
+export const HeadingWithClass: StoryObj = headingStory(headingWithClassTemplate);

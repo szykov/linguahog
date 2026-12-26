@@ -10,7 +10,9 @@ Material's 15 text styles with our values, in two sets: `brand` for pages and `p
 
 ## When to use it
 
-- **Use a whole style:** `font: var(--mat-sys-body-large)`. Letter spacing is separate: `letter-spacing: var(--mat-sys-body-large-tracking)`.
+- **Use a class** in a template: `lh-text--body-large`. It sets the font and the letter spacing, but no colour.
+- **Use the variables** in a stylesheet: `font: var(--mat-sys-body-large)` and `letter-spacing: var(--mat-sys-body-large-tracking)`.
+- **Pick the level of a heading** for the structure of the page, never for its size. If it should look different, add a class.
 - **Don't use** a font, size or weight of your own.
 
 Which style to use:
@@ -35,6 +37,14 @@ Brand, for pages: `lh.$brand-text-styles`. The big titles are in Literata, the r
 Plain, for the word card: `lh.$plain-text-styles`. Everything is in the computer's font, Segoe UI first. Sizes are in px, because rem would follow the website the card is on.
 
 <Canvas of={TypographyStories.Plain} sourceState="none" />
+
+`h1` to `h6` without a class. `h1` is `display-small`, `h2` is `title-medium` and the rest are `title-small`. They have no margin.
+
+<Canvas of={TypographyStories.Headings} />
+
+A heading with the class `lh-text--headline-medium`: the level stays 2, the look changes.
+
+<Canvas of={TypographyStories.HeadingWithClass} />
 
 ## Literata
 

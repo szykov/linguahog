@@ -39,9 +39,41 @@
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 632px), 1fr));
 }
 
-.typography__samples p {
-    margin: lh.$spacing-8 0 lh.$spacing-24;
-    color: var(--mat-sys-on-surface-variant);
+// The cards have the colour of the page, so the page behind them takes another one.
+.sb-main-padded:has(.typography__panel) {
+    background: var(--mat-sys-surface-container);
+}
+
+.typography__panel {
+    @include mat.card-overrides(
+        (
+            filled-container-color: var(--mat-sys-surface),
+            filled-container-shape: lh.$corner-15
+        )
+    );
+
+    // With the 16px inside Material's card, 32px.
+    padding: lh.$spacing-16;
+    font: var(--mat-sys-body-medium);
+    color: var(--mat-sys-on-surface);
+
+    p {
+        margin: 0 0 lh.$spacing-24;
+        color: var(--mat-sys-on-surface-variant);
+    }
+
+    p:last-child {
+        margin: 0;
+    }
+}
+
+// The weights are on show in both, whatever the toolbar says.
+.typography__panel--light {
+    color-scheme: light;
+}
+
+.typography__panel--dark {
+    color-scheme: dark;
 }
 
 .typography__row {
@@ -55,7 +87,7 @@
 
 .typography__weight {
     display: grid;
-    grid-template-columns: 136px 1fr;
+    grid-template-columns: 1fr 136px;
     gap: lh.$spacing-16;
     align-items: baseline;
     padding: lh.$spacing-4 0;

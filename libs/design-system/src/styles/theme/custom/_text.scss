@@ -1,37 +1,66 @@
-@use 'sass:map';
-@use '../../variables/typography';
-
-@mixin -text($style) {
-    font: var(--mat-sys-#{$style});
-    letter-spacing: var(--mat-sys-#{$style}-tracking);
-}
-
-/// Headings, and a class for each text style, such as `lh-text--body-large`. Both themes include it.
+/// Headings, and classes for the text styles we choose ourselves. Both themes include it.
 @mixin styles {
     // `:where` makes the defaults weaker than any class, so Material's own headings, such as a dialog title, keep their look.
     // The parent is in it too, because `:host` alone counts as much as a class.
-    :where(&) :where(h1, h2, h3, h4, h5, h6) {
-        margin: 0;
-    }
+    :where(&) {
+        :where(h1, h2, h3, h4, h5, h6) {
+            margin: 0;
+        }
 
-    :where(&) :where(h1) {
-        @include -text(display-small);
-    }
+        :where(h1) {
+            font: var(--mat-sys-display-small);
+            letter-spacing: var(--mat-sys-display-small-tracking);
+        }
 
-    :where(&) :where(h2) {
-        @include -text(title-medium);
-    }
+        :where(h2) {
+            font: var(--mat-sys-title-medium);
+            letter-spacing: var(--mat-sys-title-medium-tracking);
+        }
 
-    :where(&) :where(h3, h4, h5, h6) {
-        @include -text(title-small);
-    }
+        :where(h3, h4, h5, h6) {
+            font: var(--mat-sys-title-small);
+            letter-spacing: var(--mat-sys-title-small-tracking);
+        }
 
-    // The design doesn't use these two, so they get no class.
-    $styles: map.remove(map.merge(typography.$literata-styles, typography.$computer-font-styles), display-medium, headline-large);
+        // The other styles are for Material's components, or not used. CSS gives no error for a misspelled variable.
+        .lh-text--display-large {
+            font: var(--mat-sys-display-large);
+            letter-spacing: var(--mat-sys-display-large-tracking);
+        }
 
-    @each $style in map.keys($styles) {
-        :where(&) .lh-text--#{$style} {
-            @include -text($style);
+        .lh-text--display-small {
+            font: var(--mat-sys-display-small);
+            letter-spacing: var(--mat-sys-display-small-tracking);
+        }
+
+        .lh-text--headline-medium {
+            font: var(--mat-sys-headline-medium);
+            letter-spacing: var(--mat-sys-headline-medium-tracking);
+        }
+
+        .lh-text--title-medium {
+            font: var(--mat-sys-title-medium);
+            letter-spacing: var(--mat-sys-title-medium-tracking);
+        }
+
+        .lh-text--title-small {
+            font: var(--mat-sys-title-small);
+            letter-spacing: var(--mat-sys-title-small-tracking);
+        }
+
+        .lh-text--body-large {
+            font: var(--mat-sys-body-large);
+            letter-spacing: var(--mat-sys-body-large-tracking);
+        }
+
+        .lh-text--body-medium {
+            font: var(--mat-sys-body-medium);
+            letter-spacing: var(--mat-sys-body-medium-tracking);
+        }
+
+        .lh-text--label-large {
+            font: var(--mat-sys-label-large);
+            letter-spacing: var(--mat-sys-label-large-tracking);
         }
     }
 }

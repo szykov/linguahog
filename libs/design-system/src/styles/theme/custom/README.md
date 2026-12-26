@@ -2,10 +2,10 @@
 
 Our own classes for plain HTML, where Material has no component.
 
-| File         | What it holds                                                                            |
-| ------------ | ---------------------------------------------------------------------------------------- |
-| `_text.scss` | The look of `h1` to `h6`, and a class for each text style, such as `lh-text--body-large` |
-| `_link.scss` | `lh-link`, for a link in text                                                            |
+| File         | What it holds                                                                                                |
+| ------------ | ------------------------------------------------------------------------------------------------------------ |
+| `_text.scss` | The look of `h1` to `h6`, and classes for the text styles we choose ourselves, such as `lh-text--body-large` |
+| `_link.scss` | `lh-link`, for a link in text                                                                                |
 
 ```html
 <h2 class="lh-text--headline-medium">hyggelig</h2>

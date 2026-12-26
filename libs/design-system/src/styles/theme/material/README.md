@@ -1,0 +1,42 @@
+# Material theme
+
+Everything that changes Angular Material. We style it only through its own settings, called tokens, and never through its markup, which can change in any release.
+
+| Place             | What it holds                                                              |
+| ----------------- | -------------------------------------------------------------------------- |
+| `_index.scss`     | Puts the theme and the components together, in that order                  |
+| `_theme.scss`     | Calls `mat.theme`, then sets our colours, text styles, corners and shadows |
+| `_overrides.scss` | A wrapper around `mat.theme-overrides` that checks the names               |
+| `components/`     | One file for each component our design changes                             |
+
+## From general to specific
+
+1. `mat.theme`, in `_theme.scss`, sets every variable from our palette, with density 0.
+2. The wrapper, also in `_theme.scss`, replaces colours, text styles, corners and shadows with our exact values.
+3. The files in `components/` change single components.
+
+Change something as early in this list as you can. If all corners are wrong, that is step 2, not twenty files in step 3.
+
+## No folders for configuration or tokens
+
+Our values already have the form Material takes, so `_theme.scss` uses them directly:
+
+- `$palette` in `primitives/` is the map `mat.theme` needs.
+- `$color-roles` in `variables/` is a map for the wrapper. Don't write the roles as `--mat-sys-*` on `:root`: Stylelint reports it, and `:root` matches nothing in styles inside the word card's shadow root.
+- The text styles in `variables/` set all 15 styles in full, so `mat.theme` gets no `typography`.
+
+## Why the wrapper
+
+`mat.theme-overrides` ignores a name it doesn't know, without an error, so a typo looks as if the setting did nothing. The wrapper takes the same map and stops the build instead. Always use the wrapper.
+
+## Rules
+
+- **Never style `.mat-*` classes or set `--mat-*` variables by hand.** Stylelint reports both. Reading them, such as `var(--mat-sys-primary)`, is fine.
+- **Density stays at 0.** Set heights in the file of the component.
+- **If Material has no token for something,** first ask if the difference matters. We accept some, listed on the Start here page in Storybook.
+
+## After a Material update
+
+1. Build. A renamed token stops it.
+2. Compare the stories, in light and in dark.
+3. Check if a new token can replace one of our own classes.

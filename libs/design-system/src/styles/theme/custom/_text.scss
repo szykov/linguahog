@@ -1,0 +1,37 @@
+@use 'sass:map';
+@use '../../variables/typography';
+
+@mixin -text($style) {
+    font: var(--mat-sys-#{$style});
+    letter-spacing: var(--mat-sys-#{$style}-tracking);
+}
+
+/// Headings, and a class for each text style, such as `lh-text--body-large`. Both themes include it.
+@mixin styles {
+    // `:where` makes the defaults weaker than any class, so Material's own headings, such as a dialog title, keep their look.
+    // The parent is in it too, because `:host` alone counts as much as a class.
+    :where(&) :where(h1, h2, h3, h4, h5, h6) {
+        margin: 0;
+    }
+
+    :where(&) :where(h1) {
+        @include -text(display-small);
+    }
+
+    :where(&) :where(h2) {
+        @include -text(title-medium);
+    }
+
+    :where(&) :where(h3, h4, h5, h6) {
+        @include -text(title-small);
+    }
+
+    // The design doesn't use these two, so they get no class.
+    $styles: map.remove(map.merge(typography.$literata-styles, typography.$computer-font-styles), display-medium, headline-large);
+
+    @each $style in map.keys($styles) {
+        :where(&) .lh-text--#{$style} {
+            @include -text($style);
+        }
+    }
+}

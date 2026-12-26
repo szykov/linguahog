@@ -23,4 +23,13 @@
             tone__primary__#{$key}: #{$value};
         }
     }
+
+    // Six entries per text style, such as `brand__body-large-size`.
+    @each $name, $value in lh.$brand-text-styles {
+        brand__#{$name}: #{$value};
+    }
+
+    @each $name, $value in lh.$plain-text-styles {
+        plain__#{$name}: #{$value};
+    }
 }

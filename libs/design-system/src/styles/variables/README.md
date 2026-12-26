@@ -1,0 +1,33 @@
+# Variables
+
+Values with a meaning. A name here says what a value is for, so its value can change without renaming it everywhere.
+
+| File               | What it holds                                                                                                         |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| `_color.scss`      | Material's colour roles with our values, and our own colours, such as gold                                            |
+| `_typography.scss` | Material's 15 text styles with our values, in two sets: `brand` and `plain`                                           |
+| `_shadow.scss`     | Shadows by height: `$shadow-low` for panels, `$shadow-middle` for menus, `$shadow-high` for the word card and dialogs |
+| `_motion.scss`     | Durations, and a mixin that turns animations off for people who don't want them                                       |
+
+## Colours
+
+Every colour is a pair, light first, then dark. The browser picks one by `color-scheme`:
+
+```scss
+primary: light-dark(#46602f, #b5e386);
+```
+
+- **Material's roles** reach components as `var(--mat-sys-primary)`.
+- **Our own colours,** which Material has no role for, reach them as `var(--lh-gold)`. Add one only if no role fits.
+- **Check the contrast yourself** when you change a value, in light and in dark. Material doesn't do it for values we set.
+- **The roles are values of their own,** not tones of the palette. Changing a tone in `primitives/` doesn't change them.
+
+## Text styles
+
+`plain` is for the word card: px, because rem would follow the font size of the page the card is on. `brand` is for pages: rem, and Literata for big titles. Each style sets all six of Material's variables, because Material doesn't build the combined one from the others.
+
+## Rules
+
+- May import from `primitives/`, never from `core/` or `theme/`.
+- Don't add a file that only forwards a primitive.
+- Mixins are fine if they only help to use the values, such as the one in `_motion.scss`.

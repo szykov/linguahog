@@ -1,5 +1,6 @@
-// `light-dark()` takes only colours, so where the dark shadow has another size, both are in the list and the colour of
-// the other theme's one is transparent.
+// `light-dark()` takes only colours, not sizes. So a layer whose size differs in dark is listed twice, each transparent in
+// the other mode.
+// The snack bar keeps Material's own shadow: no setting changes it.
 
 // Panels. Dark has none.
 $shadow-low:

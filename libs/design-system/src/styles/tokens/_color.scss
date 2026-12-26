@@ -21,11 +21,10 @@ $color-roles: (
     secondary-container: light-dark(#d5e0b8, #4a6735),
     tertiary-container: light-dark(#d5e0b8, #4a6735),
 
-    // Text on error-container and on inverse-surface
     on-error-container: light-dark(#5c1c0c, #ffdad0),
     inverse-on-surface: light-dark(#f1f3ea, #23251d),
 
-    // From here on, each role repeats the nearest role above, named in its comment.
+    // Each role below, up to the fixed ones, repeats the role named in its comment.
     // on-primary-container
     on-secondary-container: light-dark(#23251d, #fff),
     on-tertiary-container: light-dark(#23251d, #fff),

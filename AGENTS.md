@@ -46,6 +46,7 @@ Libraries are used as TypeScript source. They have no build step.
 
 - Pin every action to a full commit SHA with a version comment. Give each job only the permissions it needs.
 - No `pull_request_target`, and no dependency or Nx cache.
+- Dependabot does not update gitleaks. Raise its version and checksum in `ci.yml` by hand.
 
 ## Lint
 

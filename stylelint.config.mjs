@@ -4,6 +4,7 @@ export default {
     ...stylelint,
     overrides: [
         ...stylelint.overrides,
+        // Our own rules come after the preset, so they win. `ts` covers styles written inside components.
         {
             files: ['**/*.{css,scss,ts}'],
             rules: {
@@ -15,6 +16,7 @@ export default {
                             'Do not style Material classes. Use the overrides mixin of the component, such as mat.button-overrides.'
                     }
                 ],
+                // Only setting them is banned. Reading `var(--mat-sys-*)` is fine.
                 'property-disallowed-list': [
                     ['/^--mat-/'],
                     {

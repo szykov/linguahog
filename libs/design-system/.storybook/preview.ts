@@ -6,6 +6,7 @@ import './theme.scss';
 
 type ToolbarConfig = NonNullable<NonNullable<Preview['globalTypes']>[string]['toolbar']>;
 
+// For stories, in Storybook and in the tests. `docs-container.ts` does the same for docs pages.
 const withColorScheme: Decorator = (story, { globals }) => {
     applyColorScheme(globals);
 
@@ -26,6 +27,7 @@ const items: ToolbarConfig['items'] = [
 const toolbar = { title: 'Colour scheme', items, dynamicTitle: true };
 const colorScheme = { description: 'Light or dark', toolbar };
 const globalTypes = { colorScheme };
+// The tests override this: `vitest.config.ts` runs every story in both modes.
 const initialGlobals = { colorScheme: 'light' };
 
 const preview: Preview = { decorators: [withColorScheme], parameters, globalTypes, initialGlobals };

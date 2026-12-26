@@ -11,6 +11,7 @@ html {
     );
 }
 
+// Puts stories on the theme's background. Keep this when the theme changes.
 body {
     color: var(--mat-sys-on-surface);
     background: var(--mat-sys-surface);

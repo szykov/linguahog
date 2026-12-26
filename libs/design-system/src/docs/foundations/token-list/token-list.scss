@@ -1,44 +1,21 @@
 @use '../../../styles' as lh;
-@use '../foundation-theme' as *;
 
 .token-list {
-    box-sizing: border-box;
     display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: lh.$spacing-16;
-    min-width: 560px;
-    padding: lh.$spacing-24;
-    margin: 0;
-    list-style: none;
-
-    @include foundation-theme;
-}
-
-.token-list__row {
-    display: grid;
-    grid-template-columns: 96px minmax(0, 2fr) minmax(0, 3fr);
-    gap: lh.$spacing-24;
-    align-items: center;
-    font-size: 14px;
-    line-height: 20px;
 }
 
 .token-list__sample {
-    box-sizing: border-box;
     height: 48px;
-    background-color: var(--mat-sys-surface-container);
+    margin-top: lh.$spacing-16;
+    background-color: var(--mat-sys-primary);
 
-    &[data-property='border-radius'] {
-        border: 1px solid var(--mat-sys-outline-variant);
-    }
-
-    &[data-property='width'] {
-        height: 16px;
-        background-color: var(--mat-sys-primary);
+    &[data-property='box-shadow'] {
+        background-color: var(--mat-sys-surface-container);
     }
 
     &[data-property='transition-duration'] {
-        border: 1px solid var(--mat-sys-outline-variant);
-
         // The default is `all`, which would animate even with animations off.
         transition-property: none;
 
@@ -47,17 +24,7 @@
         }
 
         &:hover {
-            background-color: var(--mat-sys-primary);
+            background-color: var(--mat-sys-primary-container);
         }
     }
-}
-
-.token-list__name {
-    font-weight: 600;
-    overflow-wrap: anywhere;
-}
-
-.token-list__value {
-    color: var(--mat-sys-on-surface-variant);
-    overflow-wrap: anywhere;
 }

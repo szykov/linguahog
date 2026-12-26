@@ -1,11 +1,14 @@
+import { MatCardModule } from '@angular/material/card';
+
 import type { Meta, StoryObj } from '@storybook/angular-vite';
+import { moduleMetadata } from '@storybook/angular-vite';
 import { expect } from 'storybook/test';
 
 import { tokensIn } from '../tokens';
 import paletteTheme from './palette-theme.scss?inline';
 import './palette.scss';
 
-const meta: Meta = { title: 'Foundations/Palette' };
+const meta: Meta = { title: 'Foundations/Palette', decorators: [moduleMetadata({ imports: [MatCardModule] })] };
 
 export default meta;
 
@@ -15,10 +18,10 @@ const strip = (title: string, tones: [string, string][]): string => {
     );
 
     return `
-        <section class="palette__row">
-            <h3 class="palette__title">${title}</h3>
+        <div class="palette__row">
+            <b>${title}</b>
             <ul class="palette__cells">${cells.join('')}</ul>
-        </section>`;
+        </div>`;
 };
 
 const allNeutral = tokensIn('neutral-');
@@ -30,7 +33,9 @@ const strips = [
     strip('Neutral variant', tokensIn('neutral-variant-')),
     strip('Error', tokensIn('error-'))
 ];
-const story = { template: `<div class="palette">${strips.join('')}</div>` };
+const story = {
+    template: `<mat-card class="palette" appearance="outlined"><mat-card-content>${strips.join('')}</mat-card-content></mat-card>`
+};
 
 export const Palette: StoryObj = {
     render: () => story,

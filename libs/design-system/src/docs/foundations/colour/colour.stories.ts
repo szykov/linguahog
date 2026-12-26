@@ -1,11 +1,14 @@
+import { MatCardModule } from '@angular/material/card';
+
 import type { Meta, StoryObj } from '@storybook/angular-vite';
+import { moduleMetadata } from '@storybook/angular-vite';
 import { expect } from 'storybook/test';
 
 import { tokensIn } from '../tokens';
 import { ownGroups, roleGroups } from './colour-groups';
 import './colour.scss';
 
-const meta: Meta = { title: 'Foundations/Colour' };
+const meta: Meta = { title: 'Foundations/Colour', decorators: [moduleMetadata({ imports: [MatCardModule] })] };
 
 export default meta;
 
@@ -21,8 +24,7 @@ const board = (tokens: [string, string][], prefix: string, groups: Record<string
 
         return `
             <li class="colour__tile" data-name="${name}" style="--shown: var(${prefix}${name})">
-                <b class="colour__name">${name}</b>
-                <span>${pair?.[mode] ?? ''}</span>
+                <b>${name}</b><br />${pair?.[mode] ?? ''}
             </li>`;
     };
 
@@ -31,17 +33,17 @@ const board = (tokens: [string, string][], prefix: string, groups: Record<string
             const tiles = names.map((name) => tile(name, mode));
 
             return `
-                <div class="colour__mode" data-scheme="${scheme}">
-                    <h4 class="colour__mode-title">${scheme}</h4>
+                <mat-card class="colour__mode" appearance="outlined" data-scheme="${scheme}">
+                    <mat-card-header><mat-card-subtitle>${scheme}</mat-card-subtitle></mat-card-header>
                     <ul class="colour__tiles">${tiles.join('')}</ul>
-                </div>`;
+                </mat-card>`;
         });
 
         return `
-            <section class="colour">
-                <h3 class="colour__title">${title}</h3>
-                <div class="colour__modes">${modes.join('')}</div>
-            </section>`;
+            <mat-card class="colour">
+                <mat-card-header><mat-card-title>${title}</mat-card-title></mat-card-header>
+                <mat-card-content><div class="colour__modes">${modes.join('')}</div></mat-card-content>
+            </mat-card>`;
     });
 
     return containers.join('');

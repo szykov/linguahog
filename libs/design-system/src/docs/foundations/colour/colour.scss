@@ -1,46 +1,22 @@
 @use '../../../styles' as lh;
-@use '../foundation-theme' as *;
 
 .colour {
-    box-sizing: border-box;
-    display: grid;
-    gap: lh.$spacing-12;
     min-width: 880px;
-    padding: lh.$spacing-16;
     margin-bottom: lh.$spacing-24;
-    font:
-        14px/20px system-ui,
-        sans-serif;
-    border: 1px solid var(--mat-sys-outline-variant);
-    border-radius: lh.$corner-15;
-
-    // Not the surface colour: one of the two modes on it always has that.
-    @include foundation-theme($background: var(--mat-sys-surface-container));
-}
-
-.colour__title {
-    margin: 0;
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 24px;
 }
 
 .colour__modes {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr;
     gap: lh.$spacing-16;
+    margin-top: lh.$spacing-12;
 }
 
+// Both modes are always on show, whatever the toolbar says.
 .colour__mode {
-    display: grid;
-    gap: lh.$spacing-8;
-    align-content: start;
-    padding: lh.$spacing-16;
-    border-radius: lh.$corner-12;
+    overflow: hidden;
+    color: var(--mat-sys-on-surface);
 
-    @include foundation-theme;
-
-    // Both modes are always on show, whatever the toolbar says.
     &[data-scheme='light'] {
         color-scheme: light;
     }
@@ -50,41 +26,21 @@
     }
 }
 
-.colour__mode-title {
-    margin: 0;
-    font: inherit;
-    font-weight: 600;
-    text-transform: capitalize;
-}
-
 .colour__tiles {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(4, 1fr);
     padding: 0;
-    margin: 0;
-    overflow: hidden;
+    margin: lh.$spacing-12 0 0;
     list-style: none;
-    border-radius: lh.$corner-9;
-    box-shadow: 0 0 0 1px var(--mat-sys-outline-variant);
 }
 
 .colour__tile {
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 88px;
     padding: lh.$spacing-12 lh.$spacing-8;
     color: contrast-color(var(--shown));
-    overflow-wrap: anywhere;
     background-color: var(--shown);
 
     // `contrast-color` ignores that this one is see-through.
     &[data-name='close-circle'] {
         color: inherit;
     }
-}
-
-.colour__name {
-    font-weight: 600;
 }

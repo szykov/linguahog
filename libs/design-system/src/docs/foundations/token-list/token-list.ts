@@ -1,16 +1,20 @@
 import { tokensIn } from '../tokens';
 import './token-list.scss';
 
-/** HTML for a list of Sass variables, each with a sample that has the value as `property`. */
+/** A card for each Sass variable, with a sample that has the value as `property`. The story imports `MatCardModule`. */
 export const tokenList = (group: string, property: string): string => {
-    const rows = tokensIn(group, `$${group}`).map(([name, value]) => {
+    const cards = tokensIn(group, `$${group}`).map(([name, value]) => {
         return `
-            <li class="token-list__row">
-                <span class="token-list__sample" data-property="${property}" style="${property}: ${value}"></span>
-                <code class="token-list__name">${name}</code>
-                <code class="token-list__value">${value}</code>
-            </li>`;
+            <mat-card appearance="outlined">
+                <mat-card-header>
+                    <mat-card-title>${name}</mat-card-title>
+                    <mat-card-subtitle>${value}</mat-card-subtitle>
+                </mat-card-header>
+                <mat-card-content>
+                    <div class="token-list__sample" data-property="${property}" style="${property}: ${value}"></div>
+                </mat-card-content>
+            </mat-card>`;
     });
 
-    return `<ul class="token-list">${rows.join('')}</ul>`;
+    return `<div class="token-list">${cards.join('')}</div>`;
 };

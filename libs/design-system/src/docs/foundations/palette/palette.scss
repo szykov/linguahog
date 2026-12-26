@@ -1,32 +1,15 @@
 @use '../../../styles' as lh;
-@use '../foundation-theme' as *;
 
+// Narrower, the 26 neutral tones run into each other.
 .palette {
-    box-sizing: border-box;
-    display: grid;
-    gap: lh.$spacing-12;
-
-    // Narrower, the 26 neutral tones run into each other.
     min-width: 880px;
-    padding: lh.$spacing-24;
-    font:
-        14px/20px system-ui,
-        sans-serif;
-
-    @include foundation-theme;
 }
 
 .palette__row {
     display: grid;
-    grid-template-columns: 112px minmax(0, 1fr);
-    gap: lh.$spacing-16;
+    grid-template-columns: 112px 1fr;
     align-items: center;
-}
-
-.palette__title {
-    margin: 0;
-    font: inherit;
-    font-weight: 600;
+    padding: lh.$spacing-8 0;
 }
 
 .palette__cells {
@@ -36,14 +19,12 @@
     overflow: hidden;
     list-style: none;
     border-radius: lh.$corner-9;
-    box-shadow: 0 0 0 1px var(--mat-sys-outline-variant);
 }
 
 .palette__cell {
-    display: grid;
     flex: 1 1 0;
-    place-items: center;
-    height: 52px;
+    padding: lh.$spacing-16 0;
     color: contrast-color(var(--shown));
+    text-align: center;
     background: var(--shown);
 }

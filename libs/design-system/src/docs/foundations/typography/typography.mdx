@@ -1,0 +1,45 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as Stories from './typography.stories';
+
+<Meta of={Stories} />
+
+# Typography
+
+Material's 15 text styles with our values. The word card and pages have the same sizes and weights, but not the same font and unit.
+
+In code, take a whole style: `font: var(--mat-sys-body-large)`. Letter spacing is separate: `letter-spacing: var(--mat-sys-body-large-tracking)`. Never write a font size of your own.
+
+## When to use which
+
+- `display-large`: the headline of the landing page, once. On phones, `display-small`
+- `display-small`: the title of a page, once a page
+- `headline-medium`: a title: a saved word, or the translation on the word card
+- `title-medium`: headings of panels
+- `title-small`: tabs and table headings
+- `body-large`: text to read, fields and list rows
+- `body-medium`: hints and second lines
+- `label-large`: buttons and chips
+
+Material's own components use these, so do not pick them yourself: `headline-small` (dialog titles), `title-large` (card and toolbar titles), `body-small` (tooltips, field hints, the paginator), `label-medium` (the slider's value) and `label-small` (badges). Each looks the same as one from the first list.
+
+Do not use `display-medium` and `headline-large`: nothing needs them.
+
+## Pages
+
+`lh.$page-text-styles`, for `mat.theme-overrides`. Literata for the big titles, the computer's font for the rest. Sizes are in rem, so text follows the font size set in the browser.
+
+`lh.literata` loads the font from our own files. Include it once, with the page theme. It has weight 600 only, for the Latin and Cyrillic alphabets; other alphabets show in Georgia or the next font the computer has.
+
+<Canvas of={Stories.Pages} sourceState="none" />
+
+## Word card
+
+`lh.$word-card-text-styles`, for `mat.theme-overrides`. The computer's font everywhere, Segoe UI first. Sizes are in px, because rem would follow the page the card is on. Never include `lh.literata` here.
+
+<Canvas of={Stories.WordCard} sourceState="none" />
+
+## Links
+
+- [Material Design 3: type scale](https://m3.material.io/styles/typography/type-scale-tokens)
+- [Angular Material: theming](https://material.angular.dev/guide/theming)

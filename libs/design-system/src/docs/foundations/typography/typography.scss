@@ -1,0 +1,28 @@
+@use '@angular/material' as mat;
+@use '../../../styles' as lh;
+@include lh.literata;
+
+.typography {
+    min-width: 880px;
+}
+
+.typography--page {
+    @include mat.theme-overrides(lh.$page-text-styles);
+}
+
+.typography--word-card {
+    @include mat.theme-overrides(lh.$word-card-text-styles);
+}
+
+.typography__row {
+    display: grid;
+    grid-template-columns: 144px 208px 1fr;
+    gap: lh.$spacing-16;
+    align-items: center;
+    padding: lh.$spacing-8 0;
+}
+
+.typography__sample {
+    font: var(--shown);
+    letter-spacing: var(--shown-tracking);
+}

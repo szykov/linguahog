@@ -1,0 +1,13 @@
+@use '../../../styles' as lh;
+
+// Hands the Sass values to the stories, so the page cannot show anything but the real ones.
+// stylelint-disable-next-line selector-pseudo-class-no-unknown -- CSS modules define it, not CSS.
+:export {
+    @each $name, $value in lh.$page-text-styles {
+        page-#{$name}: #{$value};
+    }
+
+    @each $name, $value in lh.$word-card-text-styles {
+        word-card-#{$name}: #{$value};
+    }
+}

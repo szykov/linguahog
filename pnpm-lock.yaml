@@ -282,6 +282,9 @@ importers:
       prettier:
         specifier: 3.10.3
         version: 3.10.3
+      stylelint:
+        specifier: 18.2.0
+        version: 18.2.0
       typescript:
         specifier: 'catalog:'
         version: 6.0.3

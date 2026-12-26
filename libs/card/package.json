@@ -9,7 +9,7 @@
         "storybook": "storybook dev -p 6006",
         "test": "vitest run",
         "typecheck": "ngc -p tsconfig.json --noEmit",
-        "lint": "eslint ."
+        "lint": "eslint . && stylelint \"{src,.storybook}/**/*.{css,scss,ts}\""
     },
     "dependencies": {
         "@angular/core": "catalog:",

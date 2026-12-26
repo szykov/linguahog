@@ -19,6 +19,7 @@
         "lint-suite": "4.0.1",
         "nx": "24.1.1",
         "prettier": "3.10.3",
+        "stylelint": "18.2.0",
         "typescript": "catalog:"
     },
     "engines": {

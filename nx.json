@@ -9,7 +9,7 @@
             "{workspaceRoot}/pnpm-lock.yaml",
             { "runtime": "node --version" }
         ],
-        "lintConfig": ["{workspaceRoot}/eslint.config.mjs", "{workspaceRoot}/.gitignore"]
+        "lintConfig": ["{workspaceRoot}/eslint.config.mjs", "{workspaceRoot}/stylelint.config.mjs", "{workspaceRoot}/.gitignore"]
     },
     "targetDefaults": {
         "build": { "cache": true, "inputs": ["default", "^default"], "outputs": ["{projectRoot}/.output"] },

@@ -22,10 +22,4 @@
             primary-#{$tone}: #{$value};
         }
     }
-
-    @each $name, $value in meta.module-variables('lh') {
-        @if meta.type-of($value) != 'map' {
-            #{$name}: #{$value};
-        }
-    }
 }

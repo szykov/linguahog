@@ -17,8 +17,7 @@
         "lint": "eslint . --max-warnings 0 && stylelint \"{src,.storybook}/**/*.{css,scss,ts}\""
     },
     "dependencies": {
-        "@angular/material": "catalog:",
-        "@lucide/angular": "catalog:"
+        "@angular/material": "catalog:"
     },
     "devDependencies": {
         "@analogjs/vite-plugin-angular": "catalog:",
@@ -33,6 +32,7 @@
         "@angular/core": "catalog:",
         "@angular/forms": "catalog:",
         "@angular/platform-browser": "catalog:",
+        "@lucide/angular": "catalog:",
         "@storybook/addon-a11y": "catalog:",
         "@storybook/addon-docs": "catalog:",
         "@storybook/addon-vitest": "catalog:",

@@ -7,10 +7,9 @@ import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
 import { expect } from 'storybook/test';
 
-import { playIcon } from '../../../icons/play';
-
 const icons = [
     lucide.LucideDynamicIcon,
+    lucide.LucideVolume2,
     lucide.LucideBookmark,
     lucide.LucideChevronRight,
     lucide.LucideGlobe,
@@ -43,7 +42,7 @@ const find = (root: Element, selector: string): DOMRect => {
 };
 
 const used = [
-    { name: 'playIcon, our own', icon: playIcon },
+    { name: 'lucideVolume2', icon: lucide.LucideVolume2 },
     { name: 'lucideBookmark', icon: lucide.LucideBookmark },
     { name: 'lucideTrash', icon: lucide.LucideTrash },
     { name: 'lucideX', icon: lucide.LucideX },
@@ -80,14 +79,11 @@ export const InUse: StoryObj = show(
     { used }
 );
 
-export const InIconButtons: StoryObj = show(
-    `
-<button matIconButton type="button" aria-label="Play"><svg [lucideIcon]="playIcon"></svg></button>
+export const InIconButtons: StoryObj = show(`
+<button matIconButton type="button" aria-label="Play"><svg lucideVolume2></svg></button>
 <button matIconButton type="button" aria-label="Save"><svg lucideBookmark></svg></button>
 <button matIconButton type="button" aria-label="Remove from saved words"><svg lucideBookmark fill="currentColor"></svg></button>
-<button matIconButton type="button" aria-label="Close"><svg lucideX></svg></button>`,
-    { playIcon }
-);
+<button matIconButton type="button" aria-label="Close"><svg lucideX></svg></button>`);
 
 export const InButtons: StoryObj = show(`
 <div style="display: flex; gap: 8px">

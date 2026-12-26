@@ -419,9 +419,6 @@ importers:
       '@angular/material':
         specifier: 'catalog:'
         version: 22.3.4(74adc102f89988593fa415996fbb02b8)
-      '@lucide/angular':
-        specifier: 'catalog:'
-        version: 1.94.0(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))
     devDependencies:
       '@analogjs/vite-plugin-angular':
         specifier: 'catalog:'
@@ -459,6 +456,9 @@ importers:
       '@angular/platform-browser':
         specifier: 'catalog:'
         version: 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))
+      '@lucide/angular':
+        specifier: 'catalog:'
+        version: 1.94.0(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))
       '@storybook/addon-a11y':
         specifier: 'catalog:'
         version: 11.0.7(storybook@11.0.7(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))

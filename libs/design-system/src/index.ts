@@ -1,2 +1,2 @@
-// Our own parts are exported here, never Material's or Lucide's.
-export { playIcon } from './icons/play';
+// Our own components are exported here, never Material's. There are none yet.
+export {};

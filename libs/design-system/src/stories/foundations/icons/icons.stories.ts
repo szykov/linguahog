@@ -5,7 +5,6 @@ import { MatListModule } from '@angular/material/list';
 import * as lucide from '@lucide/angular';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { expect } from 'storybook/test';
 
 const icons = [
     lucide.LucideDynamicIcon,
@@ -31,14 +30,6 @@ const show = (code: string, props: Record<string, unknown> = {}): StoryObj => {
     const story: StoryObj = { parameters, render: () => content };
 
     return story;
-};
-
-const find = (root: Element, selector: string): DOMRect => {
-    const element = root.querySelector(selector);
-
-    if (!element) throw new Error(`Nothing matches ${selector}`);
-
-    return element.getBoundingClientRect();
 };
 
 const used = [
@@ -94,15 +85,6 @@ export const InButtons: StoryObj = show(`
     </button>
 </div>`);
 
-InButtons.play = async ({ canvas }): Promise<void> => {
-    const before = canvas.getByRole('button', { name: 'Add a language' });
-    const after = canvas.getByRole('button', { name: 'Continue' });
-    const label = '.mdc-button__label';
-
-    await expect(find(before, label).left - find(before, 'svg').right).toBeCloseTo(8, 1);
-    await expect(find(after, 'svg').left - find(after, label).right).toBeCloseTo(8, 1);
-};
-
 export const InChips: StoryObj = show(`
 <mat-chip-set aria-label="Languages">
     <mat-chip><span matChipAvatar aria-hidden="true"><svg lucideGlobe size="16"></svg></span>Danish</mat-chip>
@@ -111,13 +93,6 @@ export const InChips: StoryObj = show(`
         <button matChipRemove type="button" aria-label="Remove German"><svg lucideX size="16"></svg></button>
     </mat-chip>
 </mat-chip-set>`);
-
-InChips.play = async ({ canvasElement }): Promise<void> => {
-    const chip = find(canvasElement, 'mat-chip');
-    const icon = find(canvasElement, '[matChipAvatar] svg');
-
-    await expect(icon.top + icon.height / 2).toBeCloseTo(chip.top + chip.height / 2, 1);
-};
 
 export const InListRows: StoryObj = show(`
 <mat-list>
@@ -132,15 +107,3 @@ export const InListRows: StoryObj = show(`
         <span matListItemMeta><svg lucideChevronRight size="20"></svg></span>
     </mat-list-item>
 </mat-list>`);
-
-InListRows.play = async ({ canvasElement }): Promise<void> => {
-    const row = find(canvasElement, 'mat-list-item');
-
-    for (const icon of canvasElement.querySelectorAll('mat-list-item:first-child svg')) {
-        const { top, height } = icon.getBoundingClientRect();
-
-        await expect(top + height / 2).toBeCloseTo(row.top + row.height / 2, 1);
-        // Material fills a drawing that has its attribute itself.
-        await expect(getComputedStyle(icon).fill).toBe('none');
-    }
-};

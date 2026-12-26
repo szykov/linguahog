@@ -28,6 +28,11 @@
     "angularCompilerOptions": {
         "strictTemplates": true, // full type checks in templates
         "strictInjectionParameters": true, // every injected parameter needs a known type
-        "strictInputAccessModifiers": true // a template cannot set a private, protected or readonly input
+        "strictInputAccessModifiers": true, // a template cannot set a private, protected or readonly input
+        "strictUnclaimedEventNames": true, // an event in a template must exist, so a misspelled name is an error
+        "strictNgTemplateTypes": true, // `<ng-template>` takes only properties it knows
+        "strictUnknownElements": true, // an unknown tag is an error, even when a directive matches it
+        "strictStandalone": true, // no components, directives or pipes that need an NgModule
+        "extendedDiagnostics": { "defaultCategory": "error" } // Angular's warnings about likely mistakes fail the build
     }
 }

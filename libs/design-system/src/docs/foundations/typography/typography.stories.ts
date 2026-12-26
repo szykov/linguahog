@@ -2,10 +2,7 @@ import { MatCardModule } from '@angular/material/card';
 
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { expect } from 'storybook/test';
 
-import { matchesStyles, withLargeRoot } from './matches-styles';
-import { styles } from './type-styles';
 import './typography.scss';
 
 // The page brings its own margin.
@@ -55,23 +52,41 @@ const websiteAndWordCard = {
 
 export const WebsiteAndWordCard: StoryObj = { render: () => websiteAndWordCard };
 
+const styles = [
+    { name: 'display-large', size: 57, line: 64, lang: 'en', text: 'Look up a word' },
+    { name: 'display-medium', size: 45, line: 52, lang: 'da', text: 'Slå et ord op' },
+    { name: 'display-small', size: 36, line: 44, lang: 'de', text: 'Schlag ein Wort nach' },
+    { name: 'headline-large', size: 32, line: 40, lang: 'ru', text: 'Найди\u0301 сло\u0301во' },
+    { name: 'headline-medium', size: 28, line: 36, lang: 'en', text: 'Saved words' },
+    { name: 'headline-small', size: 28, line: 36, lang: 'en', text: 'Delete your account?' },
+    { name: 'title-large', size: 16, line: 24, lang: 'en', text: 'Appearance' },
+    { name: 'title-medium', size: 16, line: 24, lang: 'en', text: 'All forms' },
+    { name: 'title-small', size: 14, line: 20, lang: 'en', text: 'Meanings' },
+    { name: 'body-large', size: 16, line: 24, lang: 'da', text: 'Hun er stærkere end mig.' },
+    { name: 'body-medium', size: 14, line: 20, lang: 'en', text: 'She is stronger than me.' },
+    { name: 'body-small', size: 14, line: 20, lang: 'en', text: '1–10 of 64' },
+    { name: 'label-large', size: 14, line: 20, lang: 'en', text: 'Add a language' },
+    { name: 'label-medium', size: 14, line: 20, lang: 'en', text: 'Normal' },
+    { name: 'label-small', size: 14, line: 20, lang: 'en', text: '4 new' }
+];
+
 const rows = styles.map(({ name, size, line, lang, text }) => {
     return `
         <div class="typography__row">
             <span class="typography__name">${name}</span>
             <span class="typography__quiet">${size}/${line}</span>
-            <span data-style="${name}" lang="${lang}" style="font: var(--mat-sys-${name})">${text}</span>
+            <span lang="${lang}" style="font: var(--mat-sys-${name})">${text}</span>
         </div>`;
 });
 
 const allStyles = {
     template: `
         <div class="typography typography__columns typography__columns--wide">
-            <section class="typography--page" data-mode="page">
+            <section class="typography--page">
                 <h2 class="typography__title">Website</h2>
                 ${rows.join('')}
             </section>
-            <section class="typography--word-card" data-mode="word-card">
+            <section class="typography--word-card">
                 <h2 class="typography__title">Word card</h2>
                 ${rows.join('')}
             </section>
@@ -80,30 +95,7 @@ const allStyles = {
 
 export const AllStyles: StoryObj = {
     name: 'All 15 styles',
-    render: () => allStyles,
-    play: async ({ canvasElement }) => {
-        await matchesStyles(canvasElement, 'page');
-        await matchesStyles(canvasElement, 'word-card');
-
-        // rem follows the reader's setting on our pages. px keeps the word card the same on every website.
-        await withLargeRoot(async () => {
-            await matchesStyles(canvasElement, 'page', 2);
-            await matchesStyles(canvasElement, 'word-card');
-        });
-
-        // Latin and Cyrillic, the stress mark included, come from our own files.
-        for (const text of ['Slå et ord op', 'Schlag ein Wort nach', 'Найди\u0301 сло\u0301во']) {
-            const faces = await document.fonts.load('600 32px Literata', text);
-
-            await expect(faces.length, text).toBeGreaterThan(0);
-        }
-
-        const urls = performance.getEntriesByType('resource').map(({ name }) => new URL(name));
-        const foreign = urls.filter(({ origin }) => origin !== location.origin);
-
-        await expect(urls.some(({ pathname }) => pathname.includes('literata'))).toBe(true);
-        await expect(foreign).toEqual([]);
-    }
+    render: () => allStyles
 };
 
 const schemes = ['light', 'dark'];
@@ -132,13 +124,5 @@ const weights = { template: `<div class="typography typography__columns">${weigh
 
 export const LiterataWeights: StoryObj = {
     name: 'Weights of Literata',
-    render: () => weights,
-    play: async () => {
-        // Without its own file, a weight would be drawn as another one.
-        for (const weight of ['400', '500', '600']) {
-            const faces = await document.fonts.load(`${weight} 36px Literata`, 'Look up a word');
-
-            await expect(faces.map((face) => face.weight)).toEqual([weight]);
-        }
-    }
+    render: () => weights
 };

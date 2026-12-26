@@ -6,7 +6,7 @@ import * as Stories from './colour.stories';
 
 # Colour
 
-Each value is `light-dark(light, dark)`. The sample shows the mode picked in the toolbar. The word card may use all of them.
+The word card may use all of them.
 
 Use a role, such as `var(--mat-sys-primary)`, never a hex value or a tone. Take one of our own `--lh-*` colours only for what it is named after.
 
@@ -14,7 +14,7 @@ Use a role, such as `var(--mat-sys-primary)`, never a hex value or a tone. Take 
 
 ## Material's roles
 
-`lh.$color-roles`, for `mat.theme-overrides`. Roles that the canvas does not list take the nearest one that it does; `tokens/_color.scss` says which.
+`lh.$color-roles`, for `mat.theme-overrides`. In code, put `--mat-sys-` before the name. Roles that the canvas does not list take the nearest one that it does; `tokens/_color.scss` says which.
 
 <Canvas of={Stories.Roles} sourceState="none" />
 
@@ -32,30 +32,6 @@ Material has no role for these. `lh.tokens` writes them, and the theme calls it 
 - `--lh-drawing-line`, `--lh-hedgehog-spines`, `--lh-hedgehog-face`, `--lh-leaf-dark`: drawings only
 
 <Canvas of={Stories.OwnColours} sourceState="none" />
-
-## Tones
-
-`lh.$palette`, for `mat.theme`. Only the theme uses it. The roles above replace the colours Material makes from it.
-
-### Primary
-
-<Canvas of={Stories.PrimaryTones} sourceState="none" />
-
-### Secondary
-
-<Canvas of={Stories.SecondaryTones} sourceState="none" />
-
-### Neutral
-
-<Canvas of={Stories.NeutralTones} sourceState="none" />
-
-### Neutral variant
-
-<Canvas of={Stories.NeutralVariantTones} sourceState="none" />
-
-### Error
-
-<Canvas of={Stories.ErrorTones} sourceState="none" />
 
 ## Links
 

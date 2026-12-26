@@ -1,21 +1,22 @@
-// The roles on the "Colour palette" board, under Material's names, for `mat.theme-overrides`.
+// The roles on the "Colour palette" board, under Material's names, for `mat.theme-overrides`. The first 16
+// are in the board's order, which the Colour page shows.
 $color-roles: (
     primary: light-dark(#46602f, #b5e386),
     on-primary: light-dark(#fff, #141a14),
     primary-container: light-dark(#d5e0b8, #4a6735),
-    on-primary-container: light-dark(#23251d, #fff),
-    inverse-primary: light-dark(#b5e386, #46602f),
     error: light-dark(#9c3a24, #f2a48e),
-    on-error: light-dark(#fff, #141a14),
-    error-container: light-dark(#f6ddd3, #6e2a18),
     surface: light-dark(#eef0e6, #141a14),
     surface-container: light-dark(#fff, #262f26),
     surface-variant: light-dark(#e2e6d8, #374336),
+    inverse-surface: light-dark(#2e372d, #eef0e6),
     on-surface: light-dark(#23251d, #f1f3ea),
     on-surface-variant: light-dark(#4d5046, #bcc6b6),
-    inverse-surface: light-dark(#2e372d, #eef0e6),
     outline: light-dark(#7d8471, #9aa694),
     outline-variant: light-dark(#b3baa4, #61705c),
+    on-error: light-dark(#fff, #141a14),
+    error-container: light-dark(#f6ddd3, #6e2a18),
+    inverse-primary: light-dark(#b5e386, #46602f),
+    on-primary-container: light-dark(#23251d, #fff),
 
     // The board says so in a sentence: these use the primary container's colour.
     secondary-container: light-dark(#d5e0b8, #4a6735),

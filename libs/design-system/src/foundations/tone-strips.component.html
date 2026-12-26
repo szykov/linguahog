@@ -1,0 +1,12 @@
+@for (strip of strips(); track strip.title) {
+    <section class="tone-strip">
+        <h3 class="tone-strip__title">{{ strip.title }}</h3>
+        <ul class="tone-strip__cells">
+            @for (cell of strip.cells; track cell.name) {
+                <!-- The style is the tone on show, so no class can hold it. -->
+                <!-- eslint-disable-next-line @angular-eslint/template/no-inline-styles -->
+                <li [style]="cell.style" [title]="cell.hint" class="tone-strip__cell">{{ cell.name }}</li>
+            }
+        </ul>
+    </section>
+}

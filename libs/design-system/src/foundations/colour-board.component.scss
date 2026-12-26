@@ -1,0 +1,62 @@
+@use '../styles' as lh;
+@use './foundation-theme' as *;
+
+:host {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+    gap: lh.$spacing-16;
+    font:
+        14px/20px system-ui,
+        sans-serif;
+}
+
+.colour-board {
+    display: flex;
+    flex-direction: column;
+    gap: lh.$spacing-16;
+    padding: lh.$spacing-24;
+    border-radius: lh.$corner-15;
+
+    @include foundation-theme;
+
+    // Both modes are always on show, whatever the toolbar says.
+    &[data-scheme='light'] {
+        color-scheme: light;
+    }
+
+    &[data-scheme='dark'] {
+        color-scheme: dark;
+    }
+}
+
+.colour-board__title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+}
+
+.colour-board__tiles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    list-style: none;
+    border-radius: lh.$corner-12;
+    box-shadow: 0 0 0 1px var(--mat-sys-outline-variant);
+}
+
+.colour-board__tile {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 112px;
+    padding: lh.$spacing-12 lh.$spacing-8;
+    overflow-wrap: anywhere;
+}
+
+.colour-board__name {
+    font-weight: 600;
+}

@@ -1,0 +1,43 @@
+@use '../styles' as lh;
+@use './foundation-theme' as *;
+
+:host {
+    display: grid;
+    gap: lh.$spacing-12;
+    padding: lh.$spacing-24;
+    font:
+        14px/20px system-ui,
+        sans-serif;
+
+    @include foundation-theme;
+}
+
+.tone-strip {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: lh.$spacing-16;
+    align-items: center;
+}
+
+.tone-strip__title {
+    margin: 0;
+    font: inherit;
+    font-weight: 600;
+}
+
+.tone-strip__cells {
+    display: flex;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    list-style: none;
+    border-radius: lh.$corner-9;
+    box-shadow: 0 0 0 1px var(--mat-sys-outline-variant);
+}
+
+.tone-strip__cell {
+    display: grid;
+    flex: 1 1 0;
+    place-items: center;
+    height: 52px;
+}

@@ -1,15 +1,11 @@
-@use '@angular/material' as mat;
 @use '../styles' as lh;
+@use './foundation-theme' as *;
 
 :host {
     display: block;
     padding: lh.$spacing-24;
-    color: var(--mat-sys-on-surface);
-    background: var(--mat-sys-surface);
 
-    // Until the themes do both (LH-25).
-    @include mat.theme-overrides(lh.$color-roles);
-    @include lh.tokens;
+    @include foundation-theme;
 }
 
 .token-list {
@@ -34,7 +30,6 @@
     height: 48px;
     background-color: var(--mat-sys-surface-container);
 
-    &[data-property='background-color'],
     &[data-property='border-radius'] {
         border: 1px solid var(--mat-sys-outline-variant);
     }

@@ -1,0 +1,11 @@
+@use '@angular/material' as mat;
+@use '../styles' as lh;
+
+/// Our colours and surface for one Foundations sample, until the themes set them (LH-25).
+@mixin foundation-theme {
+    color: var(--mat-sys-on-surface);
+    background: var(--mat-sys-surface);
+
+    @include mat.theme-overrides(lh.$color-roles);
+    @include lh.tokens;
+}

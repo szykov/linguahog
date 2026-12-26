@@ -18,9 +18,7 @@ export class TokenListComponent {
         const property = this.property();
 
         return this.tokens().map(({ name, value }) => {
-            // A CSS variable is read, not copied, so the sample also shows that the variable is set.
-            const shown = name.startsWith('--') ? `var(${name})` : value;
-            const row = { name, value, style: `${property}: ${shown}` };
+            const row = { name, value, style: `${property}: ${value}` };
 
             return row;
         });

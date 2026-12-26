@@ -1,2 +1,2 @@
 /** The CSS property a sample shows its token with. */
-export type SampleProperty = 'background-color' | 'border-radius' | 'box-shadow' | 'transition-duration' | 'width';
+export type SampleProperty = 'border-radius' | 'box-shadow' | 'transition-duration' | 'width';

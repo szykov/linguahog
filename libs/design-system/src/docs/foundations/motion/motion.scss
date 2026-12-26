@@ -1,0 +1,24 @@
+@use '../../../styles' as lh;
+
+.motion {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: lh.$spacing-16;
+}
+
+.motion__sample {
+    height: 48px;
+    margin-top: lh.$spacing-16;
+    background-color: var(--mat-sys-primary);
+
+    // The default is `all`, which would animate even with animations off.
+    transition-property: none;
+
+    @include lh.motion {
+        transition-property: background-color;
+    }
+
+    &:hover {
+        background-color: var(--mat-sys-primary-container);
+    }
+}

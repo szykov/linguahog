@@ -1,0 +1,13 @@
+@use '../../../styles' as lh;
+
+.corners {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: lh.$spacing-16;
+}
+
+.corners__sample {
+    height: 48px;
+    margin-top: lh.$spacing-16;
+    background-color: var(--mat-sys-primary);
+}

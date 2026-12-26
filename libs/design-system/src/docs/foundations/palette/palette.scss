@@ -3,22 +3,19 @@
 // Narrower, the 26 neutral tones run into each other.
 .palette {
     min-width: 880px;
+    margin-bottom: lh.$spacing-24;
 }
 
-.palette__row {
-    display: grid;
-    grid-template-columns: 112px 1fr;
-    align-items: center;
-    padding: lh.$spacing-8 0;
+.palette__strip {
+    margin-top: lh.$spacing-12;
+    overflow: hidden;
 }
 
 .palette__cells {
     display: flex;
     padding: 0;
     margin: 0;
-    overflow: hidden;
     list-style: none;
-    border-radius: lh.$corner-9;
 }
 
 .palette__cell {

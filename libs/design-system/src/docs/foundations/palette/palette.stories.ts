@@ -18,10 +18,14 @@ const strip = (title: string, tones: [string, string][]): string => {
     );
 
     return `
-        <div class="palette__row">
-            <b>${title}</b>
-            <ul class="palette__cells">${cells.join('')}</ul>
-        </div>`;
+        <mat-card class="palette">
+            <mat-card-header><mat-card-title>${title}</mat-card-title></mat-card-header>
+            <mat-card-content>
+                <mat-card class="palette__strip" appearance="outlined">
+                    <ul class="palette__cells">${cells.join('')}</ul>
+                </mat-card>
+            </mat-card-content>
+        </mat-card>`;
 };
 
 const allNeutral = coloursIn('neutral-');
@@ -33,9 +37,7 @@ const strips = [
     strip('Neutral variant', coloursIn('neutral-variant-')),
     strip('Error', coloursIn('error-'))
 ];
-const story = {
-    template: `<mat-card class="palette" appearance="outlined"><mat-card-content>${strips.join('')}</mat-card-content></mat-card>`
-};
+const story = { template: strips.join('') };
 
 export const Palette: StoryObj = {
     render: () => story,

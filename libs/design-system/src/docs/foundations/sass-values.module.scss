@@ -1,20 +1,6 @@
 @use 'sass:meta';
-@use '@angular/material' as mat;
 @use '../../styles' as lh;
 @use '../../styles/tokens/color';
-
-// One entry per tone, such as `tone__neutral-variant__90`. The primary tones have no name in the map.
-@mixin tones($group, $palettes) {
-    @each $key, $value in $palettes {
-        @if meta.type-of($value) == 'map' {
-            @each $tone, $color in $value {
-                #{$group}__#{$key}__#{$tone}: #{$color};
-            }
-        } @else {
-            #{$group}__primary__#{$key}: #{$value};
-        }
-    }
-}
 
 // Hands the Sass values to the Foundations stories, so a page cannot show anything but the real ones.
 // stylelint-disable-next-line selector-pseudo-class-no-unknown -- CSS modules define it, not CSS.
@@ -27,8 +13,14 @@
         own__#{$name}: #{$value};
     }
 
-    @include tones('tone', lh.$palette);
-
-    // Any palette of Material: they all have the same tones, and the test needs only their names.
-    @include tones('material-tone', mat.$green-palette);
+    // One entry per tone, such as `tone__neutral-variant__90`. The primary tones have no name in the map.
+    @each $key, $value in lh.$palette {
+        @if meta.type-of($value) == 'map' {
+            @each $tone, $tone-value in $value {
+                tone__#{$key}__#{$tone}: #{$tone-value};
+            }
+        } @else {
+            tone__primary__#{$key}: #{$value};
+        }
+    }
 }

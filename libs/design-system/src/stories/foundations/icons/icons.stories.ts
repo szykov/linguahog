@@ -43,6 +43,7 @@ const find = (root: Element, selector: string): DOMRect => {
 
 const used = [
     { name: 'lucideVolume2', icon: lucide.LucideVolume2 },
+    { name: 'lucideVolumeX', icon: lucide.LucideVolumeX },
     { name: 'lucideBookmark', icon: lucide.LucideBookmark },
     { name: 'lucideTrash', icon: lucide.LucideTrash },
     { name: 'lucideX', icon: lucide.LucideX },

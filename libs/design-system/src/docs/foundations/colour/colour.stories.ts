@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { expect } from 'storybook/test';
 
+import { tokensIn } from '../tokens';
 import { ColourBoardComponent } from './colour-board.component';
 import { ownGroups, roleGroups } from './colour-groups';
-import { tokensIn } from './tokens';
 
 type Story = StoryObj<ColourBoardComponent>;
 

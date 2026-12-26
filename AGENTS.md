@@ -6,7 +6,7 @@ Browser extension (WXT, Manifest V3, Chrome first) that shows a word card on any
 
 - `apps/extension`: WXT. `background.ts` injects `card.content.ts` on a toolbar click.
 - `libs/card`: the word card, Angular and Material. Depends on no other project.
-- `libs/design-system`: Angular Material styles and our own parts, as TypeScript and Sass. Other projects import `src/index.ts` and `@use '@linguahog/design-system/styles' as lh;`, nothing deeper. Its rules are in `src/start-here.mdx`.
+- `libs/design-system`: Angular Material styles and our own parts, as TypeScript and Sass. Other projects import `src/index.ts` and `@use '@linguahog/design-system/styles' as lh;`, nothing deeper. Its rules are in `src/docs/start-here.mdx`.
 - `libs/core`: plain TypeScript. No Angular, no other project; ESLint enforces it.
 
 Libraries are used as TypeScript source. They have no build step.

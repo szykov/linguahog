@@ -1,6 +1,6 @@
 @use 'sass:meta';
-@use '../styles' as lh;
-@use '../styles/tokens/color';
+@use '../../styles' as lh;
+@use '../../styles/tokens/color';
 
 // Hands the Sass values to the Foundations stories, so the pages cannot show anything but the real ones.
 // stylelint-disable-next-line selector-pseudo-class-no-unknown -- CSS modules define it, not CSS.

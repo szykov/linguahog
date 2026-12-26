@@ -1,5 +1,5 @@
-@use '../styles' as lh;
-@use './foundation-theme' as *;
+@use '../../../styles' as lh;
+@use '../foundation-theme' as *;
 
 :host {
     display: grid;

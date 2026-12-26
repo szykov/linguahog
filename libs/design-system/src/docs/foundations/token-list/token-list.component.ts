@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 
+import type { Token } from '../common/token.type';
 import type { SampleProperty } from './common/sample-property.type';
-import type { Token } from './common/token.type';
 
 /** Lists tokens with a sample, name and value. Only for the Foundations pages, so `index.ts` does not export it. */
 @Component({

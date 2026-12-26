@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { expect } from 'storybook/test';
 
+import { tokensIn } from '../tokens';
 import paletteTheme from './palette-theme.scss?inline';
-import { tokensIn } from './tokens';
 import { ToneStripsComponent } from './tone-strips.component';
 
 const allNeutral = tokensIn('neutral-', '');

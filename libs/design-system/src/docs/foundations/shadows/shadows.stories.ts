@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 
-import { TokenListComponent } from './token-list.component';
-import { tokensIn } from './tokens';
+import { TokenListComponent } from '../token-list/token-list.component';
+import { tokensIn } from '../tokens';
 
 const args = { property: 'box-shadow', tokens: tokensIn('shadow-') } as const;
 

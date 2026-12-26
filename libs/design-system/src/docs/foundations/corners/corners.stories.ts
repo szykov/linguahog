@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 
-import { TokenListComponent } from './token-list.component';
-import { tokensIn } from './tokens';
+import { TokenListComponent } from '../token-list/token-list.component';
+import { tokensIn } from '../tokens';
 
 const args = { property: 'border-radius', tokens: tokensIn('corner-') } as const;
 

@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 
+import type { Token } from '../common/token.type';
 import type { ColourGroup } from './common/colour-group.type';
 import type { ColourTile } from './common/colour-tile.type';
-import type { Token } from './common/token.type';
 import { textColourOn } from './text-colour';
 
 const LIGHT_DARK = /^light-dark\((?<light>rgba?\([^)]*\)|[^,]+), (?<dark>.+)\)$/u;

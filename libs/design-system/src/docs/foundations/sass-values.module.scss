@@ -14,14 +14,10 @@
         own__#{$name}: #{$value};
     }
 
-    // One entry per tone, such as `tone__neutral-variant__90`. The primary tones have no name in the map.
-    @each $key, $value in palette.$palette {
-        @if meta.type-of($value) == 'map' {
-            @each $tone, $tone-value in $value {
-                tone__#{$key}__#{$tone}: #{$tone-value};
-            }
-        } @else {
-            tone__primary__#{$key}: #{$value};
+    // One entry per tone, such as `tone__neutral-variant__90`.
+    @each $name, $tones in meta.module-variables('palette') {
+        @each $tone, $value in $tones {
+            tone__#{$name}__#{$tone}: #{$value};
         }
     }
 

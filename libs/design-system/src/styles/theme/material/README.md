@@ -19,9 +19,22 @@ Change something as early in this list as you can. If all corners are wrong, tha
 
 ## No folders for configuration or tokens
 
-Our values already have the form Material takes, so `_theme.scss` uses them directly:
+Our values need little or no change for Material, so `_theme.scss` uses them directly:
 
-- `$palette` in `primitives/` is the map `mat.theme` needs.
+- The palette in `primitives/` is five plain lists. `mat.theme` wants one map, with primary at the top and the others inside it. `_theme.scss` makes it, because that shape is Material's:
+
+    ```scss
+    $palette: map.merge(
+        palette.$primary,
+        (
+            secondary: palette.$secondary,
+            neutral: palette.$neutral,
+            neutral-variant: palette.$neutral-variant,
+            error: palette.$error
+        )
+    );
+    ```
+
 - `$color-roles` in `variables/` is a map for the wrapper. Don't write the roles as `--mat-sys-*` on `:root`: Stylelint reports it, and `:root` matches nothing in styles inside the word card's shadow root.
 - The text styles in `variables/` set all 15 styles in full, so `mat.theme` gets no `typography`.
 

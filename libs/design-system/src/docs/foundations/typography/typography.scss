@@ -1,0 +1,54 @@
+@use '@angular/material' as mat;
+@use '../../../styles' as lh;
+@use '../../../styles/fonts/literata';
+@use '../../../styles/tokens/typography';
+@include literata.font-faces;
+
+// Regular and medium are only for the weights story. The theme loads semibold alone. Same source and licence as the
+// files in `styles/fonts`.
+@font-face {
+    font-family: Literata;
+    font-style: normal;
+    font-weight: 400;
+    src: url('./literata-weights/literata-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: Literata;
+    font-style: normal;
+    font-weight: 500;
+    src: url('./literata-weights/literata-latin-500-normal.woff2') format('woff2');
+}
+
+// Both modes are on show at once, whatever theme Storybook uses.
+.typography--page {
+    @include mat.theme-overrides(typography.overrides(page));
+}
+
+.typography--word-card {
+    @include mat.theme-overrides(typography.overrides(word-card));
+}
+
+.typography--page,
+.typography--word-card {
+    font: var(--mat-sys-body-medium);
+
+    p {
+        margin: 0 0 lh.$spacing-16;
+        color: var(--mat-sys-on-surface-variant);
+    }
+}
+
+.typography__columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 640px), 1fr));
+    gap: lh.$spacing-24;
+}
+
+.typography__row {
+    display: grid;
+    grid-template-columns: 120px 48px 1fr;
+    gap: lh.$spacing-16;
+    align-items: center;
+    padding: lh.$spacing-8 0;
+}

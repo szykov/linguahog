@@ -2,7 +2,7 @@
 @use 'sass:map';
 @use 'sass:math';
 
-// Text styles, as on the canvas's Typography board. `$mode` is `word-card` (px, the computer's font everywhere) or `page`
+// Text styles. `$mode` is `word-card` (px, the computer's font everywhere) or `page`
 // (rem, Literata for the big titles).
 
 $-plain: ('Segoe UI', system-ui, -apple-system, 'Roboto', sans-serif);
@@ -72,7 +72,7 @@ $-styles: (
                 #{$style}-size: $size,
                 #{$style}-line-height: $line-height,
                 #{$style}-weight: $weight,
-                // The canvas has no letter spacing.
+                // No letter spacing, unlike Material.
                 #{$style}-tracking: 0
             )
         );

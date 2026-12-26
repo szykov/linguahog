@@ -1,12 +1,12 @@
 import { Canvas, Meta } from '@storybook/addon-docs/blocks';
 
-import * as TypographyStories from './typography.stories';
+import * as Stories from './typography.stories';
 
-<Meta of={TypographyStories} />
+<Meta of={Stories} />
 
 # Typography
 
-Material has 15 text styles. Ours have the same names, with the sizes and weights of the canvas. The values are in `src/styles/tokens/_typography.scss`.
+Material has 15 text styles. Ours have the same names, with our own sizes and weights. The values are in `src/styles/tokens/_typography.scss`.
 
 Titles and labels are semibold (600), body text is regular (400). There is no letter spacing.
 
@@ -21,13 +21,13 @@ Titles and labels are semibold (600), body text is regular (400). There is no le
 - `body-medium`, `body-small`: hints, second lines, tooltips
 - `label-large`, `label-medium`, `label-small`: buttons, chips, badges
 
-Do not use `display-medium` and `headline-large`: nothing on the canvas needs them.
+Do not use `display-medium` and `headline-large`: nothing needs them.
 
 In our own parts, use the whole style: `font: var(--mat-sys-body-large);`.
 
 ## Website and word card
 
-<Canvas of={TypographyStories.WebsiteAndWordCard} sourceState="none" />
+<Canvas of={Stories.WebsiteAndWordCard} sourceState="none" />
 
 ### Website
 
@@ -41,13 +41,13 @@ The word card may use all of these styles. It uses the computer's font everywher
 
 ## All 15 styles
 
-<Canvas of={TypographyStories.AllStyles} sourceState="none" />
+<Canvas of={Stories.AllStyles} sourceState="none" />
 
 ## Weights of Literata
 
 Material's own titles are regular. Ours are semibold, so they hold up in dark and at 28 px. Regular and medium are here only to compare: no theme loads them.
 
-<Canvas of={TypographyStories.LiterataWeights} sourceState="none" />
+<Canvas of={Stories.LiterataWeights} sourceState="none" />
 
 ## Tokens we change
 

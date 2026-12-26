@@ -4,7 +4,7 @@ export default [
     ...shared,
     {
         // These stories show Sass values as plain HTML. There is no component to name.
-        files: ['src/{docs,stories}/foundations/**/*.stories.ts'],
+        files: ['src/stories/foundations/**/*.stories.ts'],
         rules: { 'storybook/csf-component': 'off' }
     },
     {

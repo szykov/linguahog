@@ -7,6 +7,8 @@ What our Storybook shows: how things look with our theme, and how to use them. R
 | `foundations/` | Our values and theme, such as colour and typography | Written by hand, `.mdx` |
 | `material/`    | Angular Material's components with our theme        | Generated, `autodocs`   |
 
+`start-here.mdx` is the first page in Storybook: how to use the design system, and its rules.
+
 Stories of our own components are not here. They sit beside the component, such as in `libs/ui`.
 
 ## Rules for every story
@@ -15,5 +17,3 @@ Stories of our own components are not here. They sit beside the component, such 
 - **As little CSS as possible.** Use Material's components for the layout around an example too, such as a card.
 - **Every story is a test.** It is rendered in Chromium in light and in dark, and checked for accessibility. A violation fails `pnpm check`.
 - **So add only stories that show something new.** Each one runs twice.
-
-`src/docs/` is the old place. Its files move here; add nothing new there.

@@ -5,21 +5,17 @@ import { moduleMetadata } from '@storybook/angular-vite';
 
 import './typography.scss';
 
-// The page brings its own margin.
-const parameters = { layout: 'fullscreen' };
-
 const meta: Meta = {
     title: 'Foundations/Typography',
-    decorators: [moduleMetadata({ imports: [MatCardModule] })],
-    parameters
+    decorators: [moduleMetadata({ imports: [MatCardModule] })]
 };
 
 export default meta;
 
 const websiteAndWordCard = {
     template: `
-        <div class="typography typography__columns">
-            <mat-card class="typography__panel typography--page" appearance="filled">
+        <div class="typography__columns">
+            <mat-card class="typography__panel typography--page" appearance="outlined">
                 <mat-card-header><mat-card-title>On the website</mat-card-title></mat-card-header>
                 <mat-card-content>
                     <p>Titles and saved words in Literata, the rest in the computer’s font. Sizes in rem.</p>
@@ -35,7 +31,7 @@ const websiteAndWordCard = {
                     <p>14/20, semibold and regular</p>
                 </mat-card-content>
             </mat-card>
-            <mat-card class="typography__panel typography--word-card" appearance="filled">
+            <mat-card class="typography__panel typography--word-card" appearance="outlined">
                 <mat-card-header><mat-card-title>On other people’s websites</mat-card-title></mat-card-header>
                 <mat-card-content>
                     <p>Everything in the computer’s font, Segoe UI first. Sizes in px.</p>
@@ -81,7 +77,7 @@ const rows = styles.map(({ name, size, line, lang, text }) => {
 
 const allStyles = {
     template: `
-        <div class="typography typography__columns typography__columns--wide">
+        <div class="typography__columns typography__columns--wide">
             <section class="typography--page">
                 <h2 class="typography__title">Website</h2>
                 ${rows.join('')}
@@ -102,7 +98,7 @@ const schemes = ['light', 'dark'];
 
 const weightPanels = schemes.map((scheme) => {
     return `
-        <mat-card class="typography__panel typography__panel--${scheme} typography--page" appearance="filled">
+        <mat-card class="typography__panel typography__panel--${scheme} typography--page" appearance="outlined">
             <mat-card-content>
                 <div class="typography__weight">
                     <span style="font: var(--mat-sys-display-small); font-weight: 400">Look up a word</span>
@@ -120,7 +116,7 @@ const weightPanels = schemes.map((scheme) => {
         </mat-card>`;
 });
 
-const weights = { template: `<div class="typography typography__columns">${weightPanels.join('')}</div>` };
+const weights = { template: `<div class="typography__columns">${weightPanels.join('')}</div>` };
 
 export const LiterataWeights: StoryObj = {
     name: 'Weights of Literata',

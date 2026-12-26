@@ -29,14 +29,6 @@
     @include mat.theme-overrides(typography.overrides(word-card));
 }
 
-// A light page with darker panels, the other way round from the theme.
-.typography {
-    padding: lh.$spacing-48;
-    font: var(--mat-sys-body-medium);
-    color: var(--mat-sys-on-surface);
-    background: var(--mat-sys-surface-container);
-}
-
 .typography__columns {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 500px), 1fr));
@@ -50,8 +42,7 @@
 .typography__panel {
     @include mat.card-overrides(
         (
-            filled-container-color: var(--mat-sys-surface),
-            filled-container-shape: lh.$corner-15
+            outlined-container-shape: lh.$corner-15
         )
     );
 

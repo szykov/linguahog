@@ -22,7 +22,7 @@ Before you open a pull request, run `pnpm format` and `pnpm check`.
 Optional. The repository enables two plugins from [szykov/claude-plugins](https://github.com/szykov/claude-plugins), but each clone has to install them once:
 
 ```sh
-claude plugin install git-flow@szykov --scope project
+claude plugin install dev-flow@szykov --scope project
 claude plugin install code-standards@szykov --scope project
 ```
 

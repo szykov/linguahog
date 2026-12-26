@@ -53,7 +53,7 @@ Libraries are used as TypeScript source. They have no build step.
 
 - Branches: `<type>/<issue>/<slug>`, e.g. `feature/123/csv-export`. Types: feature, bugfix, hotfix, release, chore. `release` and `chore` may leave the issue out; for the others, ask for it.
 - Commits and PR titles: Conventional Commits. One concern per commit.
-- Claude Code: you must load the matching skill before you create or rename a branch (`git-flow:branch`), commit (`git-flow:commit`), or open or update a PR (`git-flow:pull-request`). If it is not installed, say so and follow the rules above.
+- Claude Code: you must load the matching skill before you create or rename a branch (`dev-flow:branch`), commit (`dev-flow:commit`), or open or update a PR (`dev-flow:pull-request`). If it is not installed, say so and follow the rules above.
 
 ## Skills
 

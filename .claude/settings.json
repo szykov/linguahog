@@ -8,7 +8,7 @@
         }
     },
     "enabledPlugins": {
-        "git-flow@szykov": true,
+        "dev-flow@szykov": true,
         "code-standards@szykov": true
     }
 }

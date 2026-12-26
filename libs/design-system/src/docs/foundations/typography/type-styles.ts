@@ -8,7 +8,7 @@ type TypeStyle = {
     readonly text: string;
 };
 
-// In px. Written out here and not read from the Sass, so that the test in `typography.stories.ts` notices a wrong value there.
+// In px. Written out here and not read from the Sass, so that the test notices a wrong value there.
 export const styles: TypeStyle[] = [
     { name: 'display-large', size: 57, line: 64, weight: 600, brand: true, lang: 'en', text: 'Look up a word' },
     { name: 'display-medium', size: 45, line: 52, weight: 600, brand: true, lang: 'da', text: 'Slå et ord op' },

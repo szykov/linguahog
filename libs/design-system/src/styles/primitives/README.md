@@ -2,12 +2,12 @@
 
 Raw values: the scales everything else picks from. A name here says what a value is, never where it is used: `$spacing-16`, not `$panel-padding`.
 
-| File             | What it holds                                                                         |
-| ---------------- | ------------------------------------------------------------------------------------- |
-| `_palette.scss`  | The colour tones from 0 (black) to 100 (white), as the map `mat.theme` needs          |
-| `_spacing.scss`  | Spacing steps in px, such as `$spacing-8` and `$spacing-16`                           |
-| `_corner.scss`   | Corner sizes, such as `$corner-9`, and `$corner-full` for round shapes                |
-| `_typeface.scss` | The two font stacks: Literata for big titles, the computer's font for everything else |
+| File             | What it holds                                                                                                                           |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `_palette.scss`  | The colour tones from 0 (black) to 100 (white), as the map `mat.theme` needs                                                            |
+| `_spacing.scss`  | Spacing steps in px, such as `$spacing-8` and `$spacing-16`                                                                             |
+| `_corner.scss`   | Corner sizes, such as `$corner-9`, and `$corner-full` for round shapes                                                                  |
+| `_typeface.scss` | The two font stacks: Literata for big titles, the computer's font for everything else. And the two weights, `$regular` and `$semi-bold` |
 
 ## Rules
 

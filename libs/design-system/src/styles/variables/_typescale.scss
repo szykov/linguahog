@@ -6,50 +6,50 @@
 
 // Brand, for pages. rem, where 16 px is 1 rem: text follows the font size set in the browser.
 $-brand: (
-    display-large: 600 3.5625rem 4rem -0.0156rem typeface.$literata,
+    display-large: typeface.$semi-bold 3.5625rem 4rem -0.0156rem typeface.$literata,
 
     // Not used. Keeps Material's sizes, and so does headline-large.
-    display-medium: 600 2.8125rem 3.25rem 0 typeface.$literata,
-    display-small: 600 2.25rem 2.75rem 0 typeface.$literata,
-    headline-large: 600 2rem 2.5rem 0 typeface.$literata,
-    headline-medium: 600 1.75rem 2.25rem 0 typeface.$literata,
+    display-medium: typeface.$semi-bold 2.8125rem 3.25rem 0 typeface.$literata,
+    display-small: typeface.$semi-bold 2.25rem 2.75rem 0 typeface.$literata,
+    headline-large: typeface.$semi-bold 2rem 2.5rem 0 typeface.$literata,
+    headline-medium: typeface.$semi-bold 1.75rem 2.25rem 0 typeface.$literata,
 
     // The same as headline-medium
-    headline-small: 600 1.75rem 2.25rem 0 typeface.$literata,
+    headline-small: typeface.$semi-bold 1.75rem 2.25rem 0 typeface.$literata,
 
     // The same as title-medium. Too small for Literata.
-    title-large: 600 1rem 1.5rem 0.0094rem typeface.$computer,
-    title-medium: 600 1rem 1.5rem 0.0094rem typeface.$computer,
-    title-small: 600 0.875rem 1.25rem 0.0063rem typeface.$computer,
-    body-large: 400 1rem 1.5rem 0.0313rem typeface.$computer,
-    body-medium: 400 0.875rem 1.25rem 0.0156rem typeface.$computer,
+    title-large: typeface.$semi-bold 1rem 1.5rem 0.0094rem typeface.$computer,
+    title-medium: typeface.$semi-bold 1rem 1.5rem 0.0094rem typeface.$computer,
+    title-small: typeface.$semi-bold 0.875rem 1.25rem 0.0063rem typeface.$computer,
+    body-large: typeface.$regular 1rem 1.5rem 0.0313rem typeface.$computer,
+    body-medium: typeface.$regular 0.875rem 1.25rem 0.0156rem typeface.$computer,
 
     // The same as body-medium
-    body-small: 400 0.875rem 1.25rem 0.0156rem typeface.$computer,
-    label-large: 600 0.875rem 1.25rem 0.0063rem typeface.$computer,
+    body-small: typeface.$regular 0.875rem 1.25rem 0.0156rem typeface.$computer,
+    label-large: typeface.$semi-bold 0.875rem 1.25rem 0.0063rem typeface.$computer,
 
     // The same as label-large, and so is label-small
-    label-medium: 600 0.875rem 1.25rem 0.0063rem typeface.$computer,
-    label-small: 600 0.875rem 1.25rem 0.0063rem typeface.$computer
+    label-medium: typeface.$semi-bold 0.875rem 1.25rem 0.0063rem typeface.$computer,
+    label-small: typeface.$semi-bold 0.875rem 1.25rem 0.0063rem typeface.$computer
 );
 
 // Plain, for the word card. The same sizes in px: rem would follow the root font size of the page the card is on.
 $-plain: (
-    display-large: 600 57px 64px -0.25px typeface.$computer,
-    display-medium: 600 45px 52px 0 typeface.$computer,
-    display-small: 600 36px 44px 0 typeface.$computer,
-    headline-large: 600 32px 40px 0 typeface.$computer,
-    headline-medium: 600 28px 36px 0 typeface.$computer,
-    headline-small: 600 28px 36px 0 typeface.$computer,
-    title-large: 600 16px 24px 0.15px typeface.$computer,
-    title-medium: 600 16px 24px 0.15px typeface.$computer,
-    title-small: 600 14px 20px 0.1px typeface.$computer,
-    body-large: 400 16px 24px 0.5px typeface.$computer,
-    body-medium: 400 14px 20px 0.25px typeface.$computer,
-    body-small: 400 14px 20px 0.25px typeface.$computer,
-    label-large: 600 14px 20px 0.1px typeface.$computer,
-    label-medium: 600 14px 20px 0.1px typeface.$computer,
-    label-small: 600 14px 20px 0.1px typeface.$computer
+    display-large: typeface.$semi-bold 57px 64px -0.25px typeface.$computer,
+    display-medium: typeface.$semi-bold 45px 52px 0 typeface.$computer,
+    display-small: typeface.$semi-bold 36px 44px 0 typeface.$computer,
+    headline-large: typeface.$semi-bold 32px 40px 0 typeface.$computer,
+    headline-medium: typeface.$semi-bold 28px 36px 0 typeface.$computer,
+    headline-small: typeface.$semi-bold 28px 36px 0 typeface.$computer,
+    title-large: typeface.$semi-bold 16px 24px 0.15px typeface.$computer,
+    title-medium: typeface.$semi-bold 16px 24px 0.15px typeface.$computer,
+    title-small: typeface.$semi-bold 14px 20px 0.1px typeface.$computer,
+    body-large: typeface.$regular 16px 24px 0.5px typeface.$computer,
+    body-medium: typeface.$regular 14px 20px 0.25px typeface.$computer,
+    body-small: typeface.$regular 14px 20px 0.25px typeface.$computer,
+    label-large: typeface.$semi-bold 14px 20px 0.1px typeface.$computer,
+    label-medium: typeface.$semi-bold 14px 20px 0.1px typeface.$computer,
+    label-small: typeface.$semi-bold 14px 20px 0.1px typeface.$computer
 );
 
 /// The six variables Material has for each style. It does not build the first from the others, so all are set.

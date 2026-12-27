@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
+import type { Globals } from 'storybook/internal/types';
 
 import { sassValues } from '../sass-values';
 import './colour.scss';
@@ -15,23 +16,31 @@ const template = `
         <table class="colour-table">
             <caption>{{ table.title }}</caption>
             <thead>
-                <tr><th scope="col">Name</th><th scope="col">Light</th><th scope="col">Dark</th></tr>
+                <tr><th scope="col">Name</th><th scope="col">{{ mode === 'dark' ? 'Dark' : 'Light' }}</th></tr>
             </thead>
             <tbody>
                 @for (colour of table.colours; track colour.name) {
                     <tr>
                         <th scope="row"><code>{{ colour.name }}</code></th>
-                        <td class="colour-table__value" data-scheme="light">
-                            <span class="colour-table__swatch" [style.background]="colour.variable"></span>{{ colour.light }}
-                        </td>
-                        <td class="colour-table__value" data-scheme="dark">
-                            <span class="colour-table__swatch" [style.background]="colour.variable"></span>{{ colour.dark }}
+                        <td class="colour-table__value">
+                            <span class="colour-table__swatch" [style.background]="colour.variable"></span>{{ colour[mode] }}
                         </td>
                     </tr>
                 }
             </tbody>
         </table>
     }`;
+
+type Story = ReturnType<NonNullable<StoryObj['render']>>;
+
+// The swatches follow the toolbar by themselves. The heading and the values are text, so they need the mode.
+const show = (tables: ColourTable[], globals: Globals): Story => {
+    const mode = globals['colorScheme'] === 'dark' ? 'dark' : 'light';
+    const props = { tables, mode };
+    const content = { template, props };
+
+    return content;
+};
 
 const toColour = (name: string, value: string): Colour => {
     // Every value is `light-dark(light, dark)`.
@@ -59,14 +68,9 @@ const roleTables = Object.entries(Object.groupBy(roles, ([role]) => familyOf(rol
     return table;
 });
 
-const rolesProps = { tables: roleTables };
-const rolesStory = { template, props: rolesProps };
-
-export const MaterialRoles: StoryObj = { render: () => rolesStory };
+export const MaterialRoles: StoryObj = { render: (_args, { globals }) => show(roleTables, globals) };
 
 const ownColours = sassValues('own').map(([name, value]) => toColour(`--lh-${name}`, value));
 const ownTables: ColourTable[] = [{ title: 'Our own', colours: ownColours }];
-const ownProps = { tables: ownTables };
-const ownStory = { template, props: ownProps };
 
-export const OwnColours: StoryObj = { render: () => ownStory };
+export const OwnColours: StoryObj = { render: (_args, { globals }) => show(ownTables, globals) };

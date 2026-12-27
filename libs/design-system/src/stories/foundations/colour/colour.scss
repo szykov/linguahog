@@ -19,20 +19,11 @@
     }
 }
 
-// Each column keeps its mode, whatever the toolbar says. It has the background of that mode too, because a see-through
-// colour looks different on another one.
+// The theme's own background, because a see-through colour looks different on another one.
 .colour-table__value {
-    width: 30%;
+    width: 50%;
     color: var(--mat-sys-on-surface);
     background: var(--mat-sys-surface);
-
-    &[data-scheme='light'] {
-        color-scheme: light;
-    }
-
-    &[data-scheme='dark'] {
-        color-scheme: dark;
-    }
 }
 
 // The value stands beside the colour, not on it, so it can be read next to every colour.

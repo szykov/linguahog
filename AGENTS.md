@@ -5,8 +5,8 @@ Browser extension (WXT, Manifest V3, Chrome first) that shows a word card on any
 ## Layout
 
 - `apps/extension`: WXT. `background.ts` injects `card.content.ts` on a toolbar click.
-- `libs/card`: the word card, Angular and Material. Depends on no other project.
-- `libs/design-system`: our Angular Material theme, as Sass. Other projects `@use '@linguahog/design-system/styles' as lh;`, nothing deeper. Its rules are in `src/stories/start-here.mdx`.
+- `libs/card`: the word card, Angular and Material.
+- `libs/design-system`: our Angular Material theme, as Sass. Other projects `@use '@linguahog/design-system/styles' as lh;`, nothing deeper. Its rules are in `src/stories/start-here.mdx` and in the README of each folder.
 - `libs/core`: plain TypeScript. No Angular, no other project; ESLint enforces it.
 
 Components of our own go in the project that uses them, or in `libs/ui` once two do.
@@ -26,21 +26,18 @@ Fix the code rather than turn a lint rule off; if you must, say why in a comment
 
 - Nothing may leak into the page. `mount-word-card.ts` keeps Angular's styles in the shadow root and sets its own `APP_ID`; the `LeavesPageStylesAlone` story guards both. One empty `<style>` per click still reaches `<head>`: it comes from Angular CDK and is harmless.
 - No Material overlays (menu, dialog, select, tooltip): they render outside the shadow root. ESLint blocks them.
-- Sizes in px, not rem: rem follows the page's root font size. Override any new Material type token the card uses with `mat.theme-overrides`, in `word-card.component.scss`. It ignores misspelled names without an error.
+- Sizes in px, not rem: rem follows the page's root font size. Override any new Material type token the card uses with `mat.theme-overrides`, in `word-card.component.scss`.
 - No remote fonts, icons or scripts.
 - Permissions stay `activeTab` and `scripting`. Do not add host permissions, and keep `matches` empty: WXT turns it into host permissions.
 
 ## Tests
 
 - Card: stories in `*.stories.ts`, run in Chromium by Vitest. Put assertions in `play`. Every story is also checked for accessibility; a violation fails the test.
-- Design system: no `play` tests. Every story is still rendered and checked for accessibility, in light and in dark.
-- Nothing tests the toolbar click or the built extension. After changing `apps/extension` or `mount-word-card.ts`, load the build in Chrome and click.
+- Nothing tests the toolbar click or the built extension. After changing `apps/extension` or `mount-word-card.ts`, load the build in Chrome and click, or say in the PR that nobody did.
 
 ## Dependencies
 
 - Exact versions, in the catalog in `pnpm-workspace.yaml` when shared.
-- Update `vite` and `sass` only together with `@angular/build`, by hand, to the versions it pins. Dependabot skips both, security updates included.
-- TypeScript stays below 6.1 until Angular supports newer.
 - Never weaken the supply-chain settings in `pnpm-workspace.yaml` to get an install through. Pick an older version instead.
 
 ## Git
@@ -51,11 +48,11 @@ Fix the code rather than turn a lint rule off; if you must, say why in a comment
 - Commits and PR titles: Conventional Commits. One concern per commit.
 - Claude Code: you must load the matching skill before you create or rename a branch (`dev-flow:branch`), commit (`dev-flow:commit`), or open or update a PR (`dev-flow:pull-request`). If it is not installed, say so and follow the rules above.
 - Before you open a PR that changes code, templates or styles, have a fresh subagent review the branch with `/code-standards:stack-review typescript angular ui styling testing change`. Add `forms`, `rxjs` or `http` when the change has them: stacks you don't name are not reviewed, bugs included. The subagent also checks Angular code against `angular-developer`. If the change touches a topic of `code-standards:web-platform-guidance`, the subagent checks it against that guide too.
-- Check each finding yourself and fix the real ones, then run `pnpm check` again. One round is enough. In the PR, list the findings you didn't fix, and why. If one should be fixed later, create a Linear issue and link it: a promise in the PR gets lost.
+- Check each finding yourself and fix the real ones, then run `pnpm check` again. One round is enough. In the PR, list the findings you didn't fix, and why. If one should be fixed later, create a Linear issue without asking first, and link it: a promise in the PR gets lost.
 
 ## Skills
 
 - This file wins where a skill disagrees with it.
-- `.claude/skills` is third-party text, pinned in `skills-lock.json`. Do not edit it by hand. Restore it with `skills install --frozen-lockfile`.
+- `.claude/skills` is third-party text, pinned in `skills-lock.json`. Do not edit it by hand.
 - `angular-developer` assumes an Angular CLI app. There is none here: ignore its `ng` commands and use `pnpm check` where it says `ng build`.
 - `code-standards:web-platform-guidance`: load it before you write code on one of its topics, such as dark mode or showing status with color.

@@ -58,7 +58,7 @@ $-kinds-with-fill: (filled, tonal, protected);
     );
 }
 
-// It floats over other people's pages, so the shadow stays the same in every enabled state.
+// The shadow stays the same in every enabled state.
 @mixin -elevated {
     @include mat.button-overrides(
         (
@@ -81,7 +81,7 @@ $-kinds-with-fill: (filled, tonal, protected);
     );
 }
 
-/// The same on the word card and on pages.
+/// The same in `plain` and `brand`.
 @mixin styles {
     @include -every-kind;
     @include -kinds-with-fill;

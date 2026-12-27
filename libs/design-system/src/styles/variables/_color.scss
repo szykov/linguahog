@@ -113,7 +113,7 @@ $own-colors: (
     state-pressed-filled: light-dark(rgb($olive-14, $pressed-filled-strength), rgb($white, $pressed-filled-strength)),
     // Bars that stand in for text while something loads.
     placeholder: light-dark($olive-84, $moss-33),
-    // The grey behind Close.
+    // The grey circle behind an icon.
     close-circle: light-dark(rgb($olive-14, 13%), rgb($white, 13%)),
     line: light-dark($olive-34, $moss-74),
     hog-spines: light-dark($olive-34, $moss-54),

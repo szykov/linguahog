@@ -2,11 +2,11 @@
 @use '../../../primitives/corner';
 @use '../../../variables/height';
 
-/// The word card doesn't use it, so there is one size.
+/// Only for `brand`.
 @mixin styles {
     @include mat.button-toggle-overrides(
         (
-            // Without the border, as in the design: with it, the group is 2px higher.
+            // Without the border: with it, the group is 2px higher.
             height: height.$height-button,
             shape: corner.$corner-9,
             divider-color: var(--mat-sys-outline-variant),

@@ -34,7 +34,7 @@ $-brand: (
     label-small: weight.$semi-bold 0.875rem 1.25rem 0.0063rem typeface.$computer
 );
 
-// Plain, for the word card. The same sizes in px: rem would follow the root font size of the page the card is on.
+// Plain, for a shadow root on any page. The same sizes in px: rem would follow the root font size of that page.
 $-plain: (
     display-large: weight.$semi-bold 57px 64px -0.25px typeface.$computer,
     display-medium: weight.$semi-bold 45px 52px 0 typeface.$computer,

@@ -29,7 +29,7 @@ One small mixin per variant, then `styles`, which sets the defaults and holds th
     );
 }
 
-/// `$mode` is `plain` for the word card or `brand` for pages.
+/// `$mode` is `plain` or `brand`.
 @mixin styles($mode) {
     @include -every-icon-button($mode);
 

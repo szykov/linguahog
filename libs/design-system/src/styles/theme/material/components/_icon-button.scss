@@ -7,7 +7,7 @@
         (
             state-layer-size: if(sass($mode == plain): height.$height-chip; else: height.$height-icon-button),
             icon-size: if(sass($mode == plain): icon.$icon-text; else: icon.$icon-alone),
-            // The area that takes a tap is 48px. Around the small buttons of the word card it would cover their neighbours.
+            // The area that takes a tap is 48px. Around the small buttons of `plain` it would cover their neighbours.
             touch-target-display: if(sass($mode == plain): none; else: block),
             icon-color: var(--mat-sys-primary),
             state-layer-color: var(--mat-sys-primary),
@@ -17,7 +17,7 @@
     );
 }
 
-// A grey circle with a smaller icon. In the design only Close has it.
+// A grey circle with a smaller icon.
 @mixin -circle($mode) {
     // Material has no token for the circle.
     background-color: var(--lh-close-circle);
@@ -30,7 +30,7 @@
     );
 }
 
-/// `$mode` is `plain` for the word card or `brand` for pages.
+/// `$mode` is `plain` or `brand`.
 @mixin styles($mode) {
     @include -every-icon-button($mode);
 

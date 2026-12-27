@@ -56,7 +56,7 @@ const inShadowRoot: StoryObj = {
     }
 };
 
-/** The theme on `:host`, as on the word card. The toolbar decides which one. */
+/** The theme on `:host`. The toolbar decides which one. */
 export const InShadowRoot: StoryObj = { ...inShadowRoot };
 
 const plainTheme = { theme: 'plain' };

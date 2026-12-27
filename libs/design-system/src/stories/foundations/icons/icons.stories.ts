@@ -61,7 +61,7 @@ const inUse = {
         </div>`
 };
 
-/** The icons the design uses. */
+/** The icons we use. */
 export const InUse: StoryObj = { render: () => inUse };
 
 const inIconButtons = {

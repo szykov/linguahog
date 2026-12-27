@@ -2,12 +2,12 @@
 @use 'button-toggle';
 @use 'icon-button';
 
-/// Includes the mixin `styles` of every file in this folder. Only `brand` gets those the word card may not use. `$mode` is `plain` for the word card or `brand` for pages.
+/// Includes the mixin `styles` of every file in this folder. `$mode` is `plain` or `brand`.
 @mixin styles($mode) {
     @include button.styles;
     @include icon-button.styles($mode);
 
-    // The word card doesn't use these.
+    // Not for `plain`.
     @if $mode == brand {
         @include button-toggle.styles;
     }

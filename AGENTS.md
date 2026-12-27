@@ -47,8 +47,10 @@ Fix the code rather than turn a lint rule off; if you must, say why in a comment
 - Linear IDs are in capitals everywhere, branch names included: `Refs: LH-22` in commits, `Closes LH-22` in PRs. Never `#22`: that is a GitHub issue.
 - Commits and PR titles: Conventional Commits. One concern per commit.
 - Claude Code: you must load the matching skill before you create or rename a branch (`dev-flow:branch`), commit (`dev-flow:commit`), or open or update a PR (`dev-flow:pull-request`). If it is not installed, say so and follow the rules above.
-- Before you open a PR that changes code, templates or styles, have a fresh subagent review the branch with `/code-standards:stack-review typescript angular ui styling testing change`. Add `forms`, `rxjs` or `http` when the change has them: stacks you don't name are not reviewed, bugs included. The subagent also checks Angular code against `angular-developer`. If the change touches a topic of `code-standards:web-platform-guidance`, the subagent checks it against that guide too.
-- Check each finding yourself and fix the real ones, then run `pnpm check` again. One round is enough. In the PR, list the findings you didn't fix, and why. If one should be fixed later, create a Linear issue without asking first, and link it: a promise in the PR gets lost.
+- Before you open a PR, run `pnpm check`. Don't review the branch yet: that happens on the PR.
+- Open a PR that changes code, templates or styles as a draft. When its CI has finished, have a fresh subagent run `/code-standards:pr-review <number>` and return the full report. The skill chooses the checks itself. Post nothing on the PR. Skip this review for a PR with only docs or config.
+- Check each finding yourself and fix the real ones, run `pnpm check` again, push once and update the description. One round is enough. In the PR, list the findings you didn't fix, and why. If one should be fixed later, create a Linear issue without asking first, and link it: a promise in the PR gets lost.
+- Then tell the user what you fixed, and what the report says under "Needs your call" and "Now outdated". The user marks the PR ready.
 
 ## Skills
 

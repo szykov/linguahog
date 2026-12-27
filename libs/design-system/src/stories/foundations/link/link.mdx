@@ -1,0 +1,36 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as LinkStories from './link.stories';
+
+<Meta of={LinkStories} />
+
+# Link
+
+A link in text, for a plain `<a>`. Material has no component for it, so `lh-link` is a class of ours.
+
+## When to use it
+
+- **Use it** for an `<a>` that leads to another page and stands in text or on its own, such as a source.
+- **Don't use it** for something that happens on this page: that is a button.
+- **Don't add it** to Material's own links, such as `<a matButton>` or `<a mat-list-item>`. They have a look already.
+- **A link is never disabled.** Leave it out when it leads nowhere.
+
+An `<a>` without the class keeps the browser's blue. We don't style every `<a>`, because that would also change Material's link buttons and rows.
+
+## Stories
+
+The class `lh-link`. It is `primary` and underlined, and turns `on-surface` on hover. With the keyboard it gets the same 3 px ring as everything else.
+
+<Canvas of={LinkStories.Default} />
+
+## On the word card
+
+Yes. The plain theme includes it.
+
+## Which file to edit
+
+`src/styles/theme/custom/_link.scss`.
+
+## Links
+
+- [Angular Material: buttons](https://material.angular.dev/components/button/overview), also for links that look like a button

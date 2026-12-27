@@ -17,7 +17,8 @@
     );
 }
 
-@mixin -close($mode) {
+// A grey circle with a smaller icon. In the design only Close has it.
+@mixin -circle($mode) {
     // Material has no token for the circle.
     background-color: var(--lh-close-circle);
 
@@ -33,7 +34,7 @@
 @mixin styles($mode) {
     @include -every-icon-button($mode);
 
-    .lh-icon-button--close {
-        @include -close($mode);
+    .lh-icon-button--circle {
+        @include -circle($mode);
     }
 }

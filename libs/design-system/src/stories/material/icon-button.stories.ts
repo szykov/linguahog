@@ -19,14 +19,14 @@ A round button with one icon and no text: Play, Save, Close.
 
 Yes, and smaller. The theme decides the size, so Lucide's \`size\` does nothing here:
 
-| | Button | Icon | Icon of Close |
+| | Button | Icon | Icon in a circle |
 | --- | --- | --- | --- |
 | Pages | 40 px | 24 px | 20 px |
 | Word card | 32 px | 20 px | 16 px |
 
-### The class \`lh-icon-button--close\`
+### The class \`lh-icon-button--circle\`
 
-Only for Close. It draws the grey circle and makes the icon smaller and the colour of text.
+A grey circle with a smaller icon in the colour of text. It works with any icon, but in our design only Close has it.
 
 - **Put it on the button itself.** On a container, it changes the container and every icon button inside.
 - **In a dialog, menu or other overlay,** a class on the parent of its trigger doesn't reach the buttons. Put it on the button in there.
@@ -76,7 +76,7 @@ export const Saved: Story = show(
 );
 
 export const Close: Story = show(
-    `<button matIconButton class="lh-icon-button--close" type="button" aria-label="Close"><svg lucideX></svg></button>`
+    `<button matIconButton class="lh-icon-button--circle" type="button" aria-label="Close"><svg lucideX></svg></button>`
 );
 
 export const Disabled: Story = show(
@@ -87,7 +87,7 @@ const onWordCard = show(`
 <div style="display: flex; gap: 12px">
     <button matIconButton type="button" aria-label="Play stærk"><svg lucideVolume2></svg></button>
     <button matIconButton type="button" aria-label="Save stærk"><svg lucideBookmark></svg></button>
-    <button matIconButton class="lh-icon-button--close" type="button" aria-label="Close"><svg lucideX></svg></button>
+    <button matIconButton class="lh-icon-button--circle" type="button" aria-label="Close"><svg lucideX></svg></button>
 </div>`);
 const plainTheme = { theme: 'plain' };
 

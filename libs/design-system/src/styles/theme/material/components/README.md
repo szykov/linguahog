@@ -21,7 +21,7 @@ One small mixin per variant, then `styles`, which sets the defaults and holds th
     );
 }
 
-@mixin -close {
+@mixin -circle {
     @include mat.icon-button-overrides(
         (
             icon-color: var(--mat-sys-on-surface)
@@ -34,8 +34,8 @@ One small mixin per variant, then `styles`, which sets the defaults and holds th
     @include -every-icon-button($mode);
 
     // Only icon buttons with this class
-    .lh-icon-button--close {
-        @include -close;
+    .lh-icon-button--circle {
+        @include -circle;
     }
 }
 ```

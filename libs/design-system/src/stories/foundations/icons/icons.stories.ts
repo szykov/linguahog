@@ -75,7 +75,7 @@ export const InIconButtons: StoryObj = show(`
 <button matIconButton type="button" aria-label="Play"><svg lucideVolume2></svg></button>
 <button matIconButton type="button" aria-label="Save"><svg lucideBookmark></svg></button>
 <button matIconButton type="button" aria-label="Remove from saved words"><svg lucideBookmark fill="currentColor"></svg></button>
-<button matIconButton class="lh-icon-button--close" type="button" aria-label="Close"><svg lucideX></svg></button>`);
+<button matIconButton class="lh-icon-button--circle" type="button" aria-label="Close"><svg lucideX></svg></button>`);
 
 export const InButtons: StoryObj = show(`
 <div style="display: flex; gap: 8px">

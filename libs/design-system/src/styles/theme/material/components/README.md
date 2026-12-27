@@ -2,7 +2,7 @@
 
 One file for each Material component that our design changes, named after it: `_button.scss`, `_form-field.scss`. If a component looks right with the theme alone, it gets no file.
 
-`_index.scss` includes the mixin of every file here, and both themes include that.
+`_index.scss` includes the mixin of every file here, and both themes include that. Components the word card may not use are only in `brand-theme`.
 
 ## What a file looks like
 

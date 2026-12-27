@@ -18,7 +18,7 @@ Something people do on this page. To go to another page, use a link, \`lh-link\`
 
 ### On the word card
 
-Yes, but never a filled one. All sizes are in px and the same as on pages.
+Yes, but never a filled one. Height, corners and padding are the same as on pages. The text is in px there, and in rem on pages.
 
 ### The class \`lh-button--danger\`
 
@@ -34,8 +34,8 @@ Add \`matButtonIcon\` and \`size="20"\` to the icon, and \`iconPositionEnd\` to 
 In \`src/styles/theme/material/components/_button.scss\`, with \`mat.button-overrides\`. For each kind:
 
 - the height, corners, padding and disabled text
-- the fill, wash and disabled fill of buttons with a fill
-- the border of outlined, and the fill and shadow of elevated
+- the wash and disabled fill of buttons with a fill
+- the border of outlined, the fill and shadow of elevated, and the fill and text of danger
 
 ### Links
 

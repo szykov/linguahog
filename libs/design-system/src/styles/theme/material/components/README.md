@@ -4,37 +4,43 @@ One file for each Material component that our design changes, named after it: `_
 
 `_index.scss` includes the mixin of every file here, and both themes include that.
 
-There are no components yet: the first comes with LH-26.
-
 ## What a file looks like
+
+One small mixin per variant, then `styles`, which sets the defaults and holds the classes. Shortened from `_icon-button.scss`:
 
 ```scss
 @use '@angular/material' as mat;
-@use '../../../primitives/corner';
+@use '../../../variables/height';
+
+@mixin -every-icon-button($mode) {
+    @include mat.icon-button-overrides(
+        (
+            state-layer-size: if(sass($mode == plain): height.$height-chip; else: height.$height-icon-button),
+            icon-color: var(--mat-sys-primary)
+        )
+    );
+}
+
+@mixin -close {
+    @include mat.icon-button-overrides(
+        (
+            icon-color: var(--mat-sys-on-surface)
+        )
+    );
+}
 
 /// `$mode` is `plain` for the word card or `brand` for pages.
 @mixin styles($mode) {
-    // 1. Every button
-    @include mat.button-overrides(
-        (
-            filled-container-shape: corner.$corner-9,
-            filled-container-height: if(sass($mode == plain): 32px; else: 40px)
-        )
-    );
+    @include -every-icon-button($mode);
 
-    // 2. Only buttons with this class
-    .lh-button--danger {
-        @include mat.button-overrides(
-            (
-                filled-container-color: var(--mat-sys-error),
-                filled-label-text-color: var(--mat-sys-on-error)
-            )
-        );
+    // Only icon buttons with this class
+    .lh-icon-button--close {
+        @include -close;
     }
 }
 ```
 
-The numbers are examples. Use `$mode` only where the word card and pages differ.
+`styles` takes `$mode` only when the word card and pages differ. `_button.scss` has no `$mode`.
 
 ## Rules
 
@@ -47,5 +53,6 @@ The numbers are examples. Use `$mode` only where the word card and pages differ.
 
 1. Look at it in Storybook with the theme alone. Often that is enough.
 2. Find the names of its tokens on the Styling tab of its page in the Angular Material docs.
-3. Add the file here and include it in `_index.scss`.
-4. Show each class in its story in `src/stories/material/`.
+3. Look for sizes in rem in Material's own styles. In the plain theme they must not follow the font size of the website.
+4. Add the file here and include it in `_index.scss`. If the word card may not use the component, include it only for `brand`.
+5. Show each class in its story in `src/stories/material/`.

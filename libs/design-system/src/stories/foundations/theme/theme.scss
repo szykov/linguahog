@@ -9,6 +9,11 @@
     color: var(--mat-sys-on-surface);
     background: var(--mat-sys-surface);
 
+    @include lh.brand-theme;
+}
+
+// The word card always has this one. Here, the toolbar decides.
+:host([data-lh-theme='plain']) {
     @include lh.plain-theme;
 }
 

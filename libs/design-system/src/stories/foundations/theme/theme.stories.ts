@@ -15,11 +15,8 @@ import { moduleMetadata } from '@storybook/angular-vite';
     imports: [MatButton, MatCardModule, MatCheckbox, MatChipsModule, MatIconButton, LucideVolume2],
     template: `
         <mat-card>
-            <mat-card-header>
-                <mat-card-title>stærk</mat-card-title>
-                <mat-card-subtitle>Danish adjective, 2 meanings</mat-card-subtitle>
-            </mat-card-header>
             <mat-card-content>
+                <h1>stærk</h1>
                 <h2>strong, spicy</h2>
                 <p>From <a class="lh-link" href="https://en.wiktionary.org">Wiktionary</a></p>
                 <mat-chip-listbox aria-label="Kind of word">
@@ -71,13 +68,15 @@ const meta: Meta = { title: 'Foundations/Theme', decorators: [moduleMetadata({ i
 
 export default meta;
 
-/** The plain theme on `:host`, as on the word card. The page's own theme can't reach in. */
+/** The theme on `:host`, as on the word card. The page's own theme can't reach in. */
 export const InShadowRoot: StoryObj = {
-    // The theme follows the computer. This makes the shadow root follow the toolbar and the tests instead.
+    // The toolbar and the tests change only the page, so hand both settings on.
     render: (_args, { globals }) => {
         const colorScheme: unknown = globals['colorScheme'];
-        const props = { colorScheme };
-        const content = { template: `<lh-shadow-root-demo [style.color-scheme]="colorScheme" />`, props };
+        const theme: unknown = globals['theme'];
+        const props = { colorScheme, theme };
+        const template = `<lh-shadow-root-demo [attr.data-lh-theme]="theme" [style.color-scheme]="colorScheme" />`;
+        const content = { template, props };
 
         return content;
     }

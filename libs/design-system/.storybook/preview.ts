@@ -28,7 +28,7 @@ const withProviders = applicationConfig({ providers });
 // An accessibility problem in any story fails the tests.
 const a11y = { test: 'error' };
 const docs = { container: docsContainer };
-const storySort = { order: ['Start here', 'Foundations', 'Material', 'Parts'] };
+const storySort = { order: ['Start here', 'Foundations', 'Material'] };
 const options = { storySort };
 const parameters = { a11y, docs, options };
 

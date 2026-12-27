@@ -8,7 +8,7 @@ Everything that changes Angular Material. We style it only through its own setti
 | `_theme.scss`     | Calls `mat.theme`, then sets our colours, text styles, corners, shadows and focus ring |
 | `_corners.scss`   | Which of our corners each of Material's sizes gets                                     |
 | `_shadows.scss`   | Which of our shadows each of Material's levels gets                                    |
-| `_states.scss`    | How strong hover, pressed and focus are                                                |
+| `_states.scss`    | Hands Material our strength of hover and pressed, and turns its focus wash off         |
 | `_overrides.scss` | A wrapper around `mat.theme-overrides` that checks the names                           |
 | `components/`     | One file for each component our design changes                                         |
 

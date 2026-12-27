@@ -1,0 +1,93 @@
+@use 'sass:math';
+@use '@angular/material' as mat;
+@use '../../../primitives/corner';
+@use '../../../primitives/spacing';
+@use '../../../variables/color';
+@use '../../../variables/height';
+@use '../../../variables/shadow';
+
+// Material calls the elevated button `protected`.
+$-kinds: (outlined, filled, text, tonal, protected);
+$-kinds-with-fill: (filled, tonal, protected);
+
+@mixin -every-kind {
+    @each $kind in $-kinds {
+        @include mat.button-overrides(
+            (
+                #{$kind}-container-height: height.$height-button,
+                #{$kind}-container-shape: corner.$corner-9,
+                #{$kind}-horizontal-padding: spacing.$spacing-16,
+                #{$kind}-disabled-label-text-color: var(--lh-disabled-text)
+            )
+        );
+    }
+}
+
+// Buttons with a fill get a stronger wash. Its colour already has the strength of pressed, so pressed shows all of it and
+// hover only a part.
+@mixin -kinds-with-fill {
+    @each $kind in $-kinds-with-fill {
+        @include mat.button-overrides(
+            (
+                #{$kind}-disabled-container-color: var(--lh-disabled-fill),
+                #{$kind}-state-layer-color: var(--lh-state-pressed-filled),
+                #{$kind}-hover-state-layer-opacity: math.div(color.$hover-filled-strength, color.$pressed-filled-strength),
+                #{$kind}-pressed-state-layer-opacity: 1
+            )
+        );
+    }
+}
+
+@mixin -outlined {
+    @include mat.button-overrides(
+        (
+            outlined-outline-color: var(--mat-sys-primary),
+            outlined-disabled-outline-color: var(--mat-sys-outline-variant)
+        )
+    );
+}
+
+@mixin -text {
+    @include mat.button-overrides(
+        (
+            text-horizontal-padding: spacing.$spacing-12,
+            text-with-icon-horizontal-padding: spacing.$spacing-12
+        )
+    );
+}
+
+// It floats over other people's pages, so the shadow stays the same in every state.
+@mixin -elevated {
+    @include mat.button-overrides(
+        (
+            protected-container-color: var(--mat-sys-surface-container),
+            protected-container-elevation-shadow: shadow.$shadow-middle,
+            protected-hover-container-elevation-shadow: shadow.$shadow-middle,
+            protected-focus-container-elevation-shadow: shadow.$shadow-middle,
+            protected-pressed-container-elevation-shadow: shadow.$shadow-middle
+        )
+    );
+}
+
+// For `matButton="filled"`.
+@mixin -danger {
+    @include mat.button-overrides(
+        (
+            filled-container-color: var(--mat-sys-error),
+            filled-label-text-color: var(--mat-sys-on-error)
+        )
+    );
+}
+
+/// The same on the word card and on pages.
+@mixin styles {
+    @include -every-kind;
+    @include -kinds-with-fill;
+    @include -outlined;
+    @include -text;
+    @include -elevated;
+
+    .lh-button--danger {
+        @include -danger;
+    }
+}

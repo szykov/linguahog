@@ -1,0 +1,22 @@
+@use '@angular/material' as mat;
+@use '../../../primitives/corner';
+@use '../../../variables/height';
+
+/// The word card doesn't use it, so there is one size.
+@mixin styles {
+    @include mat.button-toggle-overrides(
+        (
+            height: height.$height-button,
+            shape: corner.$corner-9,
+            divider-color: var(--mat-sys-outline-variant),
+            background-color: var(--lh-segment),
+            state-layer-color: var(--mat-sys-primary),
+            selected-state-background-color: var(--lh-selected-tab),
+            selected-state-text-color: var(--lh-on-selected-tab),
+            disabled-state-background-color: var(--lh-segment),
+            disabled-state-text-color: var(--lh-disabled-text),
+            disabled-selected-state-background-color: var(--lh-disabled-fill),
+            disabled-selected-state-text-color: var(--lh-disabled-text)
+        )
+    );
+}

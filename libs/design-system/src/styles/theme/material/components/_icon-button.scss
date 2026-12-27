@@ -1,0 +1,38 @@
+@use '@angular/material' as mat;
+@use '../../../variables/height';
+@use '../../../variables/icon';
+
+@mixin -every-icon-button($mode) {
+    @include mat.icon-button-overrides(
+        (
+            state-layer-size: if(sass($mode == plain): height.$height-chip; else: height.$height-icon-button),
+            icon-size: if(sass($mode == plain): icon.$icon-text; else: icon.$icon-alone),
+            // The area that takes a tap is 48px. Around the small buttons of the word card it would cover their neighbours.
+            touch-target-display: if(sass($mode == plain): none; else: block),
+            icon-color: var(--mat-sys-primary),
+            state-layer-color: var(--mat-sys-primary),
+            disabled-icon-color: var(--lh-disabled-text)
+        )
+    );
+}
+
+@mixin -close($mode) {
+    // Material has no token for the circle.
+    background-color: var(--lh-close-circle);
+
+    @include mat.icon-button-overrides(
+        (
+            icon-size: if(sass($mode == plain): icon.$icon-chip; else: icon.$icon-text),
+            icon-color: var(--mat-sys-on-surface)
+        )
+    );
+}
+
+/// `$mode` is `plain` for the word card or `brand` for pages.
+@mixin styles($mode) {
+    @include -every-icon-button($mode);
+
+    .lh-icon-button--close {
+        @include -close($mode);
+    }
+}

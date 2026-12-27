@@ -1,10 +1,10 @@
 // For Material's size tokens, such as `icon-size` of the icon button. In a template, Lucide's `size` takes the plain number.
 
-// Inside chips and other small marks, such as the sort arrow.
+// Inside chips and other small marks, such as the sort arrow. In `plain`, also in the circle of an icon button.
 $icon-chip: 16px;
 
-// Beside text.
+// Beside text. Also in an icon button in `plain`, and in the circle of an icon button in `brand`.
 $icon-text: 20px;
 
-// On its own.
+// On its own, such as in an icon button in `brand`.
 $icon-alone: 24px;

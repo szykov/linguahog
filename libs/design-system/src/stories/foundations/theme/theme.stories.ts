@@ -61,5 +61,5 @@ export const InShadowRoot: StoryObj = { ...inShadowRoot };
 
 const plainTheme = { theme: 'plain' };
 
-/** Always plain, so the tests see that theme too. They run every other story with brand. */
+/** Always plain, so the tests see that theme too. Stories that don't fix a theme run with brand. */
 export const PlainInShadowRoot: StoryObj = { ...inShadowRoot, globals: plainTheme };

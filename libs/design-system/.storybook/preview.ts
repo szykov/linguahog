@@ -27,7 +27,9 @@ const withProviders = applicationConfig({ providers });
 
 // An accessibility problem in any story fails the tests.
 const a11y = { test: 'error' };
-const docs = { container: docsContainer };
+// No table of inputs on docs pages: for a Material component it also lists private fields. The pages link to its own docs.
+const controls = { include: [] };
+const docs = { container: docsContainer, controls };
 const storySort = { order: ['Start here', 'Foundations', 'Material'] };
 const options = { storySort };
 const parameters = { a11y, docs, options };

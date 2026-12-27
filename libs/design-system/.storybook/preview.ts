@@ -44,8 +44,8 @@ const colorScheme = switchOf('Colour scheme', 'Light or dark', [
     { value: 'dark', title: 'Dark', icon: 'moon' }
 ]);
 const theme = switchOf('Theme', 'Brand or plain theme', [
-    { value: 'brand', title: 'Brand, for pages', icon: 'browser' },
-    { value: 'plain', title: 'Plain, for the word card', icon: 'component' }
+    { value: 'brand', title: 'Brand', icon: 'browser' },
+    { value: 'plain', title: 'Plain', icon: 'component' }
 ]);
 const globalTypes = { colorScheme, theme };
 // The tests override `colorScheme`: `vitest.config.ts` runs every story in light and in dark.

@@ -1,6 +1,4 @@
 @use '../../../styles' as lh;
-@use '../../../styles/theme/material/overrides';
-@use '../../../styles/variables/typescale';
 
 .typography-table {
     width: 100%;
@@ -12,13 +10,4 @@
         padding: lh.$spacing-8 lh.$spacing-12;
         text-align: start;
     }
-}
-
-// Each table has the text styles of its mode, whatever theme Storybook shows.
-.typography-table--brand {
-    @include overrides.theme-overrides(typescale.$brand-text-styles);
-}
-
-.typography-table--plain {
-    @include overrides.theme-overrides(typescale.$plain-text-styles);
 }

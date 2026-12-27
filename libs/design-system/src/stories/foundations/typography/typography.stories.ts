@@ -14,14 +14,14 @@ type TextStyle = {
     readonly font: string;
     readonly tracking: string;
 };
-type TypographyProps = { readonly mode: Mode; readonly styles: TextStyle[] };
+type TypographyProps = { readonly styles: TextStyle[] };
 
 const meta: Meta = { title: 'Foundations/Typography' };
 
 export default meta;
 
 const template = `
-    <table class="typography-table typography-table--{{ mode }}">
+    <table class="typography-table">
         <thead>
             <tr>
                 <th scope="col">Name</th>
@@ -81,18 +81,22 @@ const propsOf = (mode: Mode): TypographyProps => {
         return style;
     });
 
-    const props = { mode, styles };
+    const props = { styles };
 
     return props;
 };
 
 const brandStory = { template, props: propsOf('brand') };
+const brandTheme = { theme: 'brand' };
 
-export const Brand: StoryObj = { render: () => brandStory };
+/** Always the brand theme, so the toolbar can't switch it. */
+export const Brand: StoryObj = { globals: brandTheme, render: () => brandStory };
 
 const plainStory = { template, props: propsOf('plain') };
+const plainTheme = { theme: 'plain' };
 
-export const Plain: StoryObj = { render: () => plainStory };
+/** Always the plain theme, so the toolbar can't switch it. */
+export const Plain: StoryObj = { globals: plainTheme, render: () => plainStory };
 
 const headings = {
     template: `

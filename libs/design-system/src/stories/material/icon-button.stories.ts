@@ -85,11 +85,11 @@ export const Disabled: Story = { render: () => disabled };
 
 const onWordCard = {
     template: `
-<div style="display: flex; gap: 12px">
-    <button matIconButton type="button" aria-label="Play stærk"><svg lucideVolume2></svg></button>
-    <button matIconButton type="button" aria-label="Save stærk"><svg lucideBookmark></svg></button>
-    <button matIconButton class="lh-icon-button--circle" type="button" aria-label="Close"><svg lucideX></svg></button>
-</div>`
+        <div style="display: flex; gap: 12px">
+            <button matIconButton type="button" aria-label="Play stærk"><svg lucideVolume2></svg></button>
+            <button matIconButton type="button" aria-label="Save stærk"><svg lucideBookmark></svg></button>
+            <button matIconButton class="lh-icon-button--circle" type="button" aria-label="Close"><svg lucideX></svg></button>
+        </div>`
 };
 const plainTheme = { theme: 'plain' };
 

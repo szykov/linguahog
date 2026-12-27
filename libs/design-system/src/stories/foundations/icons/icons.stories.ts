@@ -51,14 +51,14 @@ const props = { used };
 const inUse = {
     props,
     template: `
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 24px 16px">
-    @for (entry of used; track entry.name) {
-        <div style="display: grid; justify-items: center; gap: 8px">
-            <svg [lucideIcon]="entry.icon"></svg>
-            <code>{{ entry.name }}</code>
-        </div>
-    }
-</div>`
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 24px 16px">
+            @for (entry of used; track entry.name) {
+                <div style="display: grid; justify-items: center; gap: 8px">
+                    <svg [lucideIcon]="entry.icon"></svg>
+                    <code>{{ entry.name }}</code>
+                </div>
+            }
+        </div>`
 };
 
 /** The icons the design uses. */
@@ -66,55 +66,55 @@ export const InUse: StoryObj = { render: () => inUse };
 
 const inIconButtons = {
     template: `
-<div style="display: flex; gap: 8px">
-    <button matIconButton type="button" aria-label="Play"><svg lucideVolume2></svg></button>
-    <button matIconButton type="button" aria-label="Save"><svg lucideBookmark></svg></button>
-    <button matIconButton type="button" aria-label="Remove from saved words"><svg lucideBookmark fill="currentColor"></svg></button>
-    <button matIconButton class="lh-icon-button--circle" type="button" aria-label="Close"><svg lucideX></svg></button>
-</div>`
+        <div style="display: flex; gap: 8px">
+            <button matIconButton type="button" aria-label="Play"><svg lucideVolume2></svg></button>
+            <button matIconButton type="button" aria-label="Save"><svg lucideBookmark></svg></button>
+            <button matIconButton type="button" aria-label="Remove from saved words"><svg lucideBookmark fill="currentColor"></svg></button>
+            <button matIconButton class="lh-icon-button--circle" type="button" aria-label="Close"><svg lucideX></svg></button>
+        </div>`
 };
 
 export const InIconButtons: StoryObj = { render: () => inIconButtons };
 
 const inButtons = {
     template: `
-<div style="display: flex; gap: 8px">
-    <button matButton="outlined" type="button"><svg lucidePlus matButtonIcon size="20"></svg>Add a language</button>
-    <button matButton="filled" type="button">
-        Continue<svg lucideChevronRight matButtonIcon iconPositionEnd size="20"></svg>
-    </button>
-</div>`
+        <div style="display: flex; gap: 8px">
+            <button matButton="outlined" type="button"><svg lucidePlus matButtonIcon size="20"></svg>Add a language</button>
+            <button matButton="filled" type="button">
+                Continue<svg lucideChevronRight matButtonIcon iconPositionEnd size="20"></svg>
+            </button>
+        </div>`
 };
 
 export const InButtons: StoryObj = { render: () => inButtons };
 
 const inChips = {
     template: `
-<mat-chip-set aria-label="Languages">
-    <mat-chip><span matChipAvatar aria-hidden="true"><svg lucideGlobe size="16"></svg></span>Danish</mat-chip>
-    <mat-chip>
-        German
-        <button matChipRemove type="button" aria-label="Remove German"><svg lucideX size="16"></svg></button>
-    </mat-chip>
-</mat-chip-set>`
+        <mat-chip-set aria-label="Languages">
+            <mat-chip><span matChipAvatar aria-hidden="true"><svg lucideGlobe size="16"></svg></span>Danish</mat-chip>
+            <mat-chip>
+                German
+                <button matChipRemove type="button" aria-label="Remove German"><svg lucideX size="16"></svg></button>
+            </mat-chip>
+        </mat-chip-set>`
 };
 
 export const InChips: StoryObj = { render: () => inChips };
 
 const inListRows = {
     template: `
-<mat-list>
-    <mat-list-item>
-        <span matListItemIcon><svg lucideGlobe></svg></span>
-        <span matListItemTitle>Languages</span>
-        <span matListItemMeta><svg lucideChevronRight size="20"></svg></span>
-    </mat-list-item>
-    <mat-list-item>
-        <span matListItemIcon><svg lucideSun></svg></span>
-        <span matListItemTitle>Appearance</span>
-        <span matListItemMeta><svg lucideChevronRight size="20"></svg></span>
-    </mat-list-item>
-</mat-list>`
+        <mat-list>
+            <mat-list-item>
+                <span matListItemIcon><svg lucideGlobe></svg></span>
+                <span matListItemTitle>Languages</span>
+                <span matListItemMeta><svg lucideChevronRight size="20"></svg></span>
+            </mat-list-item>
+            <mat-list-item>
+                <span matListItemIcon><svg lucideSun></svg></span>
+                <span matListItemTitle>Appearance</span>
+                <span matListItemMeta><svg lucideChevronRight size="20"></svg></span>
+            </mat-list-item>
+        </mat-list>`
 };
 
 export const InListRows: StoryObj = { render: () => inListRows };

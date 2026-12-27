@@ -96,12 +96,12 @@ export const Plain: StoryObj = { render: () => plainStory };
 
 const headings = {
     template: `
-    <h1>Saved words</h1>
-    <h2>Appearance</h2>
-    <h3>Theme</h3>
-    <h4>Light</h4>
-    <h5>Contrast</h5>
-    <h6>Text</h6>`
+        <h1>Saved words</h1>
+        <h2>Appearance</h2>
+        <h3>Theme</h3>
+        <h4>Light</h4>
+        <h5>Contrast</h5>
+        <h6>Text</h6>`
 };
 
 const headingWithClass = { template: `<h2 class="lh-text--headline-medium">stærk</h2>` };

@@ -98,27 +98,27 @@ export const Danger: Story = { render: () => danger };
 
 const disabled = {
     template: `
-<div style="display: flex; flex-wrap: wrap; gap: 16px">
-    <button matButton="outlined" type="button" disabled>Look up</button>
-    <button matButton="filled" type="button" disabled>Continue</button>
-    <button matButton type="button" disabled>Not now</button>
-    <button matButton="tonal" type="button" disabled>Add a word</button>
-    <button matButton="elevated" type="button" disabled>Look up</button>
-    <button matButton="filled" class="lh-button--danger" type="button" disabled>Delete</button>
-</div>`
+        <div style="display: flex; flex-wrap: wrap; gap: 16px">
+            <button matButton="outlined" type="button" disabled>Look up</button>
+            <button matButton="filled" type="button" disabled>Continue</button>
+            <button matButton type="button" disabled>Not now</button>
+            <button matButton="tonal" type="button" disabled>Add a word</button>
+            <button matButton="elevated" type="button" disabled>Look up</button>
+            <button matButton="filled" class="lh-button--danger" type="button" disabled>Delete</button>
+        </div>`
 };
 
 export const Disabled: Story = { render: () => disabled };
 
 const withIcon = {
     template: `
-<div style="display: flex; flex-wrap: wrap; gap: 16px">
-    <button matButton="outlined" type="button"><svg lucidePlus matButtonIcon size="20"></svg>Add a language</button>
-    <button matButton="filled" type="button">
-        Continue<svg lucideChevronRight matButtonIcon iconPositionEnd size="20"></svg>
-    </button>
-    <button matButton type="button"><svg lucidePlus matButtonIcon size="20"></svg>Add a word</button>
-</div>`
+        <div style="display: flex; flex-wrap: wrap; gap: 16px">
+            <button matButton="outlined" type="button"><svg lucidePlus matButtonIcon size="20"></svg>Add a language</button>
+            <button matButton="filled" type="button">
+                Continue<svg lucideChevronRight matButtonIcon iconPositionEnd size="20"></svg>
+            </button>
+            <button matButton type="button"><svg lucidePlus matButtonIcon size="20"></svg>Add a word</button>
+        </div>`
 };
 
 export const WithIcon: Story = { render: () => withIcon };

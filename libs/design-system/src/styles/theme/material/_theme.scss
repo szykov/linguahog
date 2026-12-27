@@ -3,6 +3,7 @@
 @use '../../primitives/corner';
 @use '../../primitives/palette';
 @use '../../variables/color';
+@use '../../variables/focus';
 @use '../../variables/shadow';
 @use 'overrides';
 
@@ -67,8 +68,8 @@ $-states: (
     @include overrides.theme-overrides($-states);
     @include mat.strong-focus-indicators(
         (
-            border-color: var(--mat-sys-on-surface),
-            border-width: 3px
+            border-color: focus.$focus-color,
+            border-width: focus.$focus-width
         )
     );
 }

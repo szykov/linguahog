@@ -40,6 +40,7 @@ On a page it must be on `html`. Menus, dialogs and other overlays open at the en
 | A colour everywhere                           | `variables/_color.scss`                                |
 | A text style everywhere                       | `variables/_typescale.scss`                            |
 | Corners or shadows of all Material components | `material/_theme.scss`                                 |
+| The focus ring                                | `variables/_focus.scss`                                |
 | One Material component everywhere             | Its file in `material/components/`                     |
 | One Material component, sometimes             | A class in that same file, such as `lh-button--danger` |
 | Headings, text classes or links               | `custom/`                                              |

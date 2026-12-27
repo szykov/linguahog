@@ -1,3 +1,4 @@
+@use '../../variables/focus';
 @use '../../variables/motion';
 
 /// `lh-link`, for a link in text. A class and not every `a`, because Material's link buttons and rows are links too.
@@ -20,7 +21,7 @@
 
         // The same ring as on Material's components.
         &:focus-visible {
-            outline: 3px solid var(--mat-sys-on-surface);
+            outline: focus.$focus-width solid focus.$focus-color;
             outline-offset: 2px;
         }
     }

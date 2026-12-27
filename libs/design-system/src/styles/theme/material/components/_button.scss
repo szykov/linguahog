@@ -58,7 +58,7 @@ $-kinds-with-fill: (filled, tonal, protected);
     );
 }
 
-// It floats over other people's pages, so the shadow stays the same in every state.
+// It floats over other people's pages, so the shadow stays the same in every enabled state.
 @mixin -elevated {
     @include mat.button-overrides(
         (

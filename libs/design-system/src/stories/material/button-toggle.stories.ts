@@ -22,6 +22,10 @@ No. The plain theme leaves it out.
 
 In \`src/styles/theme/material/components/_button-toggle.scss\`, with \`mat.button-toggle-overrides\`: \`height\`, \`shape\`, \`divider-color\`, which is also the border, and the colours of normal, selected and disabled choices.
 
+### Focus
+
+Material draws the ring inside the choice. On the selected one in light, it has only 2.2:1 against the green, where WCAG asks for 3:1. We accept that: around it, the ring has more than 7:1. No single colour works, because a ring light enough for the green can't be seen on the other choices.
+
 ### Links
 
 - [Material Design 3: segmented buttons](https://m3.material.io/components/segmented-buttons/overview)

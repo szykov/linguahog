@@ -56,10 +56,10 @@ const inShadowRoot: StoryObj = {
     }
 };
 
-/** The theme on `:host`, as on the word card. The toolbar decides which one. */
+/** The theme on `:host`. The toolbar decides which one. */
 export const InShadowRoot: StoryObj = { ...inShadowRoot };
 
 const plainTheme = { theme: 'plain' };
 
-/** Always plain, so the tests see that theme too. They run every other story with brand. */
+/** Always plain, so the tests see that theme too. Stories that don't fix a theme run with brand. */
 export const PlainInShadowRoot: StoryObj = { ...inShadowRoot, globals: plainTheme };

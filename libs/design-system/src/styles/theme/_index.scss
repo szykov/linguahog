@@ -17,7 +17,7 @@
     @include icon.icons;
 }
 
-/// For the word card: sizes in px and the computer's font. Works on `:host`.
+/// For a shadow root on any page: sizes in px and the computer's font. Works on `:host`.
 @mixin plain-theme {
     @include -theme(plain, typescale.$plain-text-styles);
 }

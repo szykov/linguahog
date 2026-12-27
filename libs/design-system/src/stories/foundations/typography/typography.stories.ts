@@ -14,14 +14,14 @@ type TextStyle = {
     readonly font: string;
     readonly tracking: string;
 };
-type TypographyProps = { readonly mode: Mode; readonly styles: TextStyle[] };
+type TypographyProps = { readonly styles: TextStyle[] };
 
 const meta: Meta = { title: 'Foundations/Typography' };
 
 export default meta;
 
 const template = `
-    <table class="typography-table typography-table--{{ mode }}">
+    <table class="typography-table">
         <thead>
             <tr>
                 <th scope="col">Name</th>
@@ -81,39 +81,35 @@ const propsOf = (mode: Mode): TypographyProps => {
         return style;
     });
 
-    const props = { mode, styles };
+    const props = { styles };
 
     return props;
 };
 
 const brandStory = { template, props: propsOf('brand') };
+const brandTheme = { theme: 'brand' };
 
-export const Brand: StoryObj = { render: () => brandStory };
+/** Always the brand theme, so the toolbar can't switch it. */
+export const Brand: StoryObj = { globals: brandTheme, render: () => brandStory };
 
 const plainStory = { template, props: propsOf('plain') };
+const plainTheme = { theme: 'plain' };
 
-export const Plain: StoryObj = { render: () => plainStory };
+/** Always the plain theme, so the toolbar can't switch it. */
+export const Plain: StoryObj = { globals: plainTheme, render: () => plainStory };
 
-const headingsTemplate = `
-    <h1>Saved words</h1>
-    <h2>Appearance</h2>
-    <h3>Theme</h3>
-    <h4>Light</h4>
-    <h5>Contrast</h5>
-    <h6>Text</h6>`;
-
-const headingWithClassTemplate = `<h2 class="lh-text--headline-medium">stærk</h2>`;
-
-const headingStory = (code: string): StoryObj => {
-    const source = { code };
-    const docs = { source };
-    const parameters = { docs };
-    const content = { template: code };
-    const story: StoryObj = { parameters, render: () => content };
-
-    return story;
+const headings = {
+    template: `
+        <h1>Saved words</h1>
+        <h2>Appearance</h2>
+        <h3>Theme</h3>
+        <h4>Light</h4>
+        <h5>Contrast</h5>
+        <h6>Text</h6>`
 };
 
-export const Headings: StoryObj = headingStory(headingsTemplate);
+const headingWithClass = { template: `<h2 class="lh-text--headline-medium">stærk</h2>` };
 
-export const HeadingWithClass: StoryObj = headingStory(headingWithClassTemplate);
+export const Headings: StoryObj = { render: () => headings };
+
+export const HeadingWithClass: StoryObj = { render: () => headingWithClass };

@@ -1,6 +1,6 @@
 // Literata 600, from @fontsource/literata 5.3.1. A browser downloads only the files whose characters are on the page.
 
-/// Loads Literata. Only for pages: the word card must not load a font on other people's sites.
+/// Loads Literata. Only for `brand`: `plain` must not load a font on the page it is on.
 @mixin literata {
     @font-face {
         font-family: Literata;

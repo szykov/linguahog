@@ -1,7 +1,7 @@
 import { MAT_RIPPLE_GLOBAL_OPTIONS } from '@angular/material/core';
 
 import { provideLucideConfig } from '@lucide/angular';
-import type { Decorator, Preview } from '@storybook/angular-vite';
+import type { Decorator, Preview, StoryContext } from '@storybook/angular-vite';
 import { applicationConfig } from '@storybook/angular-vite';
 
 import { applyGlobals } from './apply-globals';
@@ -27,7 +27,14 @@ const withProviders = applicationConfig({ providers });
 
 // An accessibility problem in any story fails the tests.
 const a11y = { test: 'error' };
-const docs = { container: docsContainer };
+// No table of inputs on docs pages: for a Material component it also lists private fields. The pages link to its own docs.
+const controls = { include: [] };
+// The snippet on docs pages is the template of the story. Storybook's own is a whole component around it, and
+// stays only for a story without a template.
+const templateOf = (code: string, context: StoryContext): string =>
+    context.originalStoryFn(context.args, context).template?.trim() ?? code;
+const source = { type: 'code', language: 'html', transform: templateOf };
+const docs = { container: docsContainer, controls, source };
 const storySort = { order: ['Start here', 'Foundations', 'Material'] };
 const options = { storySort };
 const parameters = { a11y, docs, options };

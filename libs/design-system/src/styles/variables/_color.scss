@@ -80,6 +80,10 @@ $color-roles: (
 $hover-strength: 12%;
 $pressed-strength: 22%;
 
+// The same for filled, tonal, elevated and danger buttons, whose wash is dark in light and white in dark.
+$hover-filled-strength: 13%;
+$pressed-filled-strength: 26%;
+
 // Our own colours: Material has no role for these. Other files read them as `var(--lh-gold)`.
 $own-colors: (
     'gold': light-dark($gold-81, $gold-81),
@@ -105,11 +109,11 @@ $own-colors: (
     state-pressed: light-dark(rgb($green-38, $pressed-strength), rgb($green-85, $pressed-strength)),
     state-halo: light-dark(rgb($green-38, 40%), rgb($green-85, 40%)),
     // Washes on top of filled buttons.
-    state-hover-filled: light-dark(rgb($olive-14, 13%), rgb($white, 13%)),
-    state-pressed-filled: light-dark(rgb($olive-14, 26%), rgb($white, 26%)),
+    state-hover-filled: light-dark(rgb($olive-14, $hover-filled-strength), rgb($white, $hover-filled-strength)),
+    state-pressed-filled: light-dark(rgb($olive-14, $pressed-filled-strength), rgb($white, $pressed-filled-strength)),
     // Bars that stand in for text while something loads.
     placeholder: light-dark($olive-84, $moss-33),
-    // The grey behind Close.
+    // The grey circle behind an icon.
     close-circle: light-dark(rgb($olive-14, 13%), rgb($white, 13%)),
     line: light-dark($olive-34, $moss-74),
     hog-spines: light-dark($olive-34, $moss-54),

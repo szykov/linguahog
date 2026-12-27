@@ -11,7 +11,8 @@
             touch-target-display: if(sass($mode == plain): none; else: block),
             icon-color: var(--mat-sys-primary),
             state-layer-color: var(--mat-sys-primary),
-            disabled-icon-color: var(--lh-disabled-text)
+            disabled-icon-color: var(--lh-disabled-text),
+            disabled-state-layer-color: transparent
         )
     );
 }

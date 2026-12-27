@@ -17,7 +17,9 @@ $-kinds-with-fill: (filled, tonal, protected);
                 #{$kind}-container-height: height.$height-button,
                 #{$kind}-container-shape: corner.$corner-9,
                 #{$kind}-horizontal-padding: spacing.$spacing-16,
-                #{$kind}-disabled-label-text-color: var(--lh-disabled-text)
+                #{$kind}-disabled-label-text-color: var(--lh-disabled-text),
+                // With `disabledInteractive`, a disabled button still gets the wash of hover.
+                #{$kind}-disabled-state-layer-color: transparent
             )
         );
     }

@@ -17,3 +17,9 @@ body {
     color: var(--mat-sys-on-surface);
     background: var(--mat-sys-surface);
 }
+
+// The same on docs pages, where Storybook has a background of its own. Two classes each, to be stronger than its styles.
+.sbdocs.sbdocs-wrapper,
+.sbdocs.sbdocs-preview {
+    background: var(--mat-sys-surface);
+}

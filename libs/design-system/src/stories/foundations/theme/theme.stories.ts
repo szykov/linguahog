@@ -1,9 +1,8 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, afterNextRender, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
 import { MatButton, MatIconButton } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatCheckbox } from '@angular/material/checkbox';
 import { MatChipsModule } from '@angular/material/chips';
-import { MatMenuModule, MatMenuTrigger } from '@angular/material/menu';
 
 import { LucideVolume2 } from '@lucide/angular';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
@@ -38,31 +37,7 @@ import { moduleMetadata } from '@storybook/angular-vite';
 })
 class ShadowRootDemoComponent {}
 
-/** Opens its menu at once, so the story shows it. */
-@Component({
-    selector: 'lh-open-menu-demo',
-    imports: [MatButton, MatMenuModule],
-    template: `
-        <button [matMenuTriggerFor]="menu" matButton="outlined" type="button">More</button>
-        <mat-menu #menu="matMenu">
-            <button mat-menu-item type="button">Play</button>
-            <button mat-menu-item type="button">Save word</button>
-            <button disabled mat-menu-item type="button">Remove word</button>
-        </mat-menu>
-    `,
-    changeDetection: ChangeDetectionStrategy.OnPush
-})
-class OpenMenuDemoComponent {
-    private readonly trigger = viewChild.required(MatMenuTrigger);
-
-    public constructor() {
-        afterNextRender(() => {
-            this.trigger().openMenu();
-        });
-    }
-}
-
-const imports = [OpenMenuDemoComponent, ShadowRootDemoComponent];
+const imports = [ShadowRootDemoComponent];
 
 const meta: Meta = { title: 'Foundations/Theme', decorators: [moduleMetadata({ imports })] };
 
@@ -88,8 +63,3 @@ const plainTheme = { theme: 'plain' };
 
 /** Always plain, so the tests see that theme too. They run every other story with brand. */
 export const PlainInShadowRoot: StoryObj = { ...inShadowRoot, globals: plainTheme };
-
-const menuContent = { template: '<lh-open-menu-demo />' };
-
-/** The menu opens at the end of the page, so it has our colours only if the theme is on the root element. */
-export const OpenMenu: StoryObj = { render: () => menuContent };

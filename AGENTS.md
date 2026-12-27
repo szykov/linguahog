@@ -6,19 +6,21 @@ Browser extension (WXT, Manifest V3, Chrome first) that shows a word card on any
 
 - `apps/extension`: WXT. `background.ts` injects `card.content.ts` on a toolbar click.
 - `libs/card`: the word card, Angular and Material. Depends on no other project.
-- `libs/design-system`: Angular Material styles and our own parts, as TypeScript and Sass. Other projects import `src/index.ts` and `@use '@linguahog/design-system/styles' as lh;`, nothing deeper. Its rules are in `src/stories/start-here.mdx`.
+- `libs/design-system`: our Angular Material theme, as Sass. Other projects `@use '@linguahog/design-system/styles' as lh;`, nothing deeper. Its rules are in `src/stories/start-here.mdx`.
 - `libs/core`: plain TypeScript. No Angular, no other project; ESLint enforces it.
 
-Libraries are used as TypeScript source. They have no build step.
+Components of our own go in the project that uses them, or in `libs/ui` once two do.
 
 ## Commands
 
 - `pnpm check`: format, lint, types, tests and build. Run it before you call work done.
 - `pnpm format`: Prettier. Run it last, after any `eslint --fix`. That fix can also add or remove dependencies in `package.json`, so check the diff.
-- `pnpm nx test card`: one task in one project. All have `lint` and `typecheck`; all but `extension` have `test`; only `extension` has `build`.
-- `pnpm storybook`: the design system, port 6007. `pnpm storybook:card`: the card on its own, port 6006.
+- `pnpm nx test card`: one task in one project.
+- `pnpm storybook`: the design system. `pnpm storybook:card`: the card on its own.
 - `pnpm dev`: the extension in a browser. Rebuilds on `.ts` changes only; restart it after `.html` or `.scss` changes.
 - `pnpm exec playwright install chromium`: needed for the card and design system tests, once and again after each Playwright update.
+
+Fix the code rather than turn a lint rule off; if you must, say why in a comment.
 
 ## The card runs on other people's pages
 
@@ -32,36 +34,27 @@ Libraries are used as TypeScript source. They have no build step.
 
 - Card: stories in `*.stories.ts`, run in Chromium by Vitest. Put assertions in `play`. Every story is also checked for accessibility; a violation fails the test.
 - Design system: no `play` tests. Every story is still rendered and checked for accessibility, in light and in dark.
-- Core: `*.spec.ts`, run in Node.
 - Nothing tests the toolbar click or the built extension. After changing `apps/extension` or `mount-word-card.ts`, load the build in Chrome and click.
 
 ## Dependencies
 
-- Exact versions only, at least 7 days old. Shared ones go in the catalog in `pnpm-workspace.yaml`.
-- `vite` and `sass` must equal the versions `@angular/build` pins. Dependabot ignores both, security updates included, so update them by hand with Angular.
+- Exact versions, in the catalog in `pnpm-workspace.yaml` when shared.
+- Update `vite` and `sass` only together with `@angular/build`, by hand, to the versions it pins. Dependabot skips both, security updates included.
 - TypeScript stays below 6.1 until Angular supports newer.
 - Never weaken the supply-chain settings in `pnpm-workspace.yaml` to get an install through. Pick an older version instead.
-
-## CI
-
-- Pin every action to a full commit SHA with a version comment. Give each job only the permissions it needs.
-- No `pull_request_target`, and no dependency or Nx cache.
-- Dependabot does not update gitleaks. Raise its version and checksum in `ci.yml` by hand.
-
-## Lint
-
-- Shared rules are in the root `eslint.config.mjs` and `stylelint.config.mjs`, both built on `lint-suite`. ESLint rules for one project go in that project's own `eslint.config.mjs`, which extends the root one. Stylelint runs in `card` and `design-system`; it bans `.mat-*` selectors and setting `--mat-*` variables. Fix the code rather than turn a rule off; if you must, say why in a comment.
 
 ## Git
 
 - Issues: planned work is in Linear, with IDs such as `LH-22`. Bug reports from outside come in as GitHub issues, with plain numbers.
-- Branches: `<type>/<issue>/<slug>`, e.g. `feature/LH-22/csv-export`. Types: feature, bugfix, hotfix, release, chore. `release` and `chore` may leave the issue out; for the others, ask for it.
+- Branches: `<type>/<issue>/<slug>`, e.g. `feature/LH-22/csv-export`. `release` and `chore` may leave the issue out; for the others, ask for it.
 - Linear IDs are in capitals everywhere, branch names included: `Refs: LH-22` in commits, `Closes LH-22` in PRs. Never `#22`: that is a GitHub issue.
 - Commits and PR titles: Conventional Commits. One concern per commit.
 - Claude Code: you must load the matching skill before you create or rename a branch (`dev-flow:branch`), commit (`dev-flow:commit`), or open or update a PR (`dev-flow:pull-request`). If it is not installed, say so and follow the rules above.
+- Before you open a PR that changes code, templates or styles, have a fresh subagent review the branch with `/code-standards:stack-review typescript angular ui styling testing change`. Add `forms`, `rxjs` or `http` when the change has them: stacks you don't name are not reviewed, bugs included. The subagent also checks Angular code against `angular-developer`. If the change touches a topic of `code-standards:web-platform-guidance`, the subagent checks it against that guide too.
+- Check each finding yourself and fix the real ones, then run `pnpm check` again. One round is enough. In the PR, list the findings you didn't fix, and why.
 
 ## Skills
 
 - `.claude/skills` is third-party text, pinned in `skills-lock.json`. Do not edit it by hand. Restore it with `skills install --frozen-lockfile`.
 - `angular-developer` assumes an Angular CLI app. There is none here: ignore its `ng` commands and use `pnpm check` where it says `ng build`. This file wins where the two disagree.
-- `code-standards:web-platform-guidance` (Claude Code plugin): load it, when installed, before work on rendering HTML strings, `postMessage` origins, dark mode, showing status with color, text truncation, copy buttons or enter/exit animations. For Angular itself use `angular-developer`. This file wins where they disagree.
+- `code-standards:web-platform-guidance`: load it before you write code on one of its topics, such as dark mode or showing status with color.

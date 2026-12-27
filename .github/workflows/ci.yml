@@ -64,6 +64,7 @@ jobs:
                   persist-credentials: false
                   # The whole history: a deleted secret is still leaked.
                   fetch-depth: 0
+            # Dependabot does not update this. Raise the version and its checksum by hand.
             - name: Install gitleaks
               working-directory: ${{ runner.temp }}
               env:

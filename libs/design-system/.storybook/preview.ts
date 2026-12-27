@@ -29,9 +29,10 @@ const withProviders = applicationConfig({ providers });
 const a11y = { test: 'error' };
 // No table of inputs on docs pages: for a Material component it also lists private fields. The pages link to its own docs.
 const controls = { include: [] };
-// The snippet on docs pages is the template of the story. Storybook's own is a whole component around it.
-const templateOf = (_code: string, context: StoryContext): string =>
-    context.originalStoryFn(context.args, context).template?.trim() ?? '';
+// The snippet on docs pages is the template of the story. Storybook's own is a whole component around it, and
+// stays only for a story without a template.
+const templateOf = (code: string, context: StoryContext): string =>
+    context.originalStoryFn(context.args, context).template?.trim() ?? code;
 const source = { type: 'code', language: 'html', transform: templateOf };
 const docs = { container: docsContainer, controls, source };
 const storySort = { order: ['Start here', 'Foundations', 'Material'] };

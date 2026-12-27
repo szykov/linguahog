@@ -1,0 +1,27 @@
+@use '../../variables/motion';
+
+/// `lh-link`, for a link in text. A class and not every `a`, because Material's link buttons and rows are links too.
+@mixin styles {
+    .lh-link {
+        color: var(--mat-sys-primary);
+        text-decoration: underline;
+
+        @include motion.motion {
+            transition: color motion.$motion-out;
+        }
+
+        &:hover {
+            color: var(--mat-sys-on-surface);
+
+            @include motion.motion {
+                transition-duration: motion.$motion-in;
+            }
+        }
+
+        // The same ring as on Material's components.
+        &:focus-visible {
+            outline: 3px solid var(--mat-sys-on-surface);
+            outline-offset: 2px;
+        }
+    }
+}

@@ -90,15 +90,15 @@ $own-colors: (
     on-gold: light-dark($olive-14, $olive-14),
     // The grey behind Close.
     close-circle: light-dark(rgb($olive-14, 13%), rgb($white, 13%)),
-    drawing-line: light-dark($olive-34, $moss-74),
+    line: light-dark($olive-34, $moss-74),
     ground: light-dark($green-87, $moss-25),
     credits: light-dark($olive-34, $moss-82),
     panel-line: light-dark($olive-91, $moss-34),
     selected-row: light-dark($green-92, $green-34),
     selected-tab: light-dark($green-38, $green-48),
     disabled-text: light-dark($olive-49, $moss-64),
-    hedgehog-spines: light-dark($olive-34, $moss-54),
-    hedgehog-face: light-dark($olive-94, $olive-92),
+    hog-spines: light-dark($olive-34, $moss-54),
+    hog-face: light-dark($olive-94, $olive-92),
     leaf-dark: light-dark($green-66, $green-56)
 );
 

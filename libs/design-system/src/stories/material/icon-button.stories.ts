@@ -58,38 +58,40 @@ export default meta;
 
 type Story = StoryObj<MatIconButton>;
 
-const show = (code: string): Story => {
-    const source = { code };
-    const storyDocs = { source };
-    const storyParameters = { docs: storyDocs };
-    const content = { template: code };
-    const story: Story = { parameters: storyParameters, render: () => content };
-
-    return story;
+const iconButton = {
+    template: `<button matIconButton type="button" aria-label="Play stærk"><svg lucideVolume2></svg></button>`
 };
 
-export const Default: Story = show(`<button matIconButton type="button" aria-label="Play stærk"><svg lucideVolume2></svg></button>`);
+export const Default: Story = { render: () => iconButton };
+
+const saved = {
+    template: `<button matIconButton type="button" aria-label="Remove from saved words"><svg lucideBookmark fill="currentColor"></svg></button>`
+};
 
 /** The filled icon of a saved word. */
-export const Saved: Story = show(
-    `<button matIconButton type="button" aria-label="Remove from saved words"><svg lucideBookmark fill="currentColor"></svg></button>`
-);
+export const Saved: Story = { render: () => saved };
 
-export const Close: Story = show(
-    `<button matIconButton class="lh-icon-button--circle" type="button" aria-label="Close"><svg lucideX></svg></button>`
-);
+const close = {
+    template: `<button matIconButton class="lh-icon-button--circle" type="button" aria-label="Close"><svg lucideX></svg></button>`
+};
 
-export const Disabled: Story = show(
-    `<button matIconButton type="button" aria-label="Play stærk" disabled><svg lucideVolume2></svg></button>`
-);
+export const Close: Story = { render: () => close };
 
-const onWordCard = show(`
+const disabled = {
+    template: `<button matIconButton type="button" aria-label="Play stærk" disabled><svg lucideVolume2></svg></button>`
+};
+
+export const Disabled: Story = { render: () => disabled };
+
+const onWordCard = {
+    template: `
 <div style="display: flex; gap: 12px">
     <button matIconButton type="button" aria-label="Play stærk"><svg lucideVolume2></svg></button>
     <button matIconButton type="button" aria-label="Save stærk"><svg lucideBookmark></svg></button>
     <button matIconButton class="lh-icon-button--circle" type="button" aria-label="Close"><svg lucideX></svg></button>
-</div>`);
+</div>`
+};
 const plainTheme = { theme: 'plain' };
 
 /** Always the plain theme, so it doesn't follow the toolbar. */
-export const OnWordCard: Story = { ...onWordCard, globals: plainTheme };
+export const OnWordCard: Story = { globals: plainTheme, render: () => onWordCard };

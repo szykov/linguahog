@@ -60,29 +60,44 @@ export default meta;
 
 type Story = StoryObj<MatButton>;
 
-const show = (code: string): Story => {
-    const source = { code };
-    const storyDocs = { source };
-    const storyParameters = { docs: storyDocs };
-    const content = { template: code };
-    const story: Story = { parameters: storyParameters, render: () => content };
-
-    return story;
+const outlined = {
+    template: `<button matButton="outlined" type="button">Look up</button>`
 };
 
-export const Outlined: Story = show(`<button matButton="outlined" type="button">Look up</button>`);
+export const Outlined: Story = { render: () => outlined };
 
-export const Filled: Story = show(`<button matButton="filled" type="button">Continue</button>`);
+const filled = {
+    template: `<button matButton="filled" type="button">Continue</button>`
+};
 
-export const Text: Story = show(`<button matButton type="button">Not now</button>`);
+export const Filled: Story = { render: () => filled };
 
-export const Tonal: Story = show(`<button matButton="tonal" type="button">Add a word</button>`);
+const text = {
+    template: `<button matButton type="button">Not now</button>`
+};
 
-export const Elevated: Story = show(`<button matButton="elevated" type="button">Look up</button>`);
+export const Text: Story = { render: () => text };
 
-export const Danger: Story = show(`<button matButton="filled" class="lh-button--danger" type="button">Delete</button>`);
+const tonal = {
+    template: `<button matButton="tonal" type="button">Add a word</button>`
+};
 
-export const Disabled: Story = show(`
+export const Tonal: Story = { render: () => tonal };
+
+const elevated = {
+    template: `<button matButton="elevated" type="button">Look up</button>`
+};
+
+export const Elevated: Story = { render: () => elevated };
+
+const danger = {
+    template: `<button matButton="filled" class="lh-button--danger" type="button">Delete</button>`
+};
+
+export const Danger: Story = { render: () => danger };
+
+const disabled = {
+    template: `
 <div style="display: flex; flex-wrap: wrap; gap: 16px">
     <button matButton="outlined" type="button" disabled>Look up</button>
     <button matButton="filled" type="button" disabled>Continue</button>
@@ -90,13 +105,20 @@ export const Disabled: Story = show(`
     <button matButton="tonal" type="button" disabled>Add a word</button>
     <button matButton="elevated" type="button" disabled>Look up</button>
     <button matButton="filled" class="lh-button--danger" type="button" disabled>Delete</button>
-</div>`);
+</div>`
+};
 
-export const WithIcon: Story = show(`
+export const Disabled: Story = { render: () => disabled };
+
+const withIcon = {
+    template: `
 <div style="display: flex; flex-wrap: wrap; gap: 16px">
     <button matButton="outlined" type="button"><svg lucidePlus matButtonIcon size="20"></svg>Add a language</button>
     <button matButton="filled" type="button">
         Continue<svg lucideChevronRight matButtonIcon iconPositionEnd size="20"></svg>
     </button>
     <button matButton type="button"><svg lucidePlus matButtonIcon size="20"></svg>Add a word</button>
-</div>`);
+</div>`
+};
+
+export const WithIcon: Story = { render: () => withIcon };

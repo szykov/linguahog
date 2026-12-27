@@ -28,6 +28,6 @@ One story per kind or state, not one big grid. Use the same names in every file:
 - **Plain Material markup** in the template. Set the same text as `parameters.docs.source.code`, because the snippet Storybook makes itself leaves it out.
 - **A demo component only when needed,** for state or a trigger, such as the button that opens a dialog. Keep it in the story file and don't export it.
 - **An accessible name** for everything that shows only an icon.
-- **No `play` tests.** They would test Material, not our code.
+- **No `play` tests.** They would test Material, not our code. ESLint reports them.
 
 Styles for a component don't go here, but in `src/styles/theme/material/components/`.

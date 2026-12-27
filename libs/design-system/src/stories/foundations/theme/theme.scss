@@ -1,18 +1,22 @@
 @use '../../../styles' as lh;
 
 :host {
-    // Stops what the page hands down, so only the theme decides how this looks. The word card does the same.
+    // Stops the styles this would inherit from the page, such as its font. The word card does the same. Variables still
+    // come through.
     all: initial;
     display: block;
     padding: lh.$spacing-24;
     font: var(--mat-sys-body-large);
     color: var(--mat-sys-on-surface);
     background: var(--mat-sys-surface);
+}
 
+// Only one of the two at a time: brand would hide what is missing from plain.
+:host(:not([data-lh-theme='plain'])) {
     @include lh.brand-theme;
 }
 
-// The word card always has this one. Here, the toolbar decides.
+// The word card always has this one.
 :host([data-lh-theme='plain']) {
     @include lh.plain-theme;
 }

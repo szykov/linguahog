@@ -68,8 +68,7 @@ const meta: Meta = { title: 'Foundations/Theme', decorators: [moduleMetadata({ i
 
 export default meta;
 
-/** The theme on `:host`, as on the word card. The page's own theme can't reach in. */
-export const InShadowRoot: StoryObj = {
+const inShadowRoot: StoryObj = {
     // The toolbar and the tests change only the page, so hand both settings on.
     render: (_args, { globals }) => {
         const colorScheme: unknown = globals['colorScheme'];
@@ -81,6 +80,14 @@ export const InShadowRoot: StoryObj = {
         return content;
     }
 };
+
+/** The theme on `:host`, as on the word card. The toolbar decides which one. */
+export const InShadowRoot: StoryObj = { ...inShadowRoot };
+
+const plainTheme = { theme: 'plain' };
+
+/** Always plain, so the tests see that theme too. They run every other story with brand. */
+export const PlainInShadowRoot: StoryObj = { ...inShadowRoot, globals: plainTheme };
 
 const menuContent = { template: '<lh-open-menu-demo />' };
 

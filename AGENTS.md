@@ -15,7 +15,7 @@ Components of our own go in the project that uses them, or in `libs/ui` once two
 
 - `pnpm check`: format, lint, types, tests and build. Run it before you call work done.
 - `pnpm format`: Prettier. Run it last, after any `eslint --fix`. That fix can also add or remove dependencies in `package.json`, so check the diff.
-- `pnpm nx test card`: one task in one project.
+- `pnpm nx test card`: one task in one project. For one test file, add its name: `pnpm nx test card -- word-card.stories.ts`.
 - `pnpm storybook`: the design system. `pnpm storybook:card`: the card on its own.
 - `pnpm dev`: the extension in a browser. Rebuilds on `.ts` changes only; restart it after `.html` or `.scss` changes.
 - `pnpm exec playwright install chromium`: needed for the card and design system tests, once and again after each Playwright update.
@@ -51,10 +51,11 @@ Fix the code rather than turn a lint rule off; if you must, say why in a comment
 - Commits and PR titles: Conventional Commits. One concern per commit.
 - Claude Code: you must load the matching skill before you create or rename a branch (`dev-flow:branch`), commit (`dev-flow:commit`), or open or update a PR (`dev-flow:pull-request`). If it is not installed, say so and follow the rules above.
 - Before you open a PR that changes code, templates or styles, have a fresh subagent review the branch with `/code-standards:stack-review typescript angular ui styling testing change`. Add `forms`, `rxjs` or `http` when the change has them: stacks you don't name are not reviewed, bugs included. The subagent also checks Angular code against `angular-developer`. If the change touches a topic of `code-standards:web-platform-guidance`, the subagent checks it against that guide too.
-- Check each finding yourself and fix the real ones, then run `pnpm check` again. One round is enough. In the PR, list the findings you didn't fix, and why.
+- Check each finding yourself and fix the real ones, then run `pnpm check` again. One round is enough. In the PR, list the findings you didn't fix, and why. If one should be fixed later, create a Linear issue and link it: a promise in the PR gets lost.
 
 ## Skills
 
+- This file wins where a skill disagrees with it.
 - `.claude/skills` is third-party text, pinned in `skills-lock.json`. Do not edit it by hand. Restore it with `skills install --frozen-lockfile`.
-- `angular-developer` assumes an Angular CLI app. There is none here: ignore its `ng` commands and use `pnpm check` where it says `ng build`. This file wins where the two disagree.
+- `angular-developer` assumes an Angular CLI app. There is none here: ignore its `ng` commands and use `pnpm check` where it says `ng build`.
 - `code-standards:web-platform-guidance`: load it before you write code on one of its topics, such as dark mode or showing status with color.

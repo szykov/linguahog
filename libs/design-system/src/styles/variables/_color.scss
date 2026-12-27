@@ -1,97 +1,124 @@
+@use '../primitives/color' as *;
+
 // Material's colour roles, for `mat.theme-overrides`.
 $color-roles: (
-    primary: light-dark(#46602f, #b5e386),
-    on-primary: light-dark(#fff, #141a14),
-    primary-container: light-dark(#d5e0b8, #4a6735),
-    error: light-dark(#9c3a24, #f2a48e),
-    surface: light-dark(#eef0e6, #141a14),
-    surface-container: light-dark(#fff, #262f26),
-    surface-variant: light-dark(#e2e6d8, #374336),
-    inverse-surface: light-dark(#2e372d, #eef0e6),
-    on-surface: light-dark(#23251d, #f1f3ea),
-    on-surface-variant: light-dark(#4d5046, #bcc6b6),
-    outline: light-dark(#7d8471, #9aa694),
-    outline-variant: light-dark(#b3baa4, #61705c),
-    on-error: light-dark(#fff, #141a14),
-    error-container: light-dark(#f6ddd3, #6e2a18),
-    inverse-primary: light-dark(#b5e386, #46602f),
-    on-primary-container: light-dark(#23251d, #fff),
+    primary: light-dark($green-38, $green-85),
+    on-primary: light-dark($white, $moss-9),
+    primary-container: light-dark($green-87, $green-40),
+    error: light-dark($red-38, $red-74),
+    surface: light-dark($olive-94, $moss-9),
+    surface-container: light-dark($white, $moss-18),
+    surface-variant: light-dark($olive-91, $moss-27),
+    inverse-surface: light-dark($moss-22, $olive-94),
+    on-surface: light-dark($olive-14, $olive-96),
+    on-surface-variant: light-dark($olive-34, $moss-79),
+    outline: light-dark($olive-54, $moss-67),
+    outline-variant: light-dark($olive-74, $moss-46),
+    on-error: light-dark($white, $moss-9),
+    error-container: light-dark($red-90, $red-27),
+    inverse-primary: light-dark($green-85, $green-38),
+    on-primary-container: light-dark($olive-14, $white),
 
     // The same as primary-container
-    secondary-container: light-dark(#d5e0b8, #4a6735),
-    tertiary-container: light-dark(#d5e0b8, #4a6735),
+    secondary-container: light-dark($green-87, $green-40),
+    tertiary-container: light-dark($green-87, $green-40),
 
-    on-error-container: light-dark(#5c1c0c, #ffdad0),
-    inverse-on-surface: light-dark(#f1f3ea, #23251d),
+    on-error-container: light-dark($red-21, $pink-90),
+    inverse-on-surface: light-dark($olive-96, $olive-14),
 
     // Each role below, up to the fixed ones, repeats the role named in its comment.
     // on-primary-container
-    on-secondary-container: light-dark(#23251d, #fff),
-    on-tertiary-container: light-dark(#23251d, #fff),
+    on-secondary-container: light-dark($olive-14, $white),
+    on-tertiary-container: light-dark($olive-14, $white),
 
     // on-surface-variant: Material's secondary is a greyer, quieter primary
-    secondary: light-dark(#4d5046, #bcc6b6),
+    secondary: light-dark($olive-34, $moss-79),
 
     // primary: Material makes tertiary from the primary palette when it gets one palette
-    tertiary: light-dark(#46602f, #b5e386),
-    surface-tint: light-dark(#46602f, #b5e386),
+    tertiary: light-dark($green-38, $green-85),
+    surface-tint: light-dark($green-38, $green-85),
 
     // on-primary
-    on-secondary: light-dark(#fff, #141a14),
-    on-tertiary: light-dark(#fff, #141a14),
+    on-secondary: light-dark($white, $moss-9),
+    on-tertiary: light-dark($white, $moss-9),
 
     // surface and on-surface
-    background: light-dark(#eef0e6, #141a14),
-    surface-bright: light-dark(#eef0e6, #141a14),
-    surface-dim: light-dark(#eef0e6, #141a14),
-    on-background: light-dark(#23251d, #f1f3ea),
+    background: light-dark($olive-94, $moss-9),
+    surface-bright: light-dark($olive-94, $moss-9),
+    surface-dim: light-dark($olive-94, $moss-9),
+    on-background: light-dark($olive-14, $olive-96),
 
     // surface-container: one colour for everything that lies on the surface
-    surface-container-lowest: light-dark(#fff, #262f26),
-    surface-container-low: light-dark(#fff, #262f26),
-    surface-container-high: light-dark(#fff, #262f26),
+    surface-container-lowest: light-dark($white, $moss-18),
+    surface-container-low: light-dark($white, $moss-18),
+    surface-container-high: light-dark($white, $moss-18),
 
     // surface-variant: nearest in tone
-    surface-container-highest: light-dark(#e2e6d8, #374336),
+    surface-container-highest: light-dark($olive-91, $moss-27),
 
     // "Fixed" roles look the same in both themes, so both take a light value: primary-container, inverse-primary,
     // on-primary-container and primary
-    primary-fixed: light-dark(#d5e0b8, #d5e0b8),
-    secondary-fixed: light-dark(#d5e0b8, #d5e0b8),
-    tertiary-fixed: light-dark(#d5e0b8, #d5e0b8),
-    primary-fixed-dim: light-dark(#b5e386, #b5e386),
-    secondary-fixed-dim: light-dark(#b5e386, #b5e386),
-    tertiary-fixed-dim: light-dark(#b5e386, #b5e386),
-    on-primary-fixed: light-dark(#23251d, #23251d),
-    on-secondary-fixed: light-dark(#23251d, #23251d),
-    on-tertiary-fixed: light-dark(#23251d, #23251d),
-    on-primary-fixed-variant: light-dark(#46602f, #46602f),
-    on-secondary-fixed-variant: light-dark(#46602f, #46602f),
-    on-tertiary-fixed-variant: light-dark(#46602f, #46602f),
+    primary-fixed: light-dark($green-87, $green-87),
+    secondary-fixed: light-dark($green-87, $green-87),
+    tertiary-fixed: light-dark($green-87, $green-87),
+    primary-fixed-dim: light-dark($green-85, $green-85),
+    secondary-fixed-dim: light-dark($green-85, $green-85),
+    tertiary-fixed-dim: light-dark($green-85, $green-85),
+    on-primary-fixed: light-dark($olive-14, $olive-14),
+    on-secondary-fixed: light-dark($olive-14, $olive-14),
+    on-tertiary-fixed: light-dark($olive-14, $olive-14),
+    on-primary-fixed-variant: light-dark($green-38, $green-38),
+    on-secondary-fixed-variant: light-dark($green-38, $green-38),
+    on-tertiary-fixed-variant: light-dark($green-38, $green-38),
 
     // Black, as in Material: tone 0 of the neutral palette
-    scrim: light-dark(#000, #000),
-    shadow: light-dark(#000, #000)
+    scrim: light-dark($black, $black),
+    shadow: light-dark($black, $black)
 );
 
 // Our own colours: Material has no role for these. Other files read them as `var(--lh-gold)`.
 $own-colors: (
-    'gold': light-dark(#f2c230, #f2c230),
-    gold-pale: light-dark(#f8efc4, #4f5b4a),
+    'gold': light-dark($gold-81, $gold-81),
+    gold-pale: light-dark($gold-94, $moss-37),
     // The light theme's text colour in both themes: gold is equally light in both.
-    on-gold: light-dark(#23251d, #23251d),
+    on-gold: light-dark($olive-14, $olive-14),
+    selected-tab: light-dark($green-38, $green-48),
+    on-selected-tab: light-dark($white, $white),
+    // Behind joined tabs and toggles that are not selected. See-through in light, but written as a colour, so the Colour
+    // page can show its value.
+    segment: light-dark(rgb($olive-14, 0%), $moss-9),
+    // Text of a selected chip, which is filled with on-surface.
+    on-ink: light-dark($white, $moss-9),
+    selected-row: light-dark($green-92, $green-34),
+    panel-line: light-dark($olive-91, $moss-34),
+    ground: light-dark($green-87, $moss-25),
+    credits: light-dark($olive-34, $moss-82),
+    disabled-text: light-dark($olive-49, $moss-64),
+    // Behind a disabled filled button.
+    disabled-fill: light-dark(rgb($olive-14, 12%), rgb($olive-96, 12%)),
+    // Washes on see-through and pale controls. A slide toggle has state-pressed on hover and state-halo when pressed.
+    state-hover: light-dark(rgb($green-38, 12%), rgb($green-85, 12%)),
+    state-pressed: light-dark(rgb($green-38, 22%), rgb($green-85, 22%)),
+    state-halo: light-dark(rgb($green-38, 40%), rgb($green-85, 40%)),
+    // Washes on top of filled buttons.
+    state-hover-filled: light-dark(rgb($olive-14, 13%), rgb($white, 13%)),
+    state-pressed-filled: light-dark(rgb($olive-14, 26%), rgb($white, 26%)),
+    // Bars that stand in for text while something loads.
+    placeholder: light-dark($olive-84, $moss-33),
     // The grey behind Close.
-    close-circle: light-dark(rgb(35 37 29 / 13%), rgb(255 255 255 / 13%)),
-    drawing-line: light-dark(#4d5046, #aebaa6),
-    ground: light-dark(#d5e0b8, #2c3f2f),
-    credits: light-dark(#4d5046, #c3cfbb),
-    panel-line: light-dark(#e2e6d8, #465244),
-    selected-row: light-dark(#e3ebcf, #3b562b),
-    selected-tab: light-dark(#46602f, #5d7a44),
-    disabled-text: light-dark(#73766b, #939e8e),
-    hedgehog-spines: light-dark(#4d5046, #74866c),
-    hedgehog-face: light-dark(#eef0e6, #e6eadc),
-    leaf-dark: light-dark(#8fa96a, #6f9152)
+    close-circle: light-dark(rgb($olive-14, 13%), rgb($white, 13%)),
+    line: light-dark($olive-34, $moss-74),
+    hog-spines: light-dark($olive-34, $moss-54),
+    hog-face: light-dark($olive-94, $olive-92),
+    // The face of the small hedgehog in the toolbar.
+    hog-face-toolbar: light-dark($white, $olive-92),
+    // Eyes, nose and closed eyelids.
+    hog-features: light-dark($olive-34, $moss-14),
+    leaf-pale: light-dark($white, $green-91),
+    leaf-middle: light-dark($green-87, $green-80),
+    leaf-dark: light-dark($green-66, $green-56),
+    // Outline and veins of the leaves.
+    leaf-line: light-dark($olive-14, $moss-9)
 );
 
 /// Writes our own colours as `--lh-*` variables. The themes call it once; nothing else sets these variables.

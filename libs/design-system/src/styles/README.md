@@ -46,7 +46,7 @@ An arrow means "is used by". Imports never go the other way, because Sass stops 
 }
 ```
 
-When you add a file that others need, forward it there. Don't forward what only the theme uses, such as the palette, the colour roles, the text styles and the fonts. Our own stories import those files directly.
+When you add a file that others need, forward it there. Don't forward what only the theme uses, such as the raw colours, the palette, the colour roles, the text styles and the fonts. Our own stories import those files directly.
 
 ## No CSS outside a mixin
 

@@ -7,20 +7,22 @@ Values with a meaning. A name here says what a value is for, so its value can ch
 | `_color.scss`     | Material's colour roles with our values, and our own colours, such as gold                                            |
 | `_typescale.scss` | Material's 15 text styles with our values, in two sets: `brand` and `plain`                                           |
 | `_shadow.scss`    | Shadows by height: `$shadow-low` for panels, `$shadow-middle` for menus, `$shadow-high` for the word card and dialogs |
+| `_height.scss`    | Heights of controls and rows, such as `$height-button`                                                                |
+| `_icon.scss`      | Icon sizes for Material's size tokens: `$icon-chip`, `$icon-text` and `$icon-alone`                                   |
 | `_motion.scss`    | Durations, and a mixin that turns animations off for people who don't want them                                       |
 
 ## Colours
 
-Every colour is a pair, light first, then dark. The browser picks one by `color-scheme`:
+Every colour is a pair, light first, then dark. The values come from `primitives/_color.scss`. The browser picks one by `color-scheme`:
 
 ```scss
-primary: light-dark(#46602f, #b5e386);
+primary: light-dark($green-38, $green-85);
 ```
 
 - **Material's roles** reach components as `var(--mat-sys-primary)`.
 - **Our own colours,** which Material has no role for, reach them as `var(--lh-gold)`. Add one only if no role fits. For now only Storybook has these variables. The word card gets them with `plain-theme`.
 - **Check the contrast yourself** when you change a value, in light and in dark. Material doesn't do it for values we set.
-- **The roles are values of their own,** not tones of the palette. Changing a tone in `primitives/` doesn't change them.
+- **The roles are values of their own,** not tones of the palette. Changing a tone in `primitives/_palette.scss` doesn't change them.
 
 ## Text styles
 

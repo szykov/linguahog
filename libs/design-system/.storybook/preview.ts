@@ -1,23 +1,29 @@
+import { MAT_RIPPLE_GLOBAL_OPTIONS } from '@angular/material/core';
+
 import { provideLucideConfig } from '@lucide/angular';
 import type { Decorator, Preview } from '@storybook/angular-vite';
 import { applicationConfig } from '@storybook/angular-vite';
 
-import { applyColorScheme } from './color-scheme';
+import { applyGlobals } from './apply-globals';
 import { docsContainer } from './docs-container';
 import './theme.scss';
 
-type ToolbarConfig = NonNullable<NonNullable<Preview['globalTypes']>[string]['toolbar']>;
+type GlobalType = NonNullable<Preview['globalTypes']>[string];
+type ToolbarConfig = NonNullable<GlobalType['toolbar']>;
 
-// For stories, in Storybook and in the tests. `docs-container.ts` does the same for docs pages.
-const withColorScheme: Decorator = (story, { globals }) => {
-    applyColorScheme(globals);
+// For stories, in Storybook and in the tests. On a docs page, `docs-container.ts` sets the page, and each story only its own
+// box, so that a story with a fixed theme doesn't change the others.
+const withGlobals: Decorator = (story, { globals, viewMode, canvasElement }) => {
+    applyGlobals(globals, viewMode === 'docs' ? canvasElement : document.documentElement);
 
     return story();
 };
 
-// The line of our icons. Every app that shows icons provides the same.
-const providers = [provideLucideConfig({ strokeWidth: 1.8 })];
-const withIcons = applicationConfig({ providers });
+// The line of our icons, and no ripple. Every app provides the same.
+const rippleOptions = { disabled: true };
+const noRipple = { provide: MAT_RIPPLE_GLOBAL_OPTIONS, useValue: rippleOptions };
+const providers = [provideLucideConfig({ strokeWidth: 1.8 }), noRipple];
+const withProviders = applicationConfig({ providers });
 
 // An accessibility problem in any story fails the tests.
 const a11y = { test: 'error' };
@@ -26,16 +32,25 @@ const storySort = { order: ['Start here', 'Foundations', 'Material', 'Parts'] };
 const options = { storySort };
 const parameters = { a11y, docs, options };
 
-const items: ToolbarConfig['items'] = [
+const switchOf = (title: string, description: string, items: ToolbarConfig['items']): GlobalType => {
+    const toolbar = { title, items, dynamicTitle: true };
+    const globalType = { description, toolbar };
+
+    return globalType;
+};
+
+const colorScheme = switchOf('Colour scheme', 'Light or dark', [
     { value: 'light', title: 'Light', icon: 'sun' },
     { value: 'dark', title: 'Dark', icon: 'moon' }
-];
-const toolbar = { title: 'Colour scheme', items, dynamicTitle: true };
-const colorScheme = { description: 'Light or dark', toolbar };
-const globalTypes = { colorScheme };
-// The tests override this: `vitest.config.ts` runs every story in both modes.
-const initialGlobals = { colorScheme: 'light' };
+]);
+const theme = switchOf('Theme', 'Brand or plain theme', [
+    { value: 'brand', title: 'Brand, for pages', icon: 'browser' },
+    { value: 'plain', title: 'Plain, for the word card', icon: 'component' }
+]);
+const globalTypes = { colorScheme, theme };
+// The tests override `colorScheme`: `vitest.config.ts` runs every story in light and in dark.
+const initialGlobals = { colorScheme: 'light', theme: 'brand' };
 
-const preview: Preview = { decorators: [withColorScheme, withIcons], parameters, globalTypes, initialGlobals };
+const preview: Preview = { decorators: [withGlobals, withProviders], parameters, globalTypes, initialGlobals };
 
 export default preview;

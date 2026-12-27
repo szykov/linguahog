@@ -18,15 +18,15 @@ primitives  →  variables  →  theme/material, theme/custom  →  theme/_index
 
 An arrow means "is used by". Imports never go the other way, because Sass stops on a circle.
 
-| Folder or file      | May import                                                                                            | Never                      |
-| ------------------- | ----------------------------------------------------------------------------------------------------- | -------------------------- |
-| `primitives/`       | Nothing of ours                                                                                       | Anything else here         |
-| `variables/`        | `primitives/`                                                                                         | `core/`, `theme/`          |
-| `core/`             | Nothing of ours                                                                                       | Anything else here         |
-| `theme/material/`   | `primitives/`, `variables/`, `@angular/material`                                                      | `core/`, `theme/custom/`   |
-| `theme/custom/`     | `primitives/`, `variables/`                                                                           | `core/`, `theme/material/` |
-| `theme/_index.scss` | `theme/material/`, `theme/custom/`, `variables/` for the text styles, `core/fonts/` for `brand-theme` |                            |
-| `_index.scss`       | Forwards what other projects may use                                                                  |                            |
+| Folder or file      | May import                                                                                                                | Never                      |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
+| `primitives/`       | Nothing of ours                                                                                                           | Anything else here         |
+| `variables/`        | `primitives/`                                                                                                             | `core/`, `theme/`          |
+| `core/`             | Nothing of ours                                                                                                           | Anything else here         |
+| `theme/material/`   | `primitives/`, `variables/`, `@angular/material`                                                                          | `core/`, `theme/custom/`   |
+| `theme/custom/`     | `primitives/`, `variables/`                                                                                               | `core/`, `theme/material/` |
+| `theme/_index.scss` | `theme/material/`, `theme/custom/`, `variables/` for the text styles and our own colours, `core/fonts/` for `brand-theme` |                            |
+| `_index.scss`       | Forwards what other projects may use                                                                                      |                            |
 
 - **Import the file you need** with a relative path, such as `@use '../../../primitives/corner';`. Inside `styles/`, never import `_index.scss`: that makes a circle.
 - **Files in one folder don't import each other,** except an `_index.scss`, which collects them, and `_theme.scss`, which uses `_overrides.scss`.

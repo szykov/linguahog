@@ -2,7 +2,7 @@
 
 Puts our values on Angular Material and on plain HTML. This is the only folder that decides how something looks on screen.
 
-**Not built yet:** `plain-theme`, `brand-theme` and the files of `material/` come with LH-25. Only `custom/_text.scss` exists. Until then, Storybook sets its own theme in `.storybook/theme.scss`.
+Storybook shows both. The word card gets `plain-theme` with LH-32.
 
 | Place         | What it holds                                                                                 |
 | ------------- | --------------------------------------------------------------------------------------------- |

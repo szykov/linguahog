@@ -29,7 +29,7 @@ An arrow means "is used by". Imports never go the other way, because Sass stops 
 | `_index.scss`       | Forwards what other projects may use                                                                                      |                            |
 
 - **Import the file you need** with a relative path, such as `@use '../../../primitives/corner';`. Inside `styles/`, never import `_index.scss`: that makes a circle.
-- **Files in one folder don't import each other,** except an `_index.scss`, which collects them, and `_theme.scss`, which uses `_overrides.scss`.
+- **Files in one folder don't import each other,** except an `_index.scss`, which collects them, and `_theme.scss`, which puts the files beside it together.
 - **Colours are not imported in component files.** They come as variables, such as `var(--mat-sys-primary)`.
 - **Stories import `styles/`,** never the other way round. Other projects import only the package, `@linguahog/design-system/styles`.
 

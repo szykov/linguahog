@@ -1,11 +1,12 @@
 @use 'sass:map';
 @use '@angular/material' as mat;
-@use '../../primitives/corner';
 @use '../../primitives/palette';
 @use '../../variables/color';
 @use '../../variables/focus';
-@use '../../variables/shadow';
+@use 'corners';
 @use 'overrides';
+@use 'shadows';
+@use 'states';
 
 // The shape `mat.theme` wants: primary at the top, the others inside it.
 $-palette: map.merge(
@@ -16,40 +17,6 @@ $-palette: map.merge(
         neutral-variant: palette.$neutral-variant,
         error: palette.$error
     )
-);
-
-// Material has five sizes, we have three.
-$-corners: (
-    corner-extra-small: corner.$corner-9,
-    corner-small: corner.$corner-9,
-    corner-medium: corner.$corner-12,
-    corner-large: corner.$corner-12,
-    corner-extra-large: corner.$corner-15,
-
-    // The same sizes, for parts that are round on one side only. Material doesn't build them from the sizes above.
-    corner-extra-small-top: corner.$corner-9 corner.$corner-9 0 0,
-    corner-large-top: corner.$corner-12 corner.$corner-12 0 0,
-    corner-large-start: corner.$corner-12 0 0 corner.$corner-12,
-    corner-large-end: 0 corner.$corner-12 corner.$corner-12 0,
-    corner-extra-large-top: corner.$corner-15 corner.$corner-15 0 0
-);
-
-// Not every component follows these: menus, opened lists and dialogs each have a setting of their own.
-$-shadows: (
-    level1: shadow.$shadow-low,
-    level2: shadow.$shadow-middle,
-    level3: shadow.$shadow-high,
-    level4: shadow.$shadow-high,
-    level5: shadow.$shadow-high
-);
-
-// Material wants the strength apart from the colour, so it can't take `--lh-state-hover` and `--lh-state-pressed`.
-// Plain numbers, not percentages: Material multiplies them by 100%.
-$-states: (
-    hover-state-layer-opacity: 0.12,
-    pressed-state-layer-opacity: 0.22,
-    // The ring shows focus, so there is no wash.
-    focus-state-layer-opacity: 0
 );
 
 /// Gives Material our colours, text styles, corners, shadows and focus ring. `$text-styles` is one of the two sets in
@@ -63,9 +30,9 @@ $-states: (
     );
     @include overrides.theme-overrides(color.$color-roles);
     @include overrides.theme-overrides($text-styles);
-    @include overrides.theme-overrides($-corners);
-    @include overrides.theme-overrides($-shadows);
-    @include overrides.theme-overrides($-states);
+    @include overrides.theme-overrides(corners.$corners);
+    @include overrides.theme-overrides(shadows.$shadows);
+    @include overrides.theme-overrides(states.$states);
     @include mat.strong-focus-indicators(
         (
             border-color: focus.$focus-color,

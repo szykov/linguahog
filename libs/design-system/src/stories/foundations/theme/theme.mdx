@@ -1,0 +1,104 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as ThemeStories from './theme.stories';
+
+<Meta of={ThemeStories} />
+
+# Theme
+
+Gives Angular Material our colours, text, corners, shadows and focus ring, and adds our classes for plain HTML. There are two, and a button in the toolbar switches between them:
+
+- **`lh.brand-theme`** is for pages: text sizes in rem, and big titles in Literata.
+- **`lh.plain-theme`** is for the word card: text sizes in px, and everything in the computer's font.
+
+## When to use it
+
+**On a page,** include `brand-theme` once, on the root element:
+
+```scss
+@use '@linguahog/design-system/styles' as lh;
+
+html {
+    @include lh.brand-theme;
+}
+
+body {
+    font: var(--mat-sys-body-medium);
+    color: var(--mat-sys-on-surface);
+    background: var(--mat-sys-surface);
+}
+```
+
+Also add this to the `<head>`, so that a dark page isn't white until its styles have loaded:
+
+```html
+<meta name="color-scheme" content="light dark" />
+```
+
+The theme must be on the root element. Menus, dialogs and other overlays open at the end of the page, outside your component. With the theme further in, they get no colours at all.
+
+**In a shadow root,** include `plain-theme` on `:host`. Two things to know:
+
+- **Encapsulation:** Material gets the theme in any case. But with Angular's default encapsulation, headings, `lh-` classes and the place of icons work only in the template of the component that includes the theme, not in the components inside it. With `ViewEncapsulation.ShadowDom` they work everywhere in the shadow root.
+- **Styles in the page:** Angular also adds the styles of Material's components to the `<head>` of the page. On other people's pages that must not happen: `mount-word-card.ts` in `libs/card` prevents it.
+
+Don't include both themes on one element, and don't call `mat.theme` yourself.
+
+**Light and dark:** both themes follow the computer. To fix one, set `color-scheme: light` or `color-scheme: dark` on the same element, after the theme.
+
+## Turn the ripple off
+
+Our design has no ripple, and Sass can't turn it off. Each app provides this once, beside the line of the icons:
+
+```ts
+import { MAT_RIPPLE_GLOBAL_OPTIONS } from '@angular/material/core';
+
+const rippleOptions = { disabled: true };
+
+const providers = [{ provide: MAT_RIPPLE_GLOBAL_OPTIONS, useValue: rippleOptions }];
+```
+
+Without the ripple, a pressed chip, tab, menu row or list row keeps its hover colour. We accept that.
+
+## Stories
+
+The theme in a shadow root, as on the word card. The toolbar switches it, so pick Plain to see what the word card gets. The story **Plain In Shadow Root** is the same, but always plain. Go through it with the Tab key to see the focus ring.
+
+<Canvas of={ThemeStories.InShadowRoot} sourceState="none" />
+
+## On the word card
+
+`plain-theme` only. It loads no font, and its text sizes are in px, so they don't follow the font size of the website.
+
+A shadow root keeps out the rules of a page, but not everything. A page can still change:
+
+- **Single Material components,** if it sets their variables, such as `--mat-button-filled-container-color`. Variables come through a shadow root, also with `all: initial`. The theme sets every `--mat-sys-*` and `--lh-*` variable again, but not those of single components.
+- **The element that holds the shadow root:** a rule of the page that matches it is stronger than `:host`.
+- **A few sizes inside Material's own styles** that are in rem: the label of a form field, the space around the heading of a list, and a `mat-icon` in a button, which we don't use.
+
+## Which file to edit
+
+All in `src/styles/`:
+
+- **A colour role, or a colour of ours:** `variables/_color.scss`.
+- **A text style:** `variables/_typescale.scss`, in both lists.
+- **The focus ring:** `variables/_focus.scss`, for Material's components and for links.
+- **Corners:** `theme/material/_corners.scss`.
+- **Shadows:** `theme/material/_shadows.scss`.
+- **The strength of hover and pressed:** `variables/_color.scss`, for Material's components and for ours.
+- **One component, everywhere:** the mixin `styles` in its file in `theme/material/components/`.
+- **One component, sometimes:** a variant class in the same file, such as `lh-button--danger`. It goes on Material's own element.
+- **Plain HTML:** `theme/custom/`.
+
+A setting that Material doesn't know stops the build, both for the whole theme and for one component.
+
+## After a Material update
+
+1. **Build.** A renamed setting stops it.
+2. **Compare the stories,** in light and in dark.
+3. **Look for new settings.** One may replace an accepted difference (see Start here) or a class of ours.
+
+## Links
+
+- [Angular Material: theming](https://material.angular.dev/guide/theming)
+- [Angular Material: theming your components](https://material.angular.dev/guide/theming-your-components)

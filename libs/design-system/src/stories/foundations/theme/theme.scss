@@ -1,0 +1,29 @@
+@use '../../../styles' as lh;
+
+:host {
+    // Stops the styles this would inherit from the page, such as its font. The word card does the same. Variables still
+    // come through.
+    all: initial;
+    display: block;
+    padding: lh.$spacing-24;
+    font: var(--mat-sys-body-large);
+    color: var(--mat-sys-on-surface);
+    background: var(--mat-sys-surface);
+}
+
+// Only one of the two at a time: brand would hide what is missing from plain.
+:host(:not([data-lh-theme='plain'])) {
+    @include lh.brand-theme;
+}
+
+// The word card always has this one.
+:host([data-lh-theme='plain']) {
+    @include lh.plain-theme;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: lh.$spacing-16;
+    align-items: center;
+}

@@ -1,0 +1,42 @@
+@use 'sass:map';
+@use '@angular/material' as mat;
+@use '../../primitives/palette';
+@use '../../variables/color';
+@use '../../variables/focus';
+@use 'corners';
+@use 'overrides';
+@use 'shadows';
+@use 'states';
+
+// The shape `mat.theme` wants: primary at the top, the others inside it.
+$-palette: map.merge(
+    palette.$primary,
+    (
+        secondary: palette.$secondary,
+        neutral: palette.$neutral,
+        neutral-variant: palette.$neutral-variant,
+        error: palette.$error
+    )
+);
+
+/// Gives Material our colours, text styles, corners, shadows and focus ring. `$text-styles` is one of the two sets in
+/// `variables/_typescale.scss`. It sets every text style in full, so `mat.theme` gets no `typography`.
+@mixin theme($text-styles) {
+    @include mat.theme(
+        (
+            color: $-palette,
+            density: 0
+        )
+    );
+    @include overrides.theme-overrides(color.$color-roles);
+    @include overrides.theme-overrides($text-styles);
+    @include overrides.theme-overrides(corners.$corners);
+    @include overrides.theme-overrides(shadows.$shadows);
+    @include overrides.theme-overrides(states.$states);
+    @include mat.strong-focus-indicators(
+        (
+            border-color: focus.$focus-color,
+            border-width: focus.$focus-width
+        )
+    );
+}

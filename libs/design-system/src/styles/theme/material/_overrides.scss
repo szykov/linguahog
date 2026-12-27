@@ -1,0 +1,30 @@
+@use 'sass:list';
+@use 'sass:map';
+@use 'sass:string';
+@use '@angular/material' as mat;
+
+// `define-theme` returns the only list of names Material gives out. Its key for them is private, so check that it is there.
+$-key: _mat-system;
+$-material: mat.define-theme();
+
+@if not map.has-key($-material, $-key) {
+    @error 'Angular Material no longer lists its names under `#{$-key}`. Find the new place for `_overrides.scss`.';
+}
+
+/// Names that are in the list, but that `mat.theme-overrides` ignores.
+@function -is-ignored($name) {
+    $others: density-scale, neutral10, neutral-variant20;
+
+    @return list.index($others, $name) or string.index($name, 'duration-') == 1 or string.index($name, 'easing-') == 1;
+}
+
+/// `mat.theme-overrides`, but a name that Material doesn't know stops the build. Material ignores it without an error.
+@mixin theme-overrides($overrides) {
+    @each $name in map.keys($overrides) {
+        @if not map.has-key(map.get($-material, $-key), $name) or -is-ignored('#{$name}') {
+            @error 'Angular Material has no theme setting `#{$name}`. Check the spelling, or if an update renamed it.';
+        }
+    }
+
+    @include mat.theme-overrides($overrides);
+}

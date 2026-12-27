@@ -48,7 +48,7 @@ A heading with the class `lh-text--headline-medium`: the level stays 2, the look
 
 ## Literata
 
-The mixin `literata` in `src/styles/core/fonts/` loads the font from our own files. Only the brand theme may include it, once. It has weight 600 only, for Latin and Cyrillic. Other alphabets show in Georgia or the next font the computer has.
+The mixin `literata` in `src/styles/core/fonts/` loads the font from our own files. Only the brand theme includes it. It has weight 600 only, for Latin and Cyrillic. Other alphabets show in Georgia or the next font the computer has.
 
 ## On the word card
 
@@ -56,7 +56,7 @@ Yes, all of them, but only with the plain set and never with Literata.
 
 ## Tokens we change
 
-All 15 styles, for `mat.theme-overrides`. Each has six variables, such as `body-large`, `body-large-font`, `body-large-size`, `body-large-line-height`, `body-large-tracking` and `body-large-weight`. When you change a style, change it in both lists in `src/styles/variables/_typescale.scss`. The file sets all six: Material doesn't build the first one from the others.
+All 15 styles, for the wrapper `theme-overrides`. Each has six variables, such as `body-large`, `body-large-font`, `body-large-size`, `body-large-line-height`, `body-large-tracking` and `body-large-weight`. When you change a style, change it in both lists in `src/styles/variables/_typescale.scss`. The file sets all six: Material doesn't build the first one from the others.
 
 ## Links
 

@@ -5,22 +5,22 @@ import type { Globals } from 'storybook/internal/types';
 import { addons } from 'storybook/preview-api';
 import { themes } from 'storybook/theming';
 
-import { applyColorScheme } from './color-scheme';
+import { applyGlobals } from './apply-globals';
 
 type GlobalsEvent = { readonly globals: Globals };
 
 let theme = themes.light;
 
 const followToolbar = ({ globals }: GlobalsEvent): void => {
-    theme = themes[applyColorScheme(globals)];
+    theme = themes[applyGlobals(globals)];
 };
 
-// Decorators only run for stories, so a docs page without one would stay light. Storybook sends the first event when
+// Decorators only run for stories, so a docs page without one would not follow the toolbar. Storybook sends the first event when
 // it starts and the second on each switch, and then renders the page again.
 const channel = addons.getChannel();
 
 channel.on(SET_GLOBALS, followToolbar);
 channel.on(GLOBALS_UPDATED, followToolbar);
 
-/** Makes docs pages follow the light/dark switch. */
+/** Makes docs pages follow the toolbar. */
 export const docsContainer = (props: DocsContainerProps): ReturnType<typeof DocsContainer> => DocsContainer({ ...props, theme });

@@ -1,12 +1,14 @@
+@use '../../primitives/spacing';
+
 // What Material does only for its own `mat-icon`, for an `svg`.
 @mixin icons {
     // Space beside the text of a button.
     svg[matButtonIcon] {
-        margin-inline-end: 8px;
+        margin-inline-end: spacing.$spacing-8;
     }
 
     svg[matButtonIcon][iconPositionEnd] {
-        margin-inline: 8px 0;
+        margin-inline: spacing.$spacing-8 0;
     }
 
     // In the middle of the holder. Otherwise it stands on the line of the text, a little too high.

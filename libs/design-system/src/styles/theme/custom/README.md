@@ -8,8 +8,6 @@ Our own classes for plain HTML, where Material has no component, and how icons s
 | `_link.scss` | `lh-link`, for a link in text                                                                                |
 | `_icon.scss` | Space and position of a Lucide icon in Material's buttons, chips and list rows                               |
 
-`_link.scss` and `lh-link` don't exist yet: they come with LH-25.
-
 ```html
 <h2 class="lh-text--headline-medium">hyggelig</h2>
 <p>From <a class="lh-link" href="https://en.wiktionary.org">Wiktionary</a></p>

@@ -2,7 +2,7 @@
 
 Puts our values on Angular Material and on plain HTML. This is the only folder that decides how something looks on screen.
 
-**Not built yet:** `plain-theme`, `brand-theme` and the files of `material/` come with LH-25. Only `custom/_text.scss` exists. Until then, Storybook sets its own theme in `.storybook/theme.scss`.
+Storybook shows both. The word card gets `plain-theme` with LH-32.
 
 | Place         | What it holds                                                                                 |
 | ------------- | --------------------------------------------------------------------------------------------- |
@@ -35,11 +35,14 @@ On a page it must be on `html`. Menus, dialogs and other overlays open at the en
 
 ## What do I edit?
 
-| To change                                     | Edit                                                   |
-| --------------------------------------------- | ------------------------------------------------------ |
-| A colour everywhere                           | `variables/_color.scss`                                |
-| A text style everywhere                       | `variables/_typescale.scss`                            |
-| Corners or shadows of all Material components | `material/_theme.scss`                                 |
-| One Material component everywhere             | Its file in `material/components/`                     |
-| One Material component, sometimes             | A class in that same file, such as `lh-button--danger` |
-| Headings, text classes or links               | `custom/`                                              |
+| To change                          | Edit                                                   |
+| ---------------------------------- | ------------------------------------------------------ |
+| A colour everywhere                | `variables/_color.scss`                                |
+| A text style everywhere            | `variables/_typescale.scss`                            |
+| Corners of all Material components | `material/_corners.scss`                               |
+| Shadows of all Material components | `material/_shadows.scss`                               |
+| How strong hover and pressed are   | `variables/_color.scss`                                |
+| The focus ring                     | `variables/_focus.scss`                                |
+| One Material component everywhere  | Its file in `material/components/`                     |
+| One Material component, sometimes  | A class in that same file, such as `lh-button--danger` |
+| Headings, text classes or links    | `custom/`                                              |

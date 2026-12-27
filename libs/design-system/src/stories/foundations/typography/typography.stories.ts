@@ -108,7 +108,7 @@ const headingStory = (code: string): StoryObj => {
     const source = { code };
     const docs = { source };
     const parameters = { docs };
-    const content = { template: `<div class="typography-headings">${code}</div>` };
+    const content = { template: code };
     const story: StoryObj = { parameters, render: () => content };
 
     return story;

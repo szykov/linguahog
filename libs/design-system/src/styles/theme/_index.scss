@@ -1,0 +1,29 @@
+@use '../core/fonts/literata';
+@use '../variables/color';
+@use '../variables/typescale';
+@use 'custom/icon';
+@use 'custom/link';
+@use 'custom/text';
+@use 'material';
+
+/// What both themes share.
+@mixin -theme($mode, $text-styles) {
+    color-scheme: light dark;
+
+    @include material.styles($mode, $text-styles);
+    @include color.tokens;
+    @include text.styles;
+    @include link.styles;
+    @include icon.icons;
+}
+
+/// For the word card: sizes in px and the computer's font. Works on `:host`.
+@mixin plain-theme {
+    @include -theme(plain, typescale.$plain-text-styles);
+}
+
+/// For pages: text sizes in rem, and big titles in Literata. Include it on `html`, so that menus and dialogs get it too.
+@mixin brand-theme {
+    @include literata.literata;
+    @include -theme(brand, typescale.$brand-text-styles);
+}

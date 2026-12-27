@@ -1,25 +1,19 @@
-@use '@angular/material' as mat;
-@use '../src/styles/theme/custom/icon';
-@use '../src/styles/variables/color';
+@use '../src/styles' as lh;
 
-// Material's default theme with our colours, for this Storybook only. Our own theme replaces it (LH-25).
-html {
-    @include mat.theme(
-        (
-            color: mat.$azure-palette,
-            typography: system-ui,
-            density: 0
-        )
-    );
-    @include mat.theme-overrides(color.$color-roles);
-    @include color.tokens;
+// `apply-globals.ts` sets the attribute, on the page and on each story of a docs page. The page never has both themes:
+// brand would hide what is missing from plain.
+html:not([data-lh-theme='plain']),
+[data-lh-theme='brand'] {
+    @include lh.brand-theme;
 }
 
-// Puts stories on the theme's background. Keep this when the theme changes.
+[data-lh-theme='plain'] {
+    @include lh.plain-theme;
+}
+
+// Puts stories on the theme's background.
 body {
     font: var(--mat-sys-body-medium);
     color: var(--mat-sys-on-surface);
     background: var(--mat-sys-surface);
 }
-
-@include icon.icons;

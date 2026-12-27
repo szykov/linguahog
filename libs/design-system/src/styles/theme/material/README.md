@@ -2,28 +2,30 @@
 
 Everything that changes Angular Material. We style it only through its own settings, called tokens, and never through its markup, which can change in any release.
 
-**Not built yet:** all of this comes with LH-25, the wrapper and its check of the names included. Until then, `.storybook/theme.scss` calls `mat.theme` and `mat.theme-overrides` directly, so check the names there yourself.
-
-| Place             | What it holds                                                              |
-| ----------------- | -------------------------------------------------------------------------- |
-| `_index.scss`     | Puts the theme and the components together, in that order                  |
-| `_theme.scss`     | Calls `mat.theme`, then sets our colours, text styles, corners and shadows |
-| `_overrides.scss` | A wrapper around `mat.theme-overrides` that checks the names               |
-| `components/`     | One file for each component our design changes                             |
+| Place             | What it holds                                                                          |
+| ----------------- | -------------------------------------------------------------------------------------- |
+| `_index.scss`     | Puts the theme and the components together, in that order                              |
+| `_theme.scss`     | Calls `mat.theme`, then sets our colours, text styles, corners, shadows and focus ring |
+| `_corners.scss`   | Which of our corners each of Material's sizes gets                                     |
+| `_shadows.scss`   | Which of our shadows each of Material's levels gets                                    |
+| `_states.scss`    | Hands Material our strength of hover and pressed, and turns its focus wash off         |
+| `_overrides.scss` | A wrapper around `mat.theme-overrides` that checks the names                           |
+| `components/`     | One file for each component our design changes                                         |
 
 ## From general to specific
 
 1. `mat.theme`, in `_theme.scss`, sets every variable from our palette, with density 0.
-2. The wrapper, also in `_theme.scss`, replaces colours, text styles, corners and shadows with our exact values.
+2. The wrapper, also in `_theme.scss`, replaces colours, text styles, corners, shadows and the strength of hover and pressed with our exact values.
 3. The files in `components/` change single components.
 
 Change something as early in this list as you can. If all corners are wrong, that is step 2, not twenty files in step 3.
 
 ## No folders for configuration or tokens
 
-Our values need little or no change for Material, so `_theme.scss` uses them directly:
+`_theme.scss` only puts things together. Each group of settings is a map for the wrapper, in a file of its own:
 
-- The palette in `primitives/` is five plain lists. `mat.theme` wants one map, with primary at the top and the others inside it. `_theme.scss` makes it, because that shape is Material's:
+- Corners, shadows and states are here, because they only translate our values into Material's names.
+- The palette in `primitives/` is five plain lists, not settings for the wrapper. `mat.theme` wants one map, with primary at the top and the others inside it. `_theme.scss` makes it, because that shape is Material's:
 
     ```scss
     $palette: map.merge(
@@ -42,7 +44,9 @@ Our values need little or no change for Material, so `_theme.scss` uses them dir
 
 ## Why the wrapper
 
-`mat.theme-overrides` ignores a name it doesn't know, without an error, so a typo looks as if the setting did nothing. The wrapper takes the same map and stops the build instead. Always use the wrapper.
+`mat.theme-overrides` ignores a name it doesn't know, without an error, so a typo looks as if the setting did nothing. The wrapper, `overrides.theme-overrides`, takes the same map and stops the build instead. Always use the wrapper.
+
+It compares with the names in `mat.define-theme()`, because Material has no public list of them.
 
 ## Rules
 

@@ -1,14 +1,83 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { MatButton, MatIconButton } from '@angular/material/button';
+import { MatCard } from '@angular/material/card';
+
+import { LucideX } from '@lucide/angular';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { expect, fn } from 'storybook/test';
 
-import { mountWordCard } from './mount-word-card';
+import { mountInShadowRoot, mountWordCard } from './mount-word-card';
 import { WordCardComponent } from './word-card.component';
+
+/** Every Material component the card may use, with the styles of the card. Add each new one here. */
+@Component({
+    selector: 'lh-all-parts',
+    imports: [LucideX, MatButton, MatCard, MatIconButton],
+    template: `
+        <mat-card>
+            <button matButton="text" type="button">Text</button>
+            <button matButton="outlined" type="button">Outlined</button>
+            <button matButton="filled" type="button">Filled</button>
+            <button matButton="tonal" type="button">Tonal</button>
+            <button matButton="elevated" type="button">Elevated</button>
+            <button disabled matButton="filled" type="button">Disabled</button>
+            <button aria-label="Close" matIconButton type="button"><svg lucideX></svg></button>
+            <button aria-label="Close" class="lh-icon-button--circle" matIconButton type="button">
+                <svg lucideX></svg>
+            </button>
+        </mat-card>
+    `,
+    styleUrl: './word-card.component.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush
+})
+class AllPartsComponent {}
 
 const args = { word: 'jakker', closed: fn() };
 
 const meta: Meta<WordCardComponent> = { component: WordCardComponent, args };
 
 export default meta;
+
+const addHost = (canvasElement: HTMLElement): HTMLElement => {
+    const host = document.createElement('div');
+
+    canvasElement.append(host);
+
+    return host;
+};
+
+const mountAllParts = async (canvasElement: HTMLElement): Promise<HTMLElement> => {
+    const host = addHost(canvasElement);
+
+    await mountInShadowRoot(host, AllPartsComponent);
+
+    return host;
+};
+
+const elementsOf = ({ shadowRoot }: HTMLElement): Element[] => Array.from(shadowRoot?.querySelectorAll('*:not(style)') ?? []);
+
+/** The styles of one element, such as `3 BUTTON::before color: red`. */
+const stylesOf = (element: Element, index: number, pseudo: string): string[] => {
+    const style = getComputedStyle(element, pseudo);
+    // Chrome lists the variables of the page here too. They do nothing unless a style reads them.
+    const names = Array.from(style).filter((name) => !name.startsWith('--'));
+
+    return names.map((name) => `${index} ${element.tagName}${pseudo} ${name}: ${style.getPropertyValue(name)}`);
+};
+
+const pseudos = ['', '::before', '::after'];
+
+const computedStyles = (host: HTMLElement): string[] =>
+    elementsOf(host).flatMap((element, index) => pseudos.flatMap((pseudo) => stylesOf(element, index, pseudo)));
+
+/** Every variable that the styles in the shadow root read. */
+const variablesOf = ({ shadowRoot }: HTMLElement): string[] => {
+    const styles = Array.from(shadowRoot?.querySelectorAll('style') ?? []);
+    const css = styles.map(({ textContent }) => textContent).join('');
+    const names = new Set(css.match(/(?<=var\(\s*)--[\w-]+/g));
+
+    return Array.from(names);
+};
 
 export const Default: StoryObj<WordCardComponent> = {};
 
@@ -23,19 +92,20 @@ export const Closes: StoryObj<WordCardComponent> = {
 /** On a real page the card must keep its styles to itself. */
 export const LeavesPageStylesAlone: StoryObj<WordCardComponent> = {
     play: async ({ canvasElement }) => {
-        const host = document.createElement('div');
         const pageStyle = document.createElement('style');
 
         // A server-rendered Angular site marks its own styles like this.
         pageStyle.setAttribute('ng-app-id', 'ng');
         pageStyle.textContent = '.page { color: red }';
         document.head.append(pageStyle);
-        canvasElement.append(host);
 
         const before = document.head.querySelectorAll('style').length;
+        const allParts = await mountAllParts(canvasElement);
+        const host = addHost(canvasElement);
 
         await mountWordCard(host, 'jakker');
 
+        await expect(allParts.shadowRoot?.querySelectorAll('style').length).toBeGreaterThan(0);
         await expect(host.shadowRoot?.querySelectorAll('style').length).toBeGreaterThan(0);
         await expect(document.head.querySelectorAll('style')).toHaveLength(before);
 
@@ -43,6 +113,46 @@ export const LeavesPageStylesAlone: StoryObj<WordCardComponent> = {
         await expect(host.isConnected).toBe(false);
         await expect(pageStyle.isConnected).toBe(true);
 
+        allParts.dispatchEvent(new Event('close'));
         pageStyle.remove();
+    }
+};
+
+/** Variables pass into a shadow root, so a page that uses Angular Material could restyle the card. */
+export const IgnoresPageVariables: StoryObj<WordCardComponent> = {
+    play: async ({ canvasElement }) => {
+        const host = await mountAllParts(canvasElement);
+        const before = new Set(computedStyles(host));
+        const variables = variablesOf(host);
+        // The names a page uses: without the prefix of the card.
+        const pageVariables = variables.map((name) => name.replace('--linguahog_', '--'));
+        const { style } = document.documentElement;
+
+        // The list has the variables of single components.
+        await expect(pageVariables).toEqual(
+            expect.arrayContaining([
+                '--mat-button-filled-container-color',
+                '--mat-icon-button-container-shape',
+                '--mat-icon-button-icon-color',
+                '--mat-icon-button-state-layer-size'
+            ])
+        );
+
+        // One value for colours and one for sizes. Where the kind is wrong, the browser drops the style, which shows too.
+        for (const value of ['red', '77px']) {
+            pageVariables.forEach((name) => style.setProperty(name, value));
+
+            const changed = computedStyles(host).filter((line) => !before.has(line));
+            // Also finds what shows only on hover, focus or press.
+            const reached = variables.filter((name) =>
+                elementsOf(host).some((element) => getComputedStyle(element).getPropertyValue(name) === value)
+            );
+
+            await expect(changed).toEqual([]);
+            await expect(reached).toEqual([]);
+        }
+
+        pageVariables.forEach((name) => style.removeProperty(name));
+        host.dispatchEvent(new Event('close'));
     }
 };

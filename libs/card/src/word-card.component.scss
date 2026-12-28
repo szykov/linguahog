@@ -1,28 +1,30 @@
 @use '@angular/material' as mat;
+@use '@linguahog/design-system/styles' as lh;
 
 :host {
     // Stops inherited page styles (font, colour, line height) at the card's edge.
     all: initial;
     display: block;
-    color-scheme: light dark;
 
-    @include mat.theme(
+    @include lh.plain-theme;
+
+    // `all: initial` also resets the colour of text, and Material's card doesn't set one.
+    color: var(--mat-sys-on-surface);
+
+    @include mat.card-overrides(
         (
-            color: mat.$green-palette,
-            typography: system-ui,
-            density: 0
+            elevated-container-color: var(--mat-sys-surface),
+            elevated-container-shape: lh.$corner-15,
+            elevated-container-elevation: lh.$shadow-high
         )
     );
+}
 
-    // Material sizes text in rem, which follows the page's root font size. px keeps the card the same on every site.
-    // Material ignores a misspelled name here without an error.
-    @include mat.theme-overrides(
-        (
-            title-large-size: 22px,
-            title-large-line-height: 28px,
-            label-large-size: 14px,
-            label-large-line-height: 20px,
-            label-large-tracking: 0.1px
-        )
-    );
+.word-card__heading {
+    display: flex;
+    gap: lh.$spacing-12;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: lh.$spacing-16;
+    overflow-wrap: anywhere;
 }

@@ -2,7 +2,7 @@
 
 Puts our values on Angular Material and on plain HTML. This is the only folder that decides how something looks on screen.
 
-Storybook shows both. The word card gets `plain-theme` with LH-32.
+Storybook shows both. The word card has `plain-theme`.
 
 | Place         | What it holds                                                                                 |
 | ------------- | --------------------------------------------------------------------------------------------- |

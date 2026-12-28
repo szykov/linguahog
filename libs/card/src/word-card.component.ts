@@ -1,10 +1,12 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
+import { MatIconButton } from '@angular/material/button';
+import { MatCard } from '@angular/material/card';
+
+import { LucideX } from '@lucide/angular';
 
 @Component({
     selector: 'lh-word-card',
-    imports: [MatButtonModule, MatCardModule],
+    imports: [LucideX, MatCard, MatIconButton],
     templateUrl: './word-card.component.html',
     styleUrl: './word-card.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush

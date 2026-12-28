@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { MatButton, MatIconButton } from '@angular/material/button';
 import { MatCard } from '@angular/material/card';
 
@@ -27,8 +27,7 @@ import { WordCardComponent } from './word-card.component';
             </button>
         </mat-card>
     `,
-    styleUrl: './word-card.component.scss',
-    changeDetection: ChangeDetectionStrategy.OnPush
+    styleUrl: './word-card.component.scss'
 })
 class AllPartsComponent {}
 

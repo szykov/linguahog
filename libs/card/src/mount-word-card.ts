@@ -1,7 +1,8 @@
-import type { ApplicationRef } from '@angular/core';
+import type { ApplicationRef, Binding, Type } from '@angular/core';
 import { APP_ID, createComponent, inputBinding, outputBinding } from '@angular/core';
-import { ɵSharedStylesHost as SharedStylesHost, createApplication } from '@angular/platform-browser';
+import { ɵSharedStylesHost as SharedStylesHost, createApplication, provideCssVarNamespacing } from '@angular/platform-browser';
 
+import { cardProviders } from './card-providers';
 import { WordCardComponent } from './word-card.component';
 
 /**
@@ -16,34 +17,39 @@ const keepStylesInside = (app: ApplicationRef, shadowRoot: ShadowRoot): void => 
     stylesHost.addHost = (node: Node): void => addHost(node === document.head ? shadowRoot : node);
 };
 
-/**
- * Shows the card in a shadow root on `host`. The Close button, or a `close` event on `host`, destroys the app and
- * removes `host`.
- */
-export const mountWordCard = async (host: HTMLElement, word: string): Promise<ApplicationRef> => {
+/** Shows `component` in a shadow root on `host`. A `close` event on `host` destroys the app and removes `host`. */
+export const mountInShadowRoot = async (
+    host: HTMLElement,
+    component: Type<unknown>,
+    bindings: Binding[] = []
+): Promise<ApplicationRef> => {
     // With the default ID, Angular takes over, and later deletes, the styles of a page that is itself an Angular app.
     const appId = { provide: APP_ID, useValue: 'linguahog' };
-    const app = await createApplication({ providers: [appId] });
+    // CSS variables pass into a shadow root. The prefix `linguahog_` keeps apart ours and those of a page with Angular Material.
+    const providers = [appId, provideCssVarNamespacing(), ...cardProviders];
+    const app = await createApplication({ providers });
     const shadowRoot = host.attachShadow({ mode: 'open' });
     const hostElement = document.createElement('div');
 
     shadowRoot.append(hostElement);
     keepStylesInside(app, shadowRoot);
 
-    const close = (): void => {
+    host.addEventListener('close', () => {
         app.destroy();
         host.remove();
-    };
-
-    host.addEventListener('close', close);
-
-    const card = createComponent(WordCardComponent, {
-        environmentInjector: app.injector,
-        hostElement,
-        bindings: [inputBinding('word', () => word), outputBinding('closed', close)]
     });
 
-    app.attachView(card.hostView);
+    const { hostView } = createComponent(component, { environmentInjector: app.injector, hostElement, bindings });
+
+    app.attachView(hostView);
 
     return app;
+};
+
+/** Shows the card in a shadow root on `host`. The Close button, or a `close` event on `host`, removes both. */
+export const mountWordCard = async (host: HTMLElement, word: string): Promise<ApplicationRef> => {
+    const close = (): boolean => host.dispatchEvent(new Event('close'));
+    const bindings = [inputBinding('word', () => word), outputBinding('closed', close)];
+
+    return mountInShadowRoot(host, WordCardComponent, bindings);
 };

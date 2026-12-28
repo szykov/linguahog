@@ -14,7 +14,9 @@
     "dependencies": {
         "@angular/core": "catalog:",
         "@angular/material": "catalog:",
-        "@angular/platform-browser": "catalog:"
+        "@angular/platform-browser": "catalog:",
+        "@linguahog/design-system": "workspace:*",
+        "@lucide/angular": "catalog:"
     },
     "devDependencies": {
         "@analogjs/vite-plugin-angular": "catalog:",

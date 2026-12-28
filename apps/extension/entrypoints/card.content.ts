@@ -15,8 +15,9 @@ export default defineContentScript({
         const word = normalise(getSelection()?.toString() ?? '');
 
         host.id = HOST_ID;
-        // `all: initial` undoes what the page sets on every `div`, such as a border.
-        host.style.cssText = 'all: initial; position: fixed; inset: 16px 16px auto auto; z-index: 2147483647';
+        // `all: initial` undoes what the page sets on every `div`, such as a border. `important` beats a page that uses it too.
+        host.style.cssText =
+            'all: initial !important; position: fixed !important; inset: 16px 16px auto auto !important; z-index: 2147483647 !important';
         document.body.append(host);
         await mountWordCard(host, word || 'hello');
     }

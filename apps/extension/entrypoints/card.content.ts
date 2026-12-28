@@ -3,7 +3,6 @@ import { normalise } from '@linguahog/core';
 import { defineContentScript } from 'wxt/utils/define-content-script';
 
 const HOST_ID = 'linguahog-card';
-// The highest value browsers accept, so the card lies above everything with a `z-index` on the page.
 const MAX_Z_INDEX = 2_147_483_647;
 
 export default defineContentScript({

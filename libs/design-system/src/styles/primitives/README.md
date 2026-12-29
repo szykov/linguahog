@@ -7,7 +7,7 @@ Raw values: the scales everything else picks from. A name here says what a value
 | `_color.scss`    | Every colour value of ours once, by appearance and lightness, such as `$green-38`            |
 | `_palette.scss`  | The colour tones from 0 (black) to 100 (white), one list for each colour, such as `$primary` |
 | `_spacing.scss`  | Spacing steps in px, such as `$spacing-8` and `$spacing-16`                                  |
-| `_corner.scss`   | Corner sizes, such as `$corner-9`, and `$corner-full` for round shapes                       |
+| `_corner.scss`   | Corner sizes, such as `$corner-8`, and `$corner-full` for round shapes                       |
 | `_typeface.scss` | The two font stacks: Literata for big titles, the computer's font for everything else        |
 | `_weight.scss`   | The two font weights, `$regular` and `$semi-bold`                                            |
 

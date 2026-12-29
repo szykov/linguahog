@@ -2,6 +2,15 @@
 @use '../../../primitives/corner';
 @use '../../../variables/height';
 
+// The ring is inside the choice, where ink is too dark for the green of the selected one.
+@mixin -selected {
+    @include mat.strong-focus-indicators(
+        (
+            border-color: var(--lh-on-selected-tab)
+        )
+    );
+}
+
 /// Only for `brand`.
 @mixin styles {
     @include mat.button-toggle-overrides(
@@ -20,4 +29,9 @@
             disabled-selected-state-text-color: var(--lh-disabled-text)
         )
     );
+
+    // `aria-checked` with one choice, `aria-pressed` with several. A disabled one isn't green, so it keeps the ink ring.
+    mat-button-toggle :is([aria-checked='true'], [aria-pressed='true']):not([aria-disabled='true']) {
+        @include -selected;
+    }
 }

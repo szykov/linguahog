@@ -45,6 +45,8 @@ $color-roles: (
     // surface
     surface-bright: light-dark($olive-94, $moss-9),
     surface-dim: light-dark($olive-94, $moss-9),
+
+    // on-surface
     on-background: light-dark($olive-14, $olive-96),
 
     // surface-container: one colour for pages and for everything that lies on the surface
@@ -80,6 +82,10 @@ $color-roles: (
 $hover-strength: 12%;
 $pressed-strength: 22%;
 
+// The same for the red text button, whose wash is `error`.
+$hover-danger-strength: 12%;
+$pressed-danger-strength: 18%;
+
 // The same for filled, tonal, elevated and danger buttons, whose wash is dark in light and white in dark.
 $hover-filled-strength: 13%;
 $pressed-filled-strength: 26%;
@@ -108,6 +114,9 @@ $own-colors: (
     state-hover: light-dark(rgb($green-38, $hover-strength), rgb($green-85, $hover-strength)),
     state-pressed: light-dark(rgb($green-38, $pressed-strength), rgb($green-85, $pressed-strength)),
     state-halo: light-dark(rgb($green-38, 40%), rgb($green-85, 40%)),
+    // Washes on the red text button.
+    state-hover-danger: light-dark(rgb($red-38, $hover-danger-strength), rgb($red-74, $hover-danger-strength)),
+    state-pressed-danger: light-dark(rgb($red-38, $pressed-danger-strength), rgb($red-74, $pressed-danger-strength)),
     // Washes on top of filled buttons.
     state-hover-filled: light-dark(rgb($olive-14, $hover-filled-strength), rgb($white, $hover-filled-strength)),
     state-pressed-filled: light-dark(rgb($olive-14, $pressed-filled-strength), rgb($white, $pressed-filled-strength)),

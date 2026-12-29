@@ -26,10 +26,17 @@ Something people do on this page. To go to another page, use a link, `lh-link`.
 
 <Canvas of={ButtonStories.Elevated} />
 
-**Danger** is only for things people can't undo. It is a filled button with our class `lh-button--danger`.
+**Danger** is only for things people can't undo. Both kinds have our class `lh-button--danger`:
 
-- **Put the class on the button itself.** On a container, it turns every filled button inside red.
+- **A text button opens the dialog,** such as "Delete account" on Settings. It deletes nothing itself. Keep it apart from other buttons, with a line between them.
+- **A filled button in the dialog deletes.**
+
+Two things to know about the class:
+
+- **Put the class on the button itself.** On a container, it turns every filled and text button inside red.
 - **In a dialog, menu or other overlay,** a class on the parent of its trigger doesn't reach the buttons. Put it on the button in there.
+
+<Canvas of={ButtonStories.DangerText} />
 
 <Canvas of={ButtonStories.Danger} />
 

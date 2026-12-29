@@ -31,7 +31,7 @@ Hover, focus and pressed need no story: try them on the others.
 
 - **Set `component`** in the meta, such as `component: MatButton`. ESLint asks for it.
 - **Plain Material markup** in the template, which is also the snippet on the docs page. No helper that builds stories: write each one out, even when they repeat.
-- **A demo component only when needed,** for state or a trigger, such as the button that opens a dialog. Keep it in the story file and don't export it.
+- **A demo component only when needed,** for state or a trigger, such as the button that opens a dialog. Keep it in the story file and don't export it. If the file gets too long for lint, move it to a file beside the story.
 - **An accessible name** for everything that shows only an icon.
 - **No `play` tests.** They would test Material, not our code. ESLint reports them.
 

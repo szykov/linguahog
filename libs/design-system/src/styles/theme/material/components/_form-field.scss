@@ -8,8 +8,6 @@
             container-height: height.$height-field,
             // Goes with the height: with Material's own 16px, the field is 56px high again.
             container-vertical-padding: 10px,
-            // Material's darker red is pale pink in dark.
-            outlined-error-hover-outline-color: var(--mat-sys-error),
             outlined-disabled-outline-color: var(--mat-sys-outline-variant),
             outlined-disabled-input-text-color: var(--lh-disabled-text),
             disabled-input-text-placeholder-color: var(--lh-disabled-text),

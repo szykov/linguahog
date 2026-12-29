@@ -4,7 +4,7 @@ import { MatCard } from '@angular/material/card';
 
 import { LucideX } from '@lucide/angular';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
-import { expect, fn } from 'storybook/test';
+import { expect } from 'storybook/test';
 
 import { mountInShadowRoot, mountWordCard } from './mount-word-card';
 import { WordCardComponent } from './word-card.component';
@@ -31,7 +31,7 @@ import { WordCardComponent } from './word-card.component';
 })
 class AllPartsComponent {}
 
-const args = { word: 'jakker', closed: fn() };
+const args = { word: 'jakker' };
 
 const meta: Meta<WordCardComponent> = { component: WordCardComponent, args };
 
@@ -80,13 +80,37 @@ const variablesOf = ({ shadowRoot }: HTMLElement): string[] => {
 
 export const Default: StoryObj<WordCardComponent> = {};
 
-export const Closes: StoryObj<WordCardComponent> = {
-    play: async ({ args: { closed }, canvas, userEvent }) => {
-        await expect(canvas.getByText('jakker')).toBeVisible();
-        await userEvent.click(canvas.getByRole('button', { name: 'Close' }));
-        await expect(closed).toHaveBeenCalledOnce();
+export const ClosesOnEscape: StoryObj<WordCardComponent> = {
+    play: async ({ canvasElement, userEvent }) => {
+        const host = addHost(canvasElement);
+
+        await mountWordCard(host, 'jakker');
+        await userEvent.keyboard('a');
+        await expect(host.isConnected).toBe(true);
+        await userEvent.keyboard('{Escape}');
+        await expect(host.isConnected).toBe(false);
     }
 };
+
+export const ClosesOnClickOutside: StoryObj<WordCardComponent> = {
+    play: async ({ canvasElement }) => {
+        const host = addHost(canvasElement);
+        const stopEvent = (event: Event): void => event.stopPropagation();
+
+        await mountWordCard(host, 'jakker');
+        host.shadowRoot?.querySelector('h2')?.click();
+        await expect(host.isConnected).toBe(true);
+
+        // Some pages keep clicks to themselves.
+        document.body.addEventListener('click', stopEvent, { capture: true, once: true });
+        canvasElement.click();
+        await expect(host.isConnected).toBe(false);
+    }
+};
+
+/** The text of the page's own styles. Angular CDK adds an empty one, which is harmless. */
+const pageStyles = (): string[] =>
+    Array.from(document.head.querySelectorAll('style'), ({ textContent }) => textContent).filter((css) => css !== '');
 
 /** On a real page the card must keep its styles to itself. */
 export const LeavesPageStylesAlone: StoryObj<WordCardComponent> = {
@@ -98,7 +122,7 @@ export const LeavesPageStylesAlone: StoryObj<WordCardComponent> = {
         pageStyle.textContent = '.page { color: red }';
         document.head.append(pageStyle);
 
-        const before = document.head.querySelectorAll('style').length;
+        const before = pageStyles();
         const allParts = await mountAllParts(canvasElement);
         const host = addHost(canvasElement);
 
@@ -106,9 +130,9 @@ export const LeavesPageStylesAlone: StoryObj<WordCardComponent> = {
 
         await expect(allParts.shadowRoot?.querySelectorAll('style').length).toBeGreaterThan(0);
         await expect(host.shadowRoot?.querySelectorAll('style').length).toBeGreaterThan(0);
-        await expect(document.head.querySelectorAll('style')).toHaveLength(before);
+        await expect(pageStyles()).toEqual(before);
 
-        host.shadowRoot?.querySelector('button')?.click();
+        host.dispatchEvent(new Event('close'));
         await expect(host.isConnected).toBe(false);
         await expect(pageStyle.isConnected).toBe(true);
 

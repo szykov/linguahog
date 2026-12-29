@@ -21,10 +21,6 @@
 }
 
 .word-card__heading {
-    display: flex;
-    gap: lh.$spacing-12;
-    align-items: flex-start;
-    justify-content: space-between;
     padding: lh.$spacing-16;
     overflow-wrap: anywhere;
 }

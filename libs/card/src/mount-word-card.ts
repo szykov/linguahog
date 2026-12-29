@@ -1,5 +1,5 @@
 import type { ApplicationRef, Binding, Type } from '@angular/core';
-import { APP_ID, createComponent, inputBinding, outputBinding } from '@angular/core';
+import { APP_ID, createComponent, inputBinding } from '@angular/core';
 import { ɵSharedStylesHost as SharedStylesHost, createApplication, provideCssVarNamespacing } from '@angular/platform-browser';
 
 import { cardProviders } from './card-providers';
@@ -46,10 +46,17 @@ export const mountInShadowRoot = async (
     return app;
 };
 
-/** Shows the card in a shadow root on `host`. The Close button, or a `close` event on `host`, removes both. */
+/** Shows the card in a shadow root on `host`. Escape, a click outside it, or a `close` event on `host` removes both. */
 export const mountWordCard = async (host: HTMLElement, word: string): Promise<ApplicationRef> => {
+    const app = await mountInShadowRoot(host, WordCardComponent, [inputBinding('word', () => word)]);
+    const listeners = new AbortController();
+    // Capturing on `window` also works on a page that stops these events.
+    const options = { capture: true, signal: listeners.signal };
     const close = (): boolean => host.dispatchEvent(new Event('close'));
-    const bindings = [inputBinding('word', () => word), outputBinding('closed', close)];
 
-    return mountInShadowRoot(host, WordCardComponent, bindings);
+    app.onDestroy(() => listeners.abort());
+    window.addEventListener('keydown', ({ key }) => key === 'Escape' && close(), options);
+    window.addEventListener('click', (event) => !event.composedPath().includes(host) && close(), options);
+
+    return app;
 };

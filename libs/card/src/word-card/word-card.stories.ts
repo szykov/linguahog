@@ -6,7 +6,7 @@ import { LucideVolume2 } from '@lucide/angular';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { expect, within } from 'storybook/test';
 
-import { mountInShadowRoot, mountWordCard } from './mount-word-card';
+import { mountInShadowRoot, mountWordCard } from '../mount-word-card/mount-word-card';
 import { WordCardComponent } from './word-card.component';
 
 /** Every Material component the card may use, with the styles of the card. Add each new one here. */

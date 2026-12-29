@@ -1,7 +1,7 @@
 import type { Preview } from '@storybook/angular-vite';
 import { applicationConfig } from '@storybook/angular-vite';
 
-import { cardProviders } from '../src/card-providers';
+import { cardProviders } from '../src/mount-word-card/card-providers';
 
 // An accessibility problem in any story fails the tests.
 const a11y = { test: 'error' };

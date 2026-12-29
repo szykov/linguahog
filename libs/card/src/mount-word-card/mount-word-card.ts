@@ -2,9 +2,9 @@ import type { ApplicationRef, Binding, Type } from '@angular/core';
 import { APP_ID, createComponent, inputBinding } from '@angular/core';
 import { ɵSharedStylesHost as SharedStylesHost, createApplication, provideCssVarNamespacing } from '@angular/platform-browser';
 
+import { WordCardComponent } from '../word-card/word-card.component';
 import cardHostStyles from './card-host.css?inline';
 import { cardProviders } from './card-providers';
-import { WordCardComponent } from './word-card.component';
 
 /**
  * Angular adds the styles of components created outside the document to the page's `<head>`. Material's buttons create

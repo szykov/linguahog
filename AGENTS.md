@@ -6,8 +6,12 @@ Browser extension (WXT, Manifest V3, Chrome first) that shows a word card on any
 
 - `apps/extension`: WXT. `background.ts` injects `card.content.ts` on a toolbar click.
 - `libs/card`: the word card, Angular and Material.
-- `libs/design-system`: our Angular Material theme, as Sass. Other projects `@use '@linguahog/design-system/styles' as lh;`, nothing deeper. Its rules are in `src/stories/start-here.mdx` and in the README of each folder.
+- `libs/design-system`: our Angular Material theme, as Sass. Other projects `@use '@linguahog/design-system/styles' as lh;`, nothing deeper.
 - `libs/core`: plain TypeScript. No Angular, no other project; ESLint enforces it.
+
+`libs/card`, `libs/design-system` and `apps/extension` have an `AGENTS.md` of their own. Read it before you change anything there.
+
+The card runs on other people's pages, inside a shadow root. Code that it uses, from any project, must not leak styles into the page, load anything from a server or size anything in rem.
 
 Components of our own go in the project that uses them, or in `libs/ui` once two do.
 
@@ -22,20 +26,6 @@ Components of our own go in the project that uses them, or in `libs/ui` once two
 
 Fix the code rather than turn a lint rule off; if you must, say why in a comment.
 
-## The card runs on other people's pages
-
-- Nothing may leak into the page. `mount-word-card.ts` keeps Angular's styles in the shadow root and sets its own `APP_ID`; the `LeavesPageStylesAlone` story guards both. One empty `<style>` per click still reaches `<head>`: it comes from Angular CDK and is harmless.
-- The page's CSS variables must not change the card. `provideCssVarNamespacing()` in `mount-word-card.ts` puts `linguahog_` before every variable in our styles, so in the browser `--mat-sys-primary` is `--linguahog_mat-sys-primary`. In Sass, write the normal name. To set or read one in TypeScript, use Angular's `CssVarNamespacer`. The `IgnoresPageVariables` story guards this.
-- No Material overlays (menu, dialog, select, tooltip): they render outside the shadow root. ESLint blocks them.
-- Sizes in px, not rem: rem follows the page's root font size. Text sizes come from `lh.plain-theme`. Check a new Material component for sizes in rem of its own.
-- No remote fonts, icons or scripts.
-- Permissions stay `activeTab` and `scripting`. Do not add host permissions, and keep `matches` empty: WXT turns it into host permissions.
-
-## Tests
-
-- Card: stories in `*.stories.ts`, run in Chromium by Vitest. Put assertions in `play`. Every story is also checked for accessibility; a violation fails the test. When the card gets a new Material component, add it to `AllPartsComponent` in `word-card.stories.ts`: the two leak tests use it.
-- Nothing tests the toolbar click or the built extension. After changing `apps/extension` or `mount-word-card.ts`, load the build in Chrome and click, or say in the PR that nobody did.
-
 ## Dependencies
 
 - Exact versions, in the catalog in `pnpm-workspace.yaml` when shared.
@@ -43,19 +33,25 @@ Fix the code rather than turn a lint rule off; if you must, say why in a comment
 
 ## Git
 
-- Issues: planned work is in Linear, with IDs such as `LH-22`. Bug reports from outside come in as GitHub issues, with plain numbers.
+- Issues: planned work is in Linear, with IDs such as `LH-22`, in capitals everywhere. Bug reports from outside come in as GitHub issues, with plain numbers. Never write `#22` for `LH-22`: that is a GitHub issue.
 - Branches: `<type>/<issue>/<slug>`, e.g. `feature/LH-22/csv-export`. `release` and `chore` may leave the issue out; for the others, ask for it.
-- Linear IDs are in capitals everywhere, branch names included: `Refs: LH-22` in commits, `Closes LH-22` in PRs. Never `#22`: that is a GitHub issue.
-- Commits and PR titles: Conventional Commits. One concern per commit.
+- Commits and PR titles: Conventional Commits. One concern per commit. `Refs: LH-22` in commits, `Closes LH-22` in PRs.
 - Claude Code: you must load the matching skill before you create or rename a branch (`dev-flow:branch`), commit (`dev-flow:commit`), or open or update a PR (`dev-flow:pull-request`). If it is not installed, say so and follow the rules above.
-- Before you open a PR, run `pnpm check`. Don't review the branch yet: that happens on the PR.
-- Open a PR that changes code, templates or styles as a draft. When its CI has finished, have a fresh subagent run `/code-standards:pr-review <number>` and return the full report. The skill chooses the checks itself. Post nothing on the PR. Skip this review for a PR with only docs or config.
-- Check each finding yourself and fix the real ones, run `pnpm check` again, push once and update the description. One round is enough. In the PR, list the findings you didn't fix, and why. If one should be fixed later, create a Linear issue without asking first, and link it: a promise in the PR gets lost.
-- Then tell the user what you fixed, and what the report says under "Needs your call" and "Now outdated". The user marks the PR ready.
+
+## Code review
+
+[REVIEW.md](REVIEW.md) says which rules a review uses. Don't review from that file alone: start one of the two skills below. If they are missing, tell the user to install the plugins as [CONTRIBUTING.md](CONTRIBUTING.md) says.
+
+1. Before you open a PR, run `pnpm check`, then `/code-standards:branch-review`. Skip the review when only Markdown or MDX changed. Configuration is not an exception: it holds the extension's permissions, CI and the supply-chain settings.
+2. Check each finding yourself, fix the real ones and run `pnpm check` again. One round is enough.
+3. In the PR, list the findings you didn't fix, and why. If one should be fixed later, create a Linear issue without asking first, and link it: a promise in the PR gets lost.
+4. Tell the user what you fixed, and what the report says under "Needs your call" and "Now outdated".
+
+Use `/code-standards:pr-review <number>` for a PR from someone else. Run it on our own PR too, once CI has finished, when it changes the extension's permissions, `.github/` or the supply-chain settings: it also checks the description against the code. Post nothing on a PR that the user has not approved.
 
 ## Skills
 
 - This file wins where a skill disagrees with it.
 - `.claude/skills` is third-party text, pinned in `skills-lock.json`. Do not edit it by hand.
 - `angular-developer` assumes an Angular CLI app. There is none here: ignore its `ng` commands and use `pnpm check` where it says `ng build`.
-- `code-standards:web-platform-guidance`: load it before you write code on one of its topics, such as dark mode or showing status with color.
+- `code-standards:web-guides`: load it before you write code on one of its topics, such as dark mode or showing status with color.

@@ -23,7 +23,7 @@ const LANGUAGES = [
 const NOT_IN_LIST = { kind: 'notInList' };
 const PAUSE_IN_TYPING_MS = 1000;
 
-const findLanguage = (text: string): string | undefined => LANGUAGES.find((name) => name.toLowerCase() === text.toLowerCase());
+const findLanguage = (text: string): string | undefined => LANGUAGES.find((name) => name.toLowerCase() === text.trim().toLowerCase());
 
 /** The working example of the Autocomplete page. */
 @Component({
@@ -77,14 +77,14 @@ export class LanguageFieldComponent {
 
     protected readonly languageForm = form(this.model, (path) => {
         validate(path.language, ({ value }) => {
-            const isFine = value() === '' || findLanguage(value()) !== undefined;
+            const isFine = value().trim() === '' || findLanguage(value()) !== undefined;
 
             return isFine ? undefined : NOT_IN_LIST;
         });
     });
 
     protected readonly rows = computed(() => {
-        const typed = this.model().language;
+        const typed = this.model().language.trim();
         const { length } = typed;
         const matches = LANGUAGES.filter((name) => name.toLowerCase().startsWith(typed.toLowerCase()));
 
@@ -97,7 +97,7 @@ export class LanguageFieldComponent {
 
     protected readonly noMatchHint = computed(() => {
         const isTyping = !this.languageForm.language().touched();
-        const hint = `No language matches “${this.model().language}”. We may not have it yet.`;
+        const hint = `No language matches “${this.model().language.trim()}”. We may not have it yet.`;
 
         return isTyping && this.rows().length === 0 ? hint : '';
     });

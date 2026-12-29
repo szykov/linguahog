@@ -1,5 +1,5 @@
 import { LiveAnnouncer } from '@angular/cdk/a11y';
-import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { FormField, form, validate } from '@angular/forms/signals';
 import { MatAutocomplete, MatAutocompleteTrigger, MatOption } from '@angular/material/autocomplete';
 import { MatError, MatFormField, MatHint, MatPrefix } from '@angular/material/form-field';
@@ -68,8 +68,7 @@ const findLanguage = (text: string): string | undefined => LANGUAGES.find((name)
             </mat-error>
         </mat-form-field>
     `,
-    styleUrl: './language-field.component.scss',
-    changeDetection: ChangeDetectionStrategy.OnPush
+    styleUrl: './language-field.component.scss'
 })
 export class LanguageFieldComponent {
     private readonly announcer = inject(LiveAnnouncer);

@@ -1,0 +1,11 @@
+/*
+ * The element in the page that holds the card. With `!important`, a rule in the shadow root beats every rule of the
+ * page, also one that uses `!important` itself.
+ */
+:host {
+    /* Undoes what the page sets on every `div`, such as a border. */
+    all: initial !important;
+    position: fixed !important;
+    inset: 16px 16px auto auto !important;
+    z-index: 2147483647 !important; /* the highest there is */
+}

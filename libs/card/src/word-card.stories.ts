@@ -70,8 +70,7 @@ const computedStyles = (host: HTMLElement): string[] =>
 
 /** Every variable that the styles in the shadow root read. */
 const variablesOf = ({ shadowRoot }: HTMLElement): string[] => {
-    const styles = Array.from(shadowRoot?.querySelectorAll('style') ?? []);
-    const css = styles.map(({ textContent }) => textContent).join('');
+    const css = Array.from(shadowRoot?.querySelectorAll('style') ?? [], ({ textContent }) => textContent).join('');
     const names = new Set(css.match(/(?<=var\(\s*)--[\w-]+/g));
 
     return Array.from(names);
@@ -158,13 +157,15 @@ export const LeavesPageStylesAlone: StoryObj<WordCardComponent> = {
     }
 };
 
-/** `all: initial` doesn't reset the direction of text. */
-export const IgnoresPageDirection: StoryObj<WordCardComponent> = {
+/** The host is an element of the page, so the page can style it and set the direction of its text. */
+export const IgnoresPageStyles: StoryObj<WordCardComponent> = {
     play: async ({ canvasElement }) => {
         const host = addHost(canvasElement);
 
-        host.dir = 'rtl';
+        // Nothing a page can write is stronger than this.
+        host.style.cssText = 'position: static !important; border: 9px solid !important; direction: rtl !important';
         await mountWordCard(host, 'jakker');
+        await expect(host).toHaveStyle({ position: 'fixed', borderTopWidth: '0px' });
         await expect(getComputedStyle(headingOf(host)).direction).toBe('ltr');
 
         host.dispatchEvent(new Event('close'));

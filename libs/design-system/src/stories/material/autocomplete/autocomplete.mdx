@@ -1,0 +1,48 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as AutocompleteStories from './autocomplete.stories';
+
+<Meta of={AutocompleteStories} />
+
+# Autocomplete
+
+A field with a long list. People type, and the list shows what matches.
+
+## When to use it
+
+- **Use it** for a long list that people type into, such as adding a language.
+- **For a short list,** use Select, from 5 choices. For 2 to 4, use radio buttons, or a button toggle if it switches what the page shows.
+
+## Stories
+
+This one works: type "Fr", then "Klin", then leave the field. Its code is in `language-field.component.ts`, beside this page. The Form field page has the rules for the box.
+
+- **The letters people typed are semibold.** Split the name in two and put our class `lh-autocomplete-typed` on the first part. Never build the row from an HTML string.
+- **Call `preventDefault()` on `mousedown` of a row.** Otherwise the field counts as left, and the error shows until the click is done.
+
+<Canvas of={AutocompleteStories.Default} sourceState="none" />
+
+No match, while people type: a hint, not an error, because they may still be typing. Material closes the empty list. Don't add a disabled row to keep it open: its grey text is too faint to read.
+
+Say the hint aloud with `LiveAnnouncer` once they stop typing, and put `aria-hidden="true"` on it. Otherwise Material reads it aloud after every letter.
+
+<Canvas of={AutocompleteStories.NoMatch} />
+
+No match, after they left the field: an error. It goes away when they come back. `lhShowError` stands in for the form here: leave it out.
+
+<Canvas of={AutocompleteStories.Error} />
+
+The story Open is only in the sidebar: here its list would lie over the page.
+
+## On the word card
+
+No. Its list opens in an overlay, and the plain theme leaves it out.
+
+## Which file to edit
+
+In `src/styles/theme/material/components/`: `_autocomplete.scss` for the list and the semibold letters, `_option.scss` for the rows, which Select shares, and `_form-field.scss` for the box.
+
+## Links
+
+- [Material Design 3: text fields](https://m3.material.io/components/text-fields/overview)
+- [Angular Material: autocomplete](https://material.angular.dev/components/autocomplete/overview)

@@ -5,40 +5,6 @@ import { MatOption, MatSelect } from '@angular/material/select';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
 
-const description = `
-One answer out of 5 or more choices.
-
-### When to use it
-
-- **Use it** for 5 or more choices.
-- **For 2 to 4 choices,** use radio buttons, or a button toggle if it switches what the page shows.
-- **For a long list that people type into,** use Autocomplete.
-
-### How to write one
-
-- **In a form field,** always with \`appearance="outline"\`. The Form field page has the rest: where it lies, its hint and its error.
-- **The label is a \`span\` above the box** with an \`id\`. Point to it with \`aria-labelledby\` on \`mat-select\`. A \`<label for>\` doesn't work here, because Material's select isn't an input.
-
-### On the word card
-
-No. Its list opens in an overlay, and the plain theme leaves it out.
-
-### What we change
-
-- In \`src/styles/theme/material/components/_select.scss\`, with \`mat.select-overrides\`: the shadow of the list, and the colour of the arrow and of a disabled select.
-- In \`_option.scss\` beside it, with \`mat.option-overrides\`: the rows, also when selected. Autocomplete has the same rows.
-- In \`_form-field.scss\`: the box.
-
-### What Material decides
-
-The list has 4 px corners and is square where it touches the box. Rows are at least 48 px high. The arrow is Material's small triangle, not our \`lucideChevronDown\`. There is no token for any of these.
-
-### Links
-
-- [Material Design 3: menus](https://m3.material.io/components/menus/overview)
-- [Angular Material: select](https://material.angular.dev/components/select/overview)
-`;
-
 /** Opens the list as soon as the story shows. */
 @Directive({ selector: '[lhOpenAtOnce]' })
 class OpenAtOnceDirective {
@@ -53,16 +19,11 @@ class OpenAtOnceDirective {
 }
 
 const imports = [MatFormField, MatOption, MatSelect, OpenAtOnceDirective];
-const component = { component: description };
-const docs = { description: component };
-const parameters = { docs };
 
 const meta: Meta<MatSelect> = {
     title: 'Material/Select',
     component: MatSelect,
-    tags: ['autodocs'],
-    decorators: [moduleMetadata({ imports })],
-    parameters
+    decorators: [moduleMetadata({ imports })]
 };
 
 export default meta;
@@ -103,8 +64,7 @@ const open = {
         </div>`
 };
 
-/** Not on the docs page: its list would lie over the other stories. */
-export const Open: Story = { tags: ['!autodocs'], render: () => open };
+export const Open: Story = { render: () => open };
 
 const disabled = {
     template: `

@@ -1,0 +1,42 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as ButtonToggleStories from './button-toggle.stories';
+
+<Meta of={ButtonToggleStories} />
+
+# Button toggle
+
+One choice out of 2 to 4, all seen at once.
+
+## When to use it
+
+- **Use it** to switch what a page shows, with 2 to 4 short choices.
+- **For a setting that is kept,** use radio buttons.
+- **For the word card's tabs,** use Joined tabs.
+
+## Stories
+
+Always add `hideSingleSelectionIndicator`: our design has no check mark, and Material has no token for it. Give the group an `aria-label` that says what the choice is about.
+
+<Canvas of={ButtonToggleStories.Default} />
+
+Disabled, the whole group.
+
+<Canvas of={ButtonToggleStories.Disabled} />
+
+## Focus
+
+Material draws the ring inside the choice. On the selected one in light, it has only 2.2:1 against the green, where WCAG asks for 3:1. We accept that: around it, the ring has more than 7:1. No single colour works, because a ring light enough for the green can't be seen on the other choices.
+
+## On the word card
+
+No. The plain theme leaves it out.
+
+## Which file to edit
+
+`src/styles/theme/material/components/_button-toggle.scss`.
+
+## Links
+
+- [Material Design 3: segmented buttons](https://m3.material.io/components/segmented-buttons/overview)
+- [Angular Material: button toggle](https://material.angular.dev/components/button-toggle/overview)

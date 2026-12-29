@@ -22,7 +22,7 @@ A field with a long list. People type, and the list shows what matches.
 The first story works: its code is in \`src/stories/material/language-field.component.ts\`. The others are fixed pictures of one moment. The Form field page has the rules for the box, its label and its error.
 
 - **The letters people typed are semibold in each row.** Split the name in two and put our class \`lh-autocomplete-typed\` on the first part. Never build the row from an HTML string.
-- **Turn off the browser's own suggestions** with \`autocomplete="off"\`: they would lie over the list.
+- **Keep the focus in the field while people press a row:** call \`preventDefault()\` on its \`mousedown\`. Otherwise the field counts as left, and the error shows until the click is done.
 
 ### No match
 
@@ -115,7 +115,7 @@ const open = {
             <label class="lh-text--label-large" for="open-language">Add a language</label>
             <mat-form-field appearance="outline" subscriptSizing="dynamic">
                 <svg lucideSearch matIconPrefix size="20"></svg>
-                <input matInput lhOpenAtOnce id="open-language" value="Fr" autocomplete="off" [matAutocomplete]="list" />
+                <input matInput lhOpenAtOnce id="open-language" value="Fr" [matAutocomplete]="list" />
                 <mat-autocomplete #list="matAutocomplete">
                     <mat-option value="French"><span class="lh-autocomplete-typed">Fr</span>ench</mat-option>
                     <mat-option value="Frisian"><span class="lh-autocomplete-typed">Fr</span>isian</mat-option>
@@ -133,7 +133,7 @@ const noMatch = {
             <label class="lh-text--label-large" for="unknown-language">Add a language</label>
             <mat-form-field appearance="outline" subscriptSizing="dynamic">
                 <svg lucideSearch matIconPrefix size="20"></svg>
-                <input matInput id="unknown-language" value="Klin" autocomplete="off" [matAutocomplete]="list" />
+                <input matInput id="unknown-language" value="Klin" [matAutocomplete]="list" />
                 <mat-autocomplete #list="matAutocomplete" />
                 <mat-hint aria-hidden="true" style="color: var(--mat-sys-on-surface-variant)">No language matches “Klin”. We may not have it yet.</mat-hint>
             </mat-form-field>
@@ -153,7 +153,6 @@ const error = {
                     matInput
                     id="wrong-language"
                     value="Klin"
-                    autocomplete="off"
                     [matAutocomplete]="list"
                     lhShowError
                 />

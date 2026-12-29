@@ -36,7 +36,7 @@ No. The plain theme leaves it out.
 
 ### What we change
 
-In \`src/styles/theme/material/components/_form-field.scss\`, with \`mat.form-field-overrides\`: \`container-height\` and \`container-vertical-padding\`, which only work together, and the colours of a disabled field. The corners, the green border of a focused field and the size of hints are right with the theme alone. The space around an icon is in \`src/styles/theme/custom/_icon.scss\`.
+In \`src/styles/theme/material/components/_form-field.scss\`, with \`mat.form-field-overrides\`: \`container-height\` and \`container-vertical-padding\`, which only work together, the colours of a disabled field, and the border of a field with an error on hover. The corners, the green border of a focused field and the size of hints are right with the theme alone. The space around an icon is in \`src/styles/theme/custom/_icon.scss\`.
 
 ### What Material decides
 

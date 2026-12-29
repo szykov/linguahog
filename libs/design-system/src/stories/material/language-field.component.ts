@@ -23,6 +23,8 @@ const LANGUAGES = [
 const NOT_IN_LIST = { kind: 'notInList' };
 const PAUSE_IN_TYPING_MS = 1000;
 
+const findLanguage = (text: string): string | undefined => LANGUAGES.find((name) => name.toLowerCase() === text.toLowerCase());
+
 /** The working example of the Autocomplete page. */
 @Component({
     selector: 'lh-language-field',
@@ -40,24 +42,25 @@ const PAUSE_IN_TYPING_MS = 1000;
         MatPrefix
     ],
     template: `
-        <label class="language-field__label" for="language">Add a language</label>
+        <label [for]="field.id" class="language-field__label">Add a language</label>
         <mat-form-field appearance="outline" subscriptSizing="dynamic">
             <svg lucideSearch matIconPrefix size="20"></svg>
             <input
+                #field="matInput"
                 [formField]="languageForm.language"
                 [matAutocomplete]="list"
-                autocomplete="off"
-                id="language"
                 matInput
+                (blur)="useNameFromList()"
                 (focus)="languageForm.language().reset()" />
             <mat-autocomplete #list="matAutocomplete">
+                <!-- Without preventDefault, pressing a row counts as leaving the field and shows the error. -->
                 @for (row of rows(); track row.name) {
-                    <mat-option [value]="row.name">
+                    <mat-option [value]="row.name" (mousedown)="$event.preventDefault()">
                         <span class="lh-autocomplete-typed">{{ row.typed }}</span>{{ row.rest }}
                     </mat-option>
                 }
             </mat-autocomplete>
-            @if (noMatch(); as hint) {
+            @if (noMatchHint(); as hint) {
                 <mat-hint aria-hidden="true" class="language-field__hint">{{ hint }}</mat-hint>
             }
             <mat-error class="language-field__error">
@@ -74,7 +77,7 @@ export class LanguageFieldComponent {
 
     protected readonly languageForm = form(this.model, (path) => {
         validate(path.language, ({ value }) => {
-            const isFine = value() === '' || LANGUAGES.includes(value());
+            const isFine = value() === '' || findLanguage(value()) !== undefined;
 
             return isFine ? undefined : NOT_IN_LIST;
         });
@@ -92,7 +95,7 @@ export class LanguageFieldComponent {
         });
     });
 
-    protected readonly noMatch = computed(() => {
+    protected readonly noMatchHint = computed(() => {
         const isTyping = !this.languageForm.language().touched();
         const hint = `No language matches “${this.model().language}”. We may not have it yet.`;
 
@@ -101,7 +104,7 @@ export class LanguageFieldComponent {
 
     public constructor() {
         effect((onCleanup) => {
-            const hint = this.noMatch();
+            const hint = this.noMatchHint();
 
             if (hint === '') return;
 
@@ -111,5 +114,12 @@ export class LanguageFieldComponent {
                 clearTimeout(pause);
             });
         });
+    }
+
+    /** So "french" becomes "French". */
+    protected useNameFromList(): void {
+        const name = findLanguage(this.model().language);
+
+        if (name !== undefined) this.model.set({ language: name });
     }
 }

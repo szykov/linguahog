@@ -1,8 +1,3 @@
 <mat-card aria-label="Word card" role="dialog">
-    <div class="word-card__heading">
-        <h2 class="lh-text--headline-medium">{{ word() }}</h2>
-        <button aria-label="Close" class="lh-icon-button--circle" matIconButton type="button" (click)="closed.emit()">
-            <svg lucideX></svg>
-        </button>
-    </div>
+    <h2 class="word-card__heading lh-text--headline-medium">{{ word() }}</h2>
 </mat-card>

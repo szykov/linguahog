@@ -6,41 +6,39 @@ One file for each Material component that our design changes, named after it: `_
 
 ## What a file looks like
 
-One small mixin per variant, then `styles`, which sets the defaults and holds the classes. Shortened from `_icon-button.scss`:
+One small mixin per variant, then `styles`, which sets the defaults and holds the classes. Shortened from `_button.scss`:
 
 ```scss
 @use '@angular/material' as mat;
-@use '../../../variables/height';
 
-@mixin -every-icon-button($mode) {
-    @include mat.icon-button-overrides(
+@mixin -outlined {
+    @include mat.button-overrides(
         (
-            state-layer-size: if(sass($mode == plain): height.$height-chip; else: height.$height-icon-button),
-            icon-color: var(--mat-sys-primary)
+            outlined-outline-color: var(--mat-sys-primary)
         )
     );
 }
 
-@mixin -circle {
-    @include mat.icon-button-overrides(
+@mixin -danger {
+    @include mat.button-overrides(
         (
-            icon-color: var(--mat-sys-on-surface)
+            filled-container-color: var(--mat-sys-error),
+            filled-label-text-color: var(--mat-sys-on-error)
         )
     );
 }
 
-/// `$mode` is `plain` or `brand`.
-@mixin styles($mode) {
-    @include -every-icon-button($mode);
+@mixin styles {
+    @include -outlined;
 
-    // Only icon buttons with this class
-    .lh-icon-button--circle {
-        @include -circle;
+    // Only buttons with this class
+    .lh-button--danger {
+        @include -danger;
     }
 }
 ```
 
-`styles` takes `$mode` only when the word card and pages differ. `_button.scss` has no `$mode`.
+`styles` takes `$mode`, `plain` or `brand`, only when the word card and pages differ. `_icon-button.scss` has it, for its sizes.
 
 ## Rules
 

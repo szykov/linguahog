@@ -2,7 +2,8 @@
 @use '../../../variables/height';
 @use '../../../variables/icon';
 
-@mixin -every-icon-button($mode) {
+/// `$mode` is `plain` or `brand`.
+@mixin styles($mode) {
     @include mat.icon-button-overrides(
         (
             state-layer-size: if(sass($mode == plain): height.$height-chip; else: height.$height-icon-button),
@@ -15,26 +16,4 @@
             disabled-state-layer-color: transparent
         )
     );
-}
-
-// A grey circle with a smaller icon.
-@mixin -circle($mode) {
-    // Material has no token for the circle.
-    background-color: var(--lh-close-circle);
-
-    @include mat.icon-button-overrides(
-        (
-            icon-size: if(sass($mode == plain): icon.$icon-chip; else: icon.$icon-text),
-            icon-color: var(--mat-sys-on-surface)
-        )
-    );
-}
-
-/// `$mode` is `plain` or `brand`.
-@mixin styles($mode) {
-    @include -every-icon-button($mode);
-
-    .lh-icon-button--circle {
-        @include -circle($mode);
-    }
 }

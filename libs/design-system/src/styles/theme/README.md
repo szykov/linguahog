@@ -31,7 +31,7 @@ html {
 }
 ```
 
-On a page it must be on `html`. Menus, dialogs and other overlays open at the end of the page, so a theme on an element further down doesn't reach them.
+On a page it must be on `html`. Menus, dialogs, tooltips and snack bars open at the end of the page, so a theme on an element further down doesn't reach them. The lists of select and autocomplete open inside their field, so they get the theme of the field.
 
 ## What do I edit?
 

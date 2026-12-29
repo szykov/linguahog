@@ -1,11 +1,11 @@
 import { MatIconButton } from '@angular/material/button';
 
-import { LucideBookmark, LucideVolume2, LucideX } from '@lucide/angular';
+import { LucideBookmark, LucideVolume2 } from '@lucide/angular';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
 
 const description = `
-A round button with one icon and no text: Play, Save, Close.
+A round button with one icon and no text: Play, Save, Delete.
 
 ### When to use it
 
@@ -19,21 +19,14 @@ A round button with one icon and no text: Play, Save, Close.
 
 Yes, and smaller. The theme decides the size, so Lucide's \`size\` does nothing here:
 
-| | Button | Icon | Icon in a circle |
-| --- | --- | --- | --- |
-| Pages | 40 px | 24 px | 20 px |
-| Word card | 32 px | 20 px | 16 px |
-
-### The class \`lh-icon-button--circle\`
-
-A grey circle with a smaller icon in the colour of text. It works with any icon, but in our design only Close has it.
-
-- **Put it on the button itself.** On a container, it changes the container and every icon button inside.
-- **In a dialog, menu or other overlay,** a class on the parent of its trigger doesn't reach the buttons. Put it on the button in there.
+| | Button | Icon |
+| --- | --- | --- |
+| Pages | 40 px | 24 px |
+| Word card | 32 px | 20 px |
 
 ### What we change
 
-In \`src/styles/theme/material/components/_icon-button.scss\`, with \`mat.icon-button-overrides\`: \`state-layer-size\`, which is the size of the button, \`icon-size\`, \`touch-target-display\`, and the colours of the icon, the wash and a disabled icon. Material has no token for the circle, so the class sets its \`background-color\`.
+In \`src/styles/theme/material/components/_icon-button.scss\`, with \`mat.icon-button-overrides\`: \`state-layer-size\`, which is the size of the button, \`icon-size\`, \`touch-target-display\`, and the colours of the icon, the wash and a disabled icon.
 
 ### Links
 
@@ -41,7 +34,7 @@ In \`src/styles/theme/material/components/_icon-button.scss\`, with \`mat.icon-b
 - [Angular Material: button](https://material.angular.dev/components/button/overview)
 `;
 
-const imports = [MatIconButton, LucideBookmark, LucideVolume2, LucideX];
+const imports = [MatIconButton, LucideBookmark, LucideVolume2];
 const component = { component: description };
 const docs = { description: component };
 const parameters = { docs };
@@ -71,12 +64,6 @@ const saved = {
 /** The filled icon of a saved word. */
 export const Saved: Story = { render: () => saved };
 
-const close = {
-    template: `<button matIconButton class="lh-icon-button--circle" type="button" aria-label="Close"><svg lucideX></svg></button>`
-};
-
-export const Close: Story = { render: () => close };
-
 const disabled = {
     template: `<button matIconButton type="button" aria-label="Play stærk" disabled><svg lucideVolume2></svg></button>`
 };
@@ -88,7 +75,6 @@ const onWordCard = {
         <div style="display: flex; gap: 12px">
             <button matIconButton type="button" aria-label="Play stærk"><svg lucideVolume2></svg></button>
             <button matIconButton type="button" aria-label="Save stærk"><svg lucideBookmark></svg></button>
-            <button matIconButton class="lh-icon-button--circle" type="button" aria-label="Close"><svg lucideX></svg></button>
         </div>`
 };
 const plainTheme = { theme: 'plain' };

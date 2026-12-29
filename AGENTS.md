@@ -46,7 +46,7 @@ Fix the code rather than turn a lint rule off; if you must, say why in a comment
 2. Check each finding yourself, fix the real ones and run `pnpm check` again. One round is enough.
 3. In the PR, list the findings you didn't fix, and why. If one should be fixed later, create a Linear issue without asking first, and link it: a promise in the PR gets lost.
 4. Tell the user what you fixed, and what the report says under "Needs your call" and "Now outdated".
-5. After the PR is open, fix what fails in CI and check CodeRabbit's comments once: fix the real ones, and tell the user why you left the others. Run `branch-review` again only if later commits change behaviour.
+5. After the PR is open, wait until CI and any review bots have finished. Fix what fails in CI, and check the bots' comments once: fix the real ones, and tell the user why you left the others. Run `branch-review` again only if later commits change behaviour.
 
 Use `/code-standards:pr-review <number>` for a PR from another person. Leave Dependabot's PRs alone. Our own PR doesn't need it: it runs the same review as `branch-review`. Post nothing on a PR that the user has not approved.
 

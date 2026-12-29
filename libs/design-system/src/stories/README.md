@@ -5,7 +5,7 @@ What our Storybook shows: how things look with our theme, and how to use them. R
 | Folder         | What goes there                                     | Docs page               |
 | -------------- | --------------------------------------------------- | ----------------------- |
 | `foundations/` | Our values and theme, such as colour and typography | Written by hand, `.mdx` |
-| `material/`    | Angular Material's components with our theme        | Generated, `autodocs`   |
+| `material/`    | Angular Material's components with our theme        | Written by hand, `.mdx` |
 
 `start-here.mdx` is the first page in Storybook: how to use the design system, and its rules.
 

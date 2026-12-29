@@ -1,0 +1,28 @@
+@use '../../../styles' as lh;
+
+:host {
+    display: flex;
+    flex-direction: column;
+    gap: lh.$spacing-8;
+    max-width: 320px;
+    padding: lh.$spacing-24;
+    background: var(--mat-sys-surface-container);
+}
+
+.language-field__label {
+    font: var(--mat-sys-label-large);
+    letter-spacing: var(--mat-sys-label-large-tracking);
+}
+
+.language-field__hint {
+    color: var(--mat-sys-on-surface-variant);
+}
+
+.language-field__error {
+    display: flex;
+}
+
+.language-field__error-icon {
+    flex: none;
+    margin-inline-end: lh.$spacing-8;
+}

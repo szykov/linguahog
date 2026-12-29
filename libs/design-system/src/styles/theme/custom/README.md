@@ -6,7 +6,7 @@ Our own classes for plain HTML, where Material has no component, and how icons s
 | ------------ | ------------------------------------------------------------------------------------------------------------ |
 | `_text.scss` | The look of `h1` to `h6`, and classes for the text styles we choose ourselves, such as `lh-text--body-large` |
 | `_link.scss` | `lh-link`, for a link in text                                                                                |
-| `_icon.scss` | Space and position of a Lucide icon in Material's buttons, chips and list rows                               |
+| `_icon.scss` | Space and position of a Lucide icon in Material's buttons, fields, chips and list rows                       |
 
 ```html
 <h2 class="lh-text--headline-medium">hyggelig</h2>

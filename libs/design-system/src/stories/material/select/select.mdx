@@ -1,0 +1,40 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as SelectStories from './select.stories';
+
+<Meta of={SelectStories} />
+
+# Select
+
+One answer out of 5 or more choices.
+
+## When to use it
+
+- **Use it** for 5 or more choices.
+- **For 2 to 4 choices,** use radio buttons, or a button toggle if it switches what the page shows.
+- **For a long list that people type into,** use Autocomplete.
+
+## Stories
+
+It stands in a form field: that page has the rules for the box, its hint and its error. The label is a `span`, connected with `aria-labelledby`. A `<label for>` doesn't work here, because Material's select isn't an input.
+
+<Canvas of={SelectStories.Default} />
+
+Disabled.
+
+<Canvas of={SelectStories.Disabled} />
+
+The story Open is only in the sidebar: here its list would lie over the page.
+
+## On the word card
+
+No. Its list opens in an overlay, and the plain theme leaves it out.
+
+## Which file to edit
+
+In `src/styles/theme/material/components/`: `_select.scss` for the list and the arrow, `_option.scss` for the rows, which Autocomplete shares, and `_form-field.scss` for the box.
+
+## Links
+
+- [Material Design 3: menus](https://m3.material.io/components/menus/overview)
+- [Angular Material: select](https://material.angular.dev/components/select/overview)

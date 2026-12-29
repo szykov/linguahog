@@ -1,7 +1,11 @@
+@use 'autocomplete';
 @use 'button';
 @use 'button-toggle';
 @use 'card';
+@use 'form-field';
 @use 'icon-button';
+@use 'option';
+@use 'select';
 
 /// Includes the mixin `styles` of every file in this folder. `$mode` is `plain` or `brand`.
 @mixin styles($mode) {
@@ -11,6 +15,10 @@
 
     // Not for `plain`.
     @if $mode == brand {
+        @include autocomplete.styles;
         @include button-toggle.styles;
+        @include form-field.styles;
+        @include option.styles;
+        @include select.styles;
     }
 }

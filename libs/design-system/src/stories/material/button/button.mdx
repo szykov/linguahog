@@ -28,15 +28,14 @@ Something people do on this page. To go to another page, use a link, `lh-link`.
 
 **Danger** is only for things people can't undo. Both kinds have our class `lh-button--danger`:
 
-- **A text button opens the dialog,** such as "Delete account" on Settings. It deletes nothing itself. Keep it apart from other buttons, with a line between them.
-- **A filled button in the dialog deletes.**
-
-Two things to know about the class:
-
 - **Put the class on the button itself.** On a container, it turns every filled and text button inside red.
 - **In a dialog, menu or other overlay,** a class on the parent of its trigger doesn't reach the buttons. Put it on the button in there.
 
+A red text button only opens the dialog, such as "Delete account" on Settings. Keep it apart from other buttons, with a line between them.
+
 <Canvas of={ButtonStories.DangerText} />
+
+The filled button in the dialog deletes.
 
 <Canvas of={ButtonStories.Danger} />
 

@@ -1,0 +1,44 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as IconButtonStories from './icon-button.stories';
+
+<Meta of={IconButtonStories} />
+
+# Icon button
+
+A round button with one icon and no text: Play, Save, Delete.
+
+## When to use it
+
+- **Use it** where the icon is well known and space is short. Otherwise use a button with text.
+- **Always give it an `aria-label`** that says what it does, such as "Play stærk".
+- **On pages it also needs a tooltip.** The word card can't show tooltips, so there it has only the `aria-label`.
+
+## Stories
+
+The theme decides the size, so Lucide's `size` does nothing here.
+
+<Canvas of={IconButtonStories.Default} />
+
+A saved word has a filled icon: add `fill="currentColor"`.
+
+<Canvas of={IconButtonStories.Saved} />
+
+Disabled.
+
+<Canvas of={IconButtonStories.Disabled} />
+
+## On the word card
+
+Yes, and smaller: the button is 32 px and its icon 20 px, instead of 40 px and 24 px on pages. This story always has the plain theme.
+
+<Canvas of={IconButtonStories.OnWordCard} />
+
+## Which file to edit
+
+`src/styles/theme/material/components/_icon-button.scss`.
+
+## Links
+
+- [Material Design 3: icon buttons](https://m3.material.io/components/icon-buttons/overview)
+- [Angular Material: button](https://material.angular.dev/components/button/overview)

@@ -44,7 +44,7 @@ One small mixin per variant, then `styles`, which sets the defaults and holds th
 
 - **Only the overrides mixin,** such as `mat.button-overrides`. It stops the build on a wrong name. The `-base`, `-color`, `-theme` and `-density` mixins don't.
 - **Colours as variables,** such as `var(--mat-sys-error)` or `var(--lh-gold)`. A fixed value doesn't follow later changes to the theme.
-- **Classes are named `lh-<component>--<look>`** and set tokens. Plain CSS only where Material has no token, with a comment that says so.
+- **Classes are named `lh-<component>--<look>`** and set tokens. A class for a part of a component has one dash: `lh-autocomplete-typed`. Plain CSS only where Material has no token, with a comment that says so.
 - **Overlays need the class on their panel.** Dialogs, menus and snack bars open at the end of the page, so pass it through `panelClass` or the input the component has for it.
 
 ## Adding a component

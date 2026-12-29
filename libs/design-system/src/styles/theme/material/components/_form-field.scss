@@ -1,0 +1,18 @@
+@use '@angular/material' as mat;
+@use '../../../variables/height';
+
+/// Only for `brand`, and only the outlined field: our design has no filled one.
+@mixin styles {
+    @include mat.form-field-overrides(
+        (
+            container-height: height.$height-field,
+            // Goes with the height: with Material's own 16px, the field is 56px high again.
+            container-vertical-padding: 10px,
+            outlined-disabled-outline-color: var(--mat-sys-outline-variant),
+            outlined-disabled-input-text-color: var(--lh-disabled-text),
+            disabled-input-text-placeholder-color: var(--lh-disabled-text),
+            disabled-leading-icon-color: var(--lh-disabled-text),
+            disabled-trailing-icon-color: var(--lh-disabled-text)
+        )
+    );
+}

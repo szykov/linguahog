@@ -1,0 +1,30 @@
+@use '@angular/material' as mat;
+@use '../../../variables/color';
+
+// Material drops the fill of the selected row while it has hover or the keyboard's focus, and an opened list puts the
+// focus there. So the tokens for those two states get the fill as well.
+@mixin -selected {
+    @include mat.option-overrides(
+        (
+            label-text-color: var(--mat-sys-on-primary-container),
+            focus-state-layer-color: var(--mat-sys-primary-container),
+            hover-state-layer-color: color-mix(in srgb, var(--mat-sys-primary) color.$hover-strength, var(--mat-sys-primary-container))
+        )
+    );
+}
+
+/// The rows of select and autocomplete. Only for `brand`.
+@mixin styles {
+    @include mat.option-overrides(
+        (
+            hover-state-layer-color: var(--lh-state-hover),
+            // Material mixes the size of `body-large` with the rest of `label-large`.
+            label-text-line-height: var(--mat-sys-body-large-line-height),
+            label-text-tracking: var(--mat-sys-body-large-tracking)
+        )
+    );
+
+    [role='option'][aria-selected='true'] {
+        @include -selected;
+    }
+}

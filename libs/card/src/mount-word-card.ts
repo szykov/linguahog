@@ -63,7 +63,16 @@ export const mountWordCard = async (host: HTMLElement, word: string): Promise<Ap
     let pressedInside = false;
 
     app.onDestroy(() => listeners.abort());
-    window.addEventListener('keydown', ({ key }) => key === 'Escape' && close(), options);
+    window.addEventListener(
+        'keydown',
+        ({ key }) => {
+            // A right click or a touch scroll sends no click. Without this, the press would count for a click made by a key.
+            pressedInside = false;
+
+            if (key === 'Escape') close();
+        },
+        options
+    );
     window.addEventListener('pointerdown', (event) => (pressedInside = isInside(event)), options);
     window.addEventListener(
         'click',

@@ -108,17 +108,18 @@ export const ClosesOnClickOutside: StoryObj<WordCardComponent> = {
 
 /** Selecting text can start in the card and end outside it. */
 export const StaysOpenWhileSelecting: StoryObj<WordCardComponent> = {
-    play: async ({ canvasElement }) => {
+    play: async ({ canvasElement, userEvent }) => {
         const host = addHost(canvasElement);
-        const press = (element: Element): boolean =>
-            element.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, composed: true }));
+        const pressCard = (): boolean => headingOf(host).dispatchEvent(new PointerEvent('pointerdown', { composed: true }));
 
         await mountWordCard(host, 'jakker');
-        press(headingOf(host));
+        pressCard();
         canvasElement.click();
         await expect(host.isConnected).toBe(true);
 
-        press(canvasElement);
+        // A right click sends no click. The next one can come from the keyboard, on a link of the page.
+        pressCard();
+        await userEvent.keyboard('{Enter}');
         canvasElement.click();
         await expect(host.isConnected).toBe(false);
     }

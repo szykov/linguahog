@@ -1,4 +1,3 @@
-@use '@angular/material' as mat;
 @use '@linguahog/design-system/styles' as lh;
 
 :host {
@@ -13,13 +12,6 @@
     direction: ltr;
 
     @include lh.plain-theme;
-    @include mat.card-overrides(
-        (
-            elevated-container-color: var(--mat-sys-surface),
-            elevated-container-shape: lh.$corner-15,
-            elevated-container-elevation: lh.$shadow-high
-        )
-    );
 }
 
 .word-card__heading {

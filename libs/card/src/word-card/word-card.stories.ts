@@ -14,7 +14,7 @@ import { WordCardComponent } from './word-card.component';
     selector: 'lh-all-parts',
     imports: [LucideVolume2, MatButton, MatCard, MatIconButton],
     template: `
-        <mat-card>
+        <mat-card class="lh-card--window">
             <button matButton="text" type="button">Text</button>
             <button matButton="outlined" type="button">Outlined</button>
             <button matButton="filled" type="button">Filled</button>

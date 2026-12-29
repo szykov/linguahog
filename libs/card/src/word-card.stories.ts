@@ -158,6 +158,19 @@ export const LeavesPageStylesAlone: StoryObj<WordCardComponent> = {
     }
 };
 
+/** `all: initial` doesn't reset the direction of text. */
+export const IgnoresPageDirection: StoryObj<WordCardComponent> = {
+    play: async ({ canvasElement }) => {
+        const host = addHost(canvasElement);
+
+        host.dir = 'rtl';
+        await mountWordCard(host, 'jakker');
+        await expect(getComputedStyle(headingOf(host)).direction).toBe('ltr');
+
+        host.dispatchEvent(new Event('close'));
+    }
+};
+
 /** Variables pass into a shadow root, so a page that uses Angular Material could restyle the card. */
 export const IgnoresPageVariables: StoryObj<WordCardComponent> = {
     play: async ({ canvasElement }) => {

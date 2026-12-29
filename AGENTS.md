@@ -5,7 +5,7 @@ Browser extension (WXT, Manifest V3, Chrome first) that shows a word card on any
 ## Layout
 
 - `apps/extension`: WXT. `background.ts` injects `card.content.ts` on a toolbar click.
-- `libs/card`: the word card, Angular and Material, with the theme of `libs/design-system`.
+- `libs/card`: the word card, Angular and Material.
 - `libs/design-system`: our Angular Material theme, as Sass. Other projects `@use '@linguahog/design-system/styles' as lh;`, nothing deeper. Its rules are in `src/stories/start-here.mdx` and in the README of each folder.
 - `libs/core`: plain TypeScript. No Angular, no other project; ESLint enforces it.
 

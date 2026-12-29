@@ -4,7 +4,7 @@ import { MatCard } from '@angular/material/card';
 
 import { LucideVolume2 } from '@lucide/angular';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
-import { expect } from 'storybook/test';
+import { expect, within } from 'storybook/test';
 
 import { mountInShadowRoot, mountWordCard } from './mount-word-card';
 import { WordCardComponent } from './word-card.component';
@@ -41,6 +41,8 @@ const addHost = (canvasElement: HTMLElement): HTMLElement => {
 
     return host;
 };
+
+const headingOf = (host: HTMLElement): HTMLElement => within(host.shadowRoot?.firstElementChild as HTMLElement).getByRole('heading');
 
 const mountAllParts = async (canvasElement: HTMLElement): Promise<HTMLElement> => {
     const host = addHost(canvasElement);
@@ -95,7 +97,7 @@ export const ClosesOnClickOutside: StoryObj<WordCardComponent> = {
         const stopEvent = (event: Event): void => event.stopPropagation();
 
         await mountWordCard(host, 'jakker');
-        host.shadowRoot?.querySelector('h2')?.click();
+        headingOf(host).click();
         await expect(host.isConnected).toBe(true);
 
         // Some pages keep clicks to themselves.
@@ -109,11 +111,11 @@ export const ClosesOnClickOutside: StoryObj<WordCardComponent> = {
 export const StaysOpenWhileSelecting: StoryObj<WordCardComponent> = {
     play: async ({ canvasElement }) => {
         const host = addHost(canvasElement);
-        const press = (element?: Element | null): boolean | undefined =>
-            element?.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, composed: true }));
+        const press = (element: Element): boolean =>
+            element.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, composed: true }));
 
         await mountWordCard(host, 'jakker');
-        press(host.shadowRoot?.querySelector('h2'));
+        press(headingOf(host));
         canvasElement.click();
         await expect(host.isConnected).toBe(true);
 

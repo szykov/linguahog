@@ -13,7 +13,6 @@ A round button with one icon and no text: Play, Save, Delete.
 - **Always give it an \`aria-label\`** that says what it does, such as "Play stærk".
 - **On pages it also needs a tooltip.** The word card can't show tooltips, so there it has only the \`aria-label\`.
 - **A saved word** has a filled icon: add \`fill="currentColor"\`.
-- **Put icon buttons in a flex row.** In a line of text, a smaller icon moves the button a little.
 
 ### On the word card
 

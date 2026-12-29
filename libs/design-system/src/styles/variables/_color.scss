@@ -23,7 +23,7 @@ $color-roles: (
     secondary-container: light-dark($green-87, $green-40),
     tertiary-container: light-dark($green-87, $green-40),
 
-    on-error-container: light-dark($red-21, $pink-90),
+    on-error-container: light-dark($red-27, $red-90),
     inverse-on-surface: light-dark($olive-96, $olive-14),
 
     // Each role below, up to the fixed ones, repeats the role named in its comment.
@@ -42,13 +42,13 @@ $color-roles: (
     on-secondary: light-dark($white, $moss-9),
     on-tertiary: light-dark($white, $moss-9),
 
-    // surface and on-surface
-    background: light-dark($olive-94, $moss-9),
+    // surface
     surface-bright: light-dark($olive-94, $moss-9),
     surface-dim: light-dark($olive-94, $moss-9),
     on-background: light-dark($olive-14, $olive-96),
 
-    // surface-container: one colour for everything that lies on the surface
+    // surface-container: one colour for pages and for everything that lies on the surface
+    background: light-dark($white, $moss-18),
     surface-container-lowest: light-dark($white, $moss-18),
     surface-container-low: light-dark($white, $moss-18),
     surface-container-high: light-dark($white, $moss-18),

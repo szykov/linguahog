@@ -28,11 +28,11 @@ One story per kind or state, not one big grid. Use the same names in every file:
 | -------------- | -------------------------------------------- |
 | The normal one | `Default`, or its kind: `Filled`, `Outlined` |
 | A size         | `Small`, `Large`                             |
-| A state        | `Disabled`, `Error`                          |
+| A state        | `Disabled`, `Error`, `Open` for a list       |
 | Parts of it    | `WithIcon`, `WithActions`                    |
 | The word card  | `OnWordCard`, if its size differs there      |
 
-Hover, focus and pressed need no story: try them on the others.
+A state that only one component has gets its own name, such as `NoMatch`. Hover, focus and pressed need no story: try them on the others.
 
 ## Writing one
 

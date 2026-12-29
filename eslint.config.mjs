@@ -26,9 +26,16 @@ export default defineConfig([
     {
         // The `lh-` classes come with the theme of the design system.
         files: ['**/*.html'],
+        // For a template inside a `.ts` file, the rule can't find the component's own styles and would report its classes.
+        ignores: ['**/*.ts/*.html'],
         rules: {
-            'lint-suite-angular-template/no-unstyled-classes': ['error', { globalStyles: [designSystemStyles] }],
-            // They have no base class: Material's own element is the base.
+            'lint-suite-angular-template/no-unstyled-classes': ['error', { globalStyles: [designSystemStyles] }]
+        }
+    },
+    {
+        files: ['**/*.html'],
+        rules: {
+            // The `lh-` classes have no base class: Material's own element is the base.
             'lint-suite-angular-template/no-modifier-without-base': ['error', { ignoreClassPatterns: ['^(js|qa|mat|cdk|mdc|lh)-'] }]
         }
     },

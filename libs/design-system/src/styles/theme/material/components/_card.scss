@@ -1,0 +1,21 @@
+@use '@angular/material' as mat;
+@use '../../../primitives/corner';
+@use '../../../variables/shadow';
+
+// For the elevated card, which is the default.
+@mixin -window {
+    @include mat.card-overrides(
+        (
+            elevated-container-color: var(--mat-sys-surface),
+            elevated-container-shape: corner.$corner-15,
+            elevated-container-elevation: shadow.$shadow-high
+        )
+    );
+}
+
+/// The same in `plain` and `brand`.
+@mixin styles {
+    .lh-card--window {
+        @include -window;
+    }
+}

@@ -1,0 +1,34 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as CardStories from './card.stories';
+
+<Meta of={CardStories} />
+
+# Card
+
+A box that holds things that belong together.
+
+## Stories
+
+A window that floats over a page, such as the word card: the background of a page, 15 px corners and the high shadow. For a window over our own pages, use a dialog.
+
+<Canvas of={CardStories.Window} />
+
+## The class `lh-card--window`
+
+- **Put it on the card itself.** On a container, it changes every elevated card inside.
+- **Only for elevated cards,** which is the default kind.
+- **An elevated card inside a window** gets the same look. Use an outlined or filled one there.
+
+## On the word card
+
+Yes. Its window is a card with this class.
+
+## Which file to edit
+
+`src/styles/theme/material/components/_card.scss`.
+
+## Links
+
+- [Material Design 3: cards](https://m3.material.io/components/cards/overview)
+- [Angular Material: card](https://material.angular.dev/components/card/overview)

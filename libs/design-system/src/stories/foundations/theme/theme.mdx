@@ -37,10 +37,11 @@ Also add this to the `<head>`, so that a dark page isn't white until its styles 
 
 The theme must be on the root element. Menus, dialogs and snack bars open at the end of the page, outside your component. With the theme further in, they get no colours at all.
 
-**In a shadow root,** include `plain-theme` on `:host`. Two things to know:
+**In a shadow root,** include `plain-theme` on `:host`. Three things to know:
 
 - **Encapsulation:** Material gets the theme in any case. But with Angular's default encapsulation, headings, `lh-` classes and the place of icons work only in the template of the component that includes the theme, not in the components inside it. With `ViewEncapsulation.ShadowDom` they work everywhere in the shadow root.
 - **Styles in the page:** Angular also adds the styles of Material's components to the `<head>` of the page. On other people's pages that must not happen: `mount-word-card.ts` in `libs/card` prevents it.
+- **Variables of the page:** they come through a shadow root, also with `all: initial`. A page that sets `--mat-button-filled-container-color` would change our buttons, because the theme sets every `--mat-sys-*` and `--lh-*` variable, but not those of single components. Provide Angular's `provideCssVarNamespacing()` and an `APP_ID` of your own: Angular then puts that ID before every variable in the styles of the app.
 
 Don't include both themes on one element, and don't call `mat.theme` yourself.
 
@@ -70,11 +71,9 @@ The theme in a shadow root, as on the word card. The toolbar switches it, so pic
 
 `plain-theme` only. It loads no font, and its text sizes are in px, so they don't follow the font size of the website.
 
-A shadow root keeps out the rules of a page, but not everything. A page can still change:
+The shadow root keeps out the rules of the page, and `mount-word-card.ts` in `libs/card` its variables. The theme is on an element inside the shadow root, so no rule of the page is stronger than `:host`.
 
-- **Single Material components,** if it sets their variables, such as `--mat-button-filled-container-color`. Variables come through a shadow root, also with `all: initial`. The theme sets every `--mat-sys-*` and `--lh-*` variable again, but not those of single components.
-- **The element that holds the shadow root:** a rule of the page that matches it is stronger than `:host`.
-- **A few sizes inside Material's own styles** that are in rem: the label of a form field, the space around the heading of a list, and a `mat-icon` in a button, which we don't use.
+A page can still change a few sizes inside Material's own styles that are in rem: the label of a form field, the space around the heading of a list, and a `mat-icon` in a button, which we don't use.
 
 ## Which file to edit
 

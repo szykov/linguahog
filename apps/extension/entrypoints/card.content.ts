@@ -15,7 +15,6 @@ export default defineContentScript({
         const word = normalise(getSelection()?.toString() ?? '');
 
         host.id = HOST_ID;
-        host.style.cssText = 'position: fixed; inset: 16px 16px auto auto; z-index: 2147483647';
         document.body.append(host);
         await mountWordCard(host, word || 'hello');
     }

@@ -1,3 +1,3 @@
-export { mountWordCard } from './mount-word-card';
+export { mountWordCard } from './mount-word-card/mount-word-card';
 
-export { WordCardComponent } from './word-card.component';
+export { WordCardComponent } from './word-card/word-card.component';

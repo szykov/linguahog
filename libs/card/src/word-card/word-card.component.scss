@@ -1,0 +1,20 @@
+@use '@linguahog/design-system/styles' as lh;
+
+:host {
+    // Stops inherited page styles (font, colour, line height) at the card's edge.
+    all: initial;
+    display: block;
+
+    // `all: initial` also resets the colour of text, and Material's card doesn't set one.
+    color: var(--mat-sys-on-surface);
+
+    // `all` leaves this one out, so a page in Arabic or Hebrew would turn the card around.
+    direction: ltr;
+
+    @include lh.plain-theme;
+}
+
+.word-card__heading {
+    padding: lh.$spacing-16;
+    overflow-wrap: anywhere;
+}

@@ -1,4 +1,7 @@
 {
     "extends": "../../tsconfig.base.json",
+    "compilerOptions": {
+        "types": ["vite/client"] // lets TypeScript import a stylesheet as text
+    },
     "include": ["src/**/*.ts", ".storybook/*.ts", "vitest.config.ts"]
 }

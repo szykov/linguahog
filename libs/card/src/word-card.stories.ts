@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { MatButton, MatIconButton } from '@angular/material/button';
 import { MatCard } from '@angular/material/card';
 
-import { LucideX } from '@lucide/angular';
+import { LucideVolume2 } from '@lucide/angular';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { expect } from 'storybook/test';
 
@@ -12,7 +12,7 @@ import { WordCardComponent } from './word-card.component';
 /** Every Material component the card may use, with the styles of the card. Add each new one here. */
 @Component({
     selector: 'lh-all-parts',
-    imports: [LucideX, MatButton, MatCard, MatIconButton],
+    imports: [LucideVolume2, MatButton, MatCard, MatIconButton],
     template: `
         <mat-card>
             <button matButton="text" type="button">Text</button>
@@ -21,10 +21,7 @@ import { WordCardComponent } from './word-card.component';
             <button matButton="tonal" type="button">Tonal</button>
             <button matButton="elevated" type="button">Elevated</button>
             <button disabled matButton="filled" type="button">Disabled</button>
-            <button aria-label="Close" matIconButton type="button"><svg lucideX></svg></button>
-            <button aria-label="Close" class="lh-icon-button--circle" matIconButton type="button">
-                <svg lucideX></svg>
-            </button>
+            <button aria-label="Play" matIconButton type="button"><svg lucideVolume2></svg></button>
         </mat-card>
     `,
     styleUrl: './word-card.component.scss'

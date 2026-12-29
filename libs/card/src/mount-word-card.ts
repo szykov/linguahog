@@ -53,10 +53,25 @@ export const mountWordCard = async (host: HTMLElement, word: string): Promise<Ap
     // Capturing on `window` also works on a page that stops these events.
     const options = { capture: true, signal: listeners.signal };
     const close = (): boolean => host.dispatchEvent(new Event('close'));
+    const isInside = (event: Event): boolean => event.composedPath().includes(host);
+    let pressedInside = false;
 
     app.onDestroy(() => listeners.abort());
     window.addEventListener('keydown', ({ key }) => key === 'Escape' && close(), options);
-    window.addEventListener('click', (event) => !event.composedPath().includes(host) && close(), options);
+    window.addEventListener('pointerdown', (event) => (pressedInside = isInside(event)), options);
+    window.addEventListener(
+        'click',
+        (event) => {
+            const clickedInside = isInside(event);
+            // Selecting text can start in the card and end outside it. The browser reports that as a click outside.
+            const staysOpen = clickedInside || pressedInside;
+
+            pressedInside = false;
+
+            if (!staysOpen) close();
+        },
+        options
+    );
 
     return app;
 };

@@ -105,6 +105,24 @@ export const ClosesOnClickOutside: StoryObj<WordCardComponent> = {
     }
 };
 
+/** Selecting text can start in the card and end outside it. */
+export const StaysOpenWhileSelecting: StoryObj<WordCardComponent> = {
+    play: async ({ canvasElement }) => {
+        const host = addHost(canvasElement);
+        const press = (element?: Element | null): boolean | undefined =>
+            element?.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, composed: true }));
+
+        await mountWordCard(host, 'jakker');
+        press(host.shadowRoot?.querySelector('h2'));
+        canvasElement.click();
+        await expect(host.isConnected).toBe(true);
+
+        press(canvasElement);
+        canvasElement.click();
+        await expect(host.isConnected).toBe(false);
+    }
+};
+
 /** The text of the page's own styles. Angular CDK adds an empty one, which is harmless. */
 const pageStyles = (): string[] =>
     Array.from(document.head.querySelectorAll('style'), ({ textContent }) => textContent).filter((css) => css !== '');

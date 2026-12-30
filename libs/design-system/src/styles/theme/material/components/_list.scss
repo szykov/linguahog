@@ -13,6 +13,7 @@
             list-item-label-text-weight: weight.$semi-bold,
             list-item-supporting-text-color: var(--mat-sys-on-primary-container),
             list-item-leading-icon-color: var(--mat-sys-on-primary-container),
+            list-item-hover-leading-icon-color: var(--mat-sys-on-primary-container),
             list-item-trailing-supporting-text-color: var(--mat-sys-on-primary-container)
         )
     );
@@ -41,6 +42,8 @@
             // The corners of every row of `mat-nav-list`, also of its hover wash and its focus ring.
             active-indicator-shape: corner.$corner-8,
             list-item-hover-state-layer-color: var(--mat-sys-primary),
+            // The same as without the mouse. Material leaves it empty, and the icon then takes the colour of the row.
+            list-item-hover-leading-icon-color: var(--mat-sys-on-surface-variant),
             // What stands at the end of a row: the arrow.
             list-item-trailing-supporting-text-color: var(--mat-sys-primary)
         )

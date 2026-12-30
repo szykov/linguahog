@@ -38,7 +38,7 @@ One small mixin per variant, then `styles`, which sets the defaults and holds th
 }
 ```
 
-`styles` takes `$mode`, `plain` or `brand`, only when the word card and pages differ. `_icon-button.scss` has it, for its sizes.
+`styles` takes `$mode`, `plain` or `brand`, only when the word card and pages differ. `_icon-button.scss` has it, for its sizes, and `_expansion.scss`, for its line and corners.
 
 ## Rules
 

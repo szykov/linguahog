@@ -3,6 +3,7 @@
 @use 'button-toggle';
 @use 'card';
 @use 'divider';
+@use 'expansion';
 @use 'form-field';
 @use 'icon-button';
 @use 'list';
@@ -13,6 +14,7 @@
 @mixin styles($mode) {
     @include button.styles;
     @include card.styles;
+    @include expansion.styles($mode);
     @include icon-button.styles($mode);
     @include list.styles;
 

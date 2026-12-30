@@ -1,0 +1,69 @@
+@use '@angular/material' as mat;
+@use '../../../primitives/corner';
+@use '../../../primitives/spacing';
+@use '../../../variables/height';
+
+// Material's own space at the sides. It has no token.
+$-material-padding: 24px;
+
+// A line around the panel. Material has no token for a border, but the shadow can draw one.
+@mixin -brand {
+    @include mat.expansion-overrides(
+        (
+            container-elevation-shadow: 0 0 0 1px var(--mat-sys-outline-variant)
+        )
+    );
+}
+
+// On the word card it is the last part of a white panel, which has the shadow and the corners. The ones at the bottom are
+// repeated here, so that the hover wash and the focus ring follow them.
+@mixin -plain {
+    @include mat.expansion-overrides(
+        (
+            container-elevation-shadow: none,
+            container-shape: 0 0 corner.$corner-12 corner.$corner-12
+        )
+    );
+}
+
+/// `$mode` is `plain` or `brand`.
+@mixin styles($mode) {
+    @include mat.expansion-overrides(
+        (
+            container-background-color: var(--mat-sys-surface-container),
+            header-collapsed-state-height: height.$height-row,
+            header-expanded-state-height: height.$height-row,
+            header-text-color: var(--mat-sys-primary),
+            header-text-font: var(--mat-sys-label-large-font),
+            header-text-size: var(--mat-sys-label-large-size),
+            header-text-line-height: var(--mat-sys-label-large-line-height),
+            header-text-tracking: var(--mat-sys-label-large-tracking),
+            header-text-weight: var(--mat-sys-label-large-weight),
+            header-indicator-color: var(--mat-sys-primary),
+            header-hover-state-layer-color: var(--lh-state-hover),
+            header-disabled-state-text-color: var(--lh-disabled-text)
+        )
+    );
+
+    @if $mode == plain {
+        @include -plain;
+    } @else {
+        @include -brand;
+    }
+
+    // Plain CSS: Material has no token for the space at the sides. Only the start, because the arrow already ends in line
+    // with 16px: it sticks out of its box by 8px.
+    .lh-expansion-header {
+        padding-inline-start: spacing.$spacing-16;
+
+        // The focus ring takes the corners of the panel, which would cut its own off. Its token can't say `inherit`.
+        &::before {
+            border-radius: inherit;
+        }
+    }
+
+    // Plain CSS, for the same reason. It goes on the element around the content.
+    .lh-expansion-content {
+        margin-inline: spacing.$spacing-16 - $-material-padding;
+    }
+}

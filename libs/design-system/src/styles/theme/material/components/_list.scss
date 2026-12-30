@@ -48,7 +48,7 @@
         )
     );
 
-    // Material sets it on a link with `activated`.
+    // The open page: `activated` on the link.
     [mat-list-item][aria-current='page'] {
         @include -selected;
     }

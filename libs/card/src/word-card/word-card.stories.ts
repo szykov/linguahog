@@ -1,32 +1,9 @@
-import { Component } from '@angular/core';
-import { MatButton, MatIconButton } from '@angular/material/button';
-import { MatCard } from '@angular/material/card';
-
-import { LucideVolume2 } from '@lucide/angular';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { expect, within } from 'storybook/test';
 
 import { mountInShadowRoot, mountWordCard } from '../mount-word-card/mount-word-card';
+import { AllPartsComponent } from './all-parts.component';
 import { WordCardComponent } from './word-card.component';
-
-/** Every Material component the card may use, with the styles of the card. Add each new one here. */
-@Component({
-    selector: 'lh-all-parts',
-    imports: [LucideVolume2, MatButton, MatCard, MatIconButton],
-    template: `
-        <mat-card class="lh-card--window">
-            <button matButton="text" type="button">Text</button>
-            <button matButton="outlined" type="button">Outlined</button>
-            <button matButton="filled" type="button">Filled</button>
-            <button matButton="tonal" type="button">Tonal</button>
-            <button matButton="elevated" type="button">Elevated</button>
-            <button disabled matButton="filled" type="button">Disabled</button>
-            <button aria-label="Play" matIconButton type="button"><svg lucideVolume2></svg></button>
-        </mat-card>
-    `,
-    styleUrl: './word-card.component.scss'
-})
-class AllPartsComponent {}
 
 const args = { word: 'jakker' };
 
@@ -187,9 +164,13 @@ export const IgnoresPageVariables: StoryObj<WordCardComponent> = {
         await expect(pageVariables).toEqual(
             expect.arrayContaining([
                 '--mat-button-filled-container-color',
+                '--mat-card-elevated-container-color',
+                '--mat-divider-color',
+                '--mat-expansion-header-collapsed-state-height',
                 '--mat-icon-button-container-shape',
                 '--mat-icon-button-icon-color',
-                '--mat-icon-button-state-layer-size'
+                '--mat-icon-button-state-layer-size',
+                '--mat-list-active-indicator-shape'
             ])
         );
 
@@ -208,6 +189,21 @@ export const IgnoresPageVariables: StoryObj<WordCardComponent> = {
         }
 
         pageVariables.forEach((name) => style.removeProperty(name));
+        host.dispatchEvent(new Event('close'));
+    }
+};
+
+/** A window hands its look down to the cards inside, but its panels have their own. */
+export const PanelsKeepTheirLook: StoryObj<WordCardComponent> = {
+    play: async ({ canvasElement }) => {
+        const host = await mountAllParts(canvasElement);
+        const [window, panel] = Array.from(host.shadowRoot?.querySelectorAll('mat-card') ?? [], (card) => getComputedStyle(card));
+
+        await expect(window?.borderRadius).toBe('16px');
+        await expect(panel?.borderRadius).toBe('12px');
+        await expect(panel?.backgroundColor).not.toBe(window?.backgroundColor);
+        await expect(panel?.boxShadow).not.toBe(window?.boxShadow);
+
         host.dispatchEvent(new Event('close'));
     }
 };

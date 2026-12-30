@@ -7,7 +7,7 @@
     @include mat.card-overrides(
         (
             elevated-container-color: var(--mat-sys-surface),
-            elevated-container-shape: corner.$corner-15,
+            elevated-container-shape: corner.$corner-16,
             elevated-container-elevation: shadow.$shadow-high
         )
     );

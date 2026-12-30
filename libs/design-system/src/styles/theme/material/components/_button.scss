@@ -15,7 +15,7 @@ $-kinds-with-fill: (filled, tonal, protected);
         @include mat.button-overrides(
             (
                 #{$kind}-container-height: height.$height-button,
-                #{$kind}-container-shape: corner.$corner-9,
+                #{$kind}-container-shape: corner.$corner-8,
                 #{$kind}-horizontal-padding: spacing.$spacing-16,
                 #{$kind}-disabled-label-text-color: var(--lh-disabled-text),
                 // With `disabledInteractive`, a disabled button still gets the wash of hover.
@@ -71,12 +71,16 @@ $-kinds-with-fill: (filled, tonal, protected);
     );
 }
 
-// For `matButton="filled"`.
+// For `matButton="filled"` and `matButton="text"`. The wash of the text button works like the one of a button with a fill.
 @mixin -danger {
     @include mat.button-overrides(
         (
             filled-container-color: var(--mat-sys-error),
-            filled-label-text-color: var(--mat-sys-on-error)
+            filled-label-text-color: var(--mat-sys-on-error),
+            text-label-text-color: var(--mat-sys-error),
+            text-state-layer-color: var(--lh-state-pressed-danger),
+            text-hover-state-layer-opacity: math.div(color.$hover-danger-strength, color.$pressed-danger-strength),
+            text-pressed-state-layer-opacity: 1
         )
     );
 }

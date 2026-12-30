@@ -52,6 +52,12 @@ const danger = {
 
 export const Danger: Story = { render: () => danger };
 
+const dangerText = {
+    template: `<button matButton class="lh-button--danger" type="button">Delete account</button>`
+};
+
+export const DangerText: Story = { render: () => dangerText };
+
 const disabled = {
     template: `
         <div style="display: flex; flex-wrap: wrap; gap: 16px">
@@ -61,6 +67,7 @@ const disabled = {
             <button matButton="tonal" type="button" disabled>Add a word</button>
             <button matButton="elevated" type="button" disabled>Look up</button>
             <button matButton="filled" class="lh-button--danger" type="button" disabled>Delete</button>
+            <button matButton class="lh-button--danger" type="button" disabled>Delete account</button>
         </div>`
 };
 

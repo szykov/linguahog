@@ -25,7 +25,7 @@ html {
 body {
     font: var(--mat-sys-body-medium);
     color: var(--mat-sys-on-surface);
-    background: var(--mat-sys-surface);
+    background: var(--mat-sys-background);
 }
 ```
 
@@ -81,7 +81,7 @@ All in `src/styles/`:
 
 - **A colour role, or a colour of ours:** `variables/_color.scss`.
 - **A text style:** `variables/_typescale.scss`, in both lists.
-- **The focus ring:** `variables/_focus.scss`, for Material's components and for links.
+- **The focus ring:** `variables/_focus.scss`, for Material's components and for links. On a selected button toggle, its colour is in `theme/material/components/_button-toggle.scss`.
 - **Corners:** `theme/material/_corners.scss`.
 - **Shadows:** `theme/material/_shadows.scss`.
 - **The strength of hover and pressed:** `variables/_color.scss`, for Material's components and for ours.

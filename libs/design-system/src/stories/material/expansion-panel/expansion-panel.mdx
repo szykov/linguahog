@@ -15,6 +15,8 @@ A heading that opens and closes what stands below it.
 
 ## Stories
 
+Only a closed heading changes colour under the mouse. That is how Material does it.
+
 Several panels stand in a `mat-accordion` with `displayMode="flat"`, so that they stay together when one opens.
 
 <Canvas of={ExpansionPanelStories.Default} />
@@ -23,20 +25,20 @@ Disabled.
 
 <Canvas of={ExpansionPanelStories.Disabled} />
 
+In a card, as its last part and below a divider. It has no line of its own there.
+
+<Canvas of={ExpansionPanelStories.InCard} />
+
 ## The classes
 
-Both are for the space at the sides: 16 px, as in a card. Material has 24 px and no setting for it. The heading has `lh-expansion-header`, which also rounds its focus ring like the panel. The element around the content has `lh-expansion-content`.
+Both are for the space at the sides: 16 px, as in a card. Material has 24 px and no setting for it. The heading has `lh-expansion-header`. The element around the content has `lh-expansion-content`.
 
 - **Put each on its own element.** On a container, they move the container instead.
 - **Use both or none.** With only one, the heading and the content don't start in line.
 
 ## On the word card
 
-Yes, as the last part of a white panel, below a divider. It has no line and no shadow of its own, and corners only at the bottom.
-
-<Canvas of={ExpansionPanelStories.OnWordCard} />
-
-Only a closed heading changes colour under the mouse. That is how Material does it.
+Yes, in a card.
 
 ## Which file to edit
 

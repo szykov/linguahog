@@ -14,13 +14,10 @@
 @mixin styles($mode) {
     @include button.styles;
     @include card.styles;
-    @include expansion.styles($mode);
+    @include divider.styles;
+    @include expansion.styles;
     @include icon-button.styles($mode);
     @include list.styles;
-
-    @if $mode == plain {
-        @include divider.styles;
-    }
 
     @if $mode == brand {
         @include autocomplete.styles;

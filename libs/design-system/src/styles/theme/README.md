@@ -21,7 +21,7 @@ Storybook shows both. The word card has `plain-theme`.
 | Big titles    | The computer's font                    | Literata      |
 | Include it on | `:host`                                | `html`        |
 
-Colours, corners and shadows are the same in both, and both have light and dark. Only the divider and the expansion panel differ, because on the word card they stand inside a white panel. A project will include one of them, once:
+Colours, corners and shadows are the same in both, and both have light and dark. A project will include one of them, once:
 
 ```scss
 @use '@linguahog/design-system/styles' as lh;

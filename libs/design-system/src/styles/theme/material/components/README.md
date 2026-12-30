@@ -2,7 +2,7 @@
 
 One file for each Material component that our design changes, named after it: `_button.scss`, `_form-field.scss`. If a component looks right with the theme alone, it gets no file.
 
-`_index.scss` includes the mixin of every file here, and both themes include that. Components the word card may not use are only in `brand-theme`, and `_divider.scss` is only in `plain-theme`.
+`_index.scss` includes the mixin of every file here, and both themes include that. Components the word card may not use are only in `brand-theme`.
 
 ## What a file looks like
 
@@ -38,7 +38,7 @@ One small mixin per variant, then `styles`, which sets the defaults and holds th
 }
 ```
 
-`styles` takes `$mode`, `plain` or `brand`, only when the word card and pages differ. `_icon-button.scss` has it, for its sizes, and `_expansion.scss`, for its line and corners.
+`styles` takes `$mode`, `plain` or `brand`, only when the word card and pages differ. `_icon-button.scss` has it, for its sizes.
 
 ## Rules
 

@@ -49,7 +49,7 @@ const disabled = {
 
 export const Disabled: Story = { render: () => disabled };
 
-const onWordCard = {
+const inCard = {
     template: `
         <div style="max-width: 408px; padding: 16px; background: var(--mat-sys-surface)">
             <mat-card>
@@ -64,6 +64,5 @@ const onWordCard = {
             </mat-card>
         </div>`
 };
-const plainTheme = { theme: 'plain' };
 
-export const OnWordCard: Story = { globals: plainTheme, render: () => onWordCard };
+export const InCard: Story = { render: () => inCard };

@@ -5,15 +5,17 @@ import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
 import { expect } from 'storybook/test';
 
+import { MessageBoxHeadingComponent } from './message-box-heading.component';
 import { MessageBoxComponent } from './message-box.component';
 
 @Component({
     selector: 'lh-message-box-demo',
-    imports: [MatButton, MessageBoxComponent],
+    imports: [MatButton, MessageBoxComponent, MessageBoxHeadingComponent],
     template: `
         <button matButton="outlined" type="button" (click)="isShown.set(true)">Save</button>
         @if (isShown()) {
-            <lh-message-box [headingLevel]="3" heading="100 words? Impressive!">
+            <lh-message-box>
+                <h3 lhMessageBoxHeading>100 words? Impressive!</h3>
                 That’s as many as I can carry. Remove one to make room for this word.
                 <button matButton="outlined" type="button">Open saved words</button>
                 <button matButton type="button">Not now</button>
@@ -25,7 +27,7 @@ class MessageBoxDemoComponent {
     protected readonly isShown = signal(false);
 }
 
-const imports = [MatButton, MessageBoxComponent, MessageBoxDemoComponent];
+const imports = [MatButton, MessageBoxComponent, MessageBoxDemoComponent, MessageBoxHeadingComponent];
 
 const meta: Meta<MessageBoxComponent> = {
     title: 'Components/Message box',
@@ -39,7 +41,8 @@ type Story = StoryObj<MessageBoxComponent>;
 
 const error = {
     template: `
-        <lh-message-box heading="I couldn’t fetch this word">
+        <lh-message-box>
+            <h2 lhMessageBoxHeading>I couldn’t fetch this word</h2>
             I lost the trail. Check your connection and try again.
             <button matButton="outlined" type="button">Try again</button>
         </lh-message-box>`
@@ -49,7 +52,8 @@ export const Error: Story = { render: () => error };
 
 const invitation = {
     template: `
-        <lh-message-box heading="Want to keep this one?">
+        <lh-message-box>
+            <h2 lhMessageBoxHeading>Want to keep this one?</h2>
             I’ll carry it for you! Sign in, and I can hold up to 100 words.
             <button matButton="outlined" type="button">Sign in</button>
             <button matButton type="button">Not now</button>

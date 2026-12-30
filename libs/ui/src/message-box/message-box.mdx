@@ -37,11 +37,10 @@ Without buttons, for a limit that only time lifts. A short message needs no head
 
 ## How to use it
 
-- **`heading`:** optional. One line in semibold.
-- **`headingLevel`:** 2 to 6, one more than the heading above the box. Without it, 2.
+- **The heading** is optional: an `h2` to `h6` with `lhMessageBoxHeading`, one level below the heading above the box. It looks the same at every level. Import `MessageBoxHeadingComponent` for it: without that, it lands in the text and looks like any other heading.
 - **The text** goes inside.
 - **Buttons:** inside too, at most two. Everything with `matButton` lands in the row under the text, links as well. First the outlined one, whose text says exactly what it does, then "Not now" as a text button.
-- **In an `@if` or `@for`,** a button needs a block of its own. Angular puts a block with several elements into the text.
+- **In an `@if` or `@for`,** the heading and each button need a block of their own. Angular puts a block with several elements into the text.
 - **The words:** one light line, then the plain facts. Never a joke about the person or their mistake.
 
 The box has no shadow and no space around it. It never floats: it stands inside the word card or on a page.
@@ -58,7 +57,7 @@ Yes, it may be used there.
 
 ## Which file to edit
 
-`src/message-box/message-box.component.scss` in `libs/ui`.
+In `libs/ui/src/message-box/`: `message-box.component.scss` for the box, `message-box-heading.component.ts` for the heading.
 
 ## Links
 

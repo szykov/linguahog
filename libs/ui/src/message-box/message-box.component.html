@@ -1,21 +1,3 @@
-@if (heading()) {
-    @switch (headingLevel()) {
-        @case (2) {
-            <h2 class="message-box__heading">{{ heading() }}</h2>
-        }
-        @case (3) {
-            <h3 class="message-box__heading">{{ heading() }}</h3>
-        }
-        @case (4) {
-            <h4 class="message-box__heading">{{ heading() }}</h4>
-        }
-        @case (5) {
-            <h5 class="message-box__heading">{{ heading() }}</h5>
-        }
-        @case (6) {
-            <h6 class="message-box__heading">{{ heading() }}</h6>
-        }
-    }
-}
+<ng-content select="[lhMessageBoxHeading]" />
 <ng-content />
 <div class="message-box__actions"><ng-content select="[matButton]" /></div>

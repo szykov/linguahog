@@ -13,9 +13,25 @@
     );
 }
 
+// The look that the theme gives every elevated card. A window hands its own tokens down to the cards inside, so they
+// need this one again.
+@mixin -panel {
+    @include mat.card-overrides(
+        (
+            elevated-container-color: var(--mat-sys-surface-container),
+            elevated-container-shape: corner.$corner-12,
+            elevated-container-elevation: shadow.$shadow-low
+        )
+    );
+}
+
 /// The same in `plain` and `brand`.
 @mixin styles {
     .lh-card--window {
         @include -window;
+
+        > * {
+            @include -panel;
+        }
     }
 }

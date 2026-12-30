@@ -1,7 +1,6 @@
 @use '../src/styles' as lh;
 
-// `apply-globals.ts` sets the attribute, on the page and on each story of a docs page. The page never has both themes,
-// as in a real project.
+// `apply-globals.ts` sets the attribute, on the page and on each story of a docs page. The page never has both themes.
 html:not([data-lh-theme='plain']),
 [data-lh-theme='brand'] {
     @include lh.brand-theme;

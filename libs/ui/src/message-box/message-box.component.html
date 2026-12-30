@@ -1,6 +1,21 @@
 @if (heading()) {
-    <!-- The level is an input, and Angular can't choose a tag by input. -->
-    <div [attr.aria-level]="headingLevel()" class="message-box__heading" role="heading">{{ heading() }}</div>
+    @switch (headingLevel()) {
+        @case (2) {
+            <h2 class="message-box__heading">{{ heading() }}</h2>
+        }
+        @case (3) {
+            <h3 class="message-box__heading">{{ heading() }}</h3>
+        }
+        @case (4) {
+            <h4 class="message-box__heading">{{ heading() }}</h4>
+        }
+        @case (5) {
+            <h5 class="message-box__heading">{{ heading() }}</h5>
+        }
+        @case (6) {
+            <h6 class="message-box__heading">{{ heading() }}</h6>
+        }
+    }
 }
 <ng-content />
 <div class="message-box__actions"><ng-content select="[matButton]" /></div>

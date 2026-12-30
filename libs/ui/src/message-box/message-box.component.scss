@@ -13,6 +13,8 @@
 }
 
 .message-box__heading {
+    // In a shadow root, the theme only resets headings in the template that includes it.
+    margin: 0;
     font: var(--mat-sys-title-medium);
     letter-spacing: var(--mat-sys-title-medium-tracking);
 }

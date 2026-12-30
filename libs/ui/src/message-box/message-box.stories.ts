@@ -66,7 +66,7 @@ export const WithoutActions: Story = { render: () => withoutActions };
 
 const demo = { template: `<lh-message-box-demo />` };
 
-/** The box is announced, and people stay where they are. */
+/** The box appears as a `status`, and people stay where they are. */
 export const LeavesFocusAlone: Story = {
     render: () => demo,
     play: async ({ canvas, userEvent }) => {

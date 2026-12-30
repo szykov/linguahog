@@ -37,10 +37,11 @@ Without buttons, for a limit that only time lifts. A short message needs no head
 
 ## How to use it
 
-- **The heading** is optional: an `h2` to `h6` with `lhMessageBoxHeading`, one level below the heading above the box. It looks the same at every level. Import `MessageBoxHeadingComponent` for it: without that, it lands in the text and looks like any other heading.
+- **The heading** is optional: an `h2` to `h6` before the text, one level below the heading above the box. An `h2` looks right as it is. Give any other level the class `lh-text--title-medium`, such as an `h3` on the word card.
+- **In a component inside the word card,** the class doesn't work. Use `margin: 0` and `@include lh.text(title-medium);` in its styles.
 - **The text** goes inside.
 - **Buttons:** inside too, at most two. Everything with `matButton` lands in the row under the text, links as well. First the outlined one, whose text says exactly what it does, then "Not now" as a text button.
-- **In an `@if` or `@for`,** the heading and each button need a block of their own. Angular puts a block with several elements into the text.
+- **In an `@if` or `@for`,** each button needs a block of its own. Angular puts a block with several elements into the text.
 - **The words:** one light line, then the plain facts. Never a joke about the person or their mistake.
 
 The box has no shadow and no space around it. It never floats: it stands inside the word card or on a page.
@@ -57,7 +58,7 @@ Yes, it may be used there.
 
 ## Which file to edit
 
-In `libs/ui/src/message-box/`: `message-box.component.scss` for the box, `message-box-heading.component.scss` for the heading. The background, corners and padding come from Material's outlined card.
+`libs/ui/src/message-box/message-box.component.scss`. The heading comes from the theme, and the background, corners and padding come from Material's outlined card.
 
 ## Links
 

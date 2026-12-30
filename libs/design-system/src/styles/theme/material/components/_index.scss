@@ -2,18 +2,23 @@
 @use 'button';
 @use 'button-toggle';
 @use 'card';
+@use 'checkbox';
+@use 'chips';
 @use 'divider';
 @use 'expansion';
 @use 'form-field';
 @use 'icon-button';
 @use 'list';
 @use 'option';
+@use 'radio';
 @use 'select';
+@use 'slide-toggle';
 
 /// Includes the mixin `styles` of every file in this folder.
 @mixin styles($mode) {
     @include button.styles;
     @include card.styles;
+    @include chips.styles;
     @include divider.styles;
     @include expansion.styles;
     @include icon-button.styles($mode);
@@ -22,8 +27,11 @@
     @if $mode == brand {
         @include autocomplete.styles;
         @include button-toggle.styles;
+        @include checkbox.styles;
         @include form-field.styles;
         @include option.styles;
+        @include radio.styles;
         @include select.styles;
+        @include slide-toggle.styles;
     }
 }

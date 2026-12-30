@@ -2,17 +2,17 @@
 
 Puts our values on Angular Material and on plain HTML. This is the only folder that decides how something looks on screen.
 
-Storybook shows both. The word card has `plain-theme`.
+It is one theme with two typographies: `brand-theme` for pages and `plain-theme` for the word card. Storybook shows both.
 
-| Place         | What it holds                                                                                 |
-| ------------- | --------------------------------------------------------------------------------------------- |
-| `_index.scss` | The two themes, `plain-theme` and `brand-theme`. Each puts `material/` and `custom/` together |
-| `material/`   | Everything that changes Angular Material                                                      |
-| `custom/`     | Our own classes, for plain HTML such as headings and links                                    |
+| Place         | What it holds                                                                 |
+| ------------- | ----------------------------------------------------------------------------- |
+| `_index.scss` | `plain-theme` and `brand-theme`. Each puts `material/` and `custom/` together |
+| `material/`   | Everything that changes Angular Material                                      |
+| `custom/`     | Our own classes, for plain HTML such as headings and links                    |
 
 `_index.scss` only chooses what differs between the two, the text styles and the files of Literata, and passes it on. The call to `mat.theme` is in `material/_theme.scss`.
 
-## Two themes
+## One theme, two typographies
 
 |               | `plain-theme`                          | `brand-theme` |
 | ------------- | -------------------------------------- | ------------- |

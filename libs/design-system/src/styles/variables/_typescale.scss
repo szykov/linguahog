@@ -33,8 +33,9 @@ $-styles: (
     label-small: weight.$semi-bold 14px 20px 0.1px
 );
 
-/// `$length` in px, or in rem, where 16px is 1rem. A plain 0 stays as it is.
+/// Turns px into rem for pages, such as 24px into 1.5rem. With `$unit: px`, for the word card, nothing changes.
 @function -in-unit($length, $unit) {
+    // A 0 without a unit, divided by 16px, would give broken CSS.
     @if $unit == px or math.is-unitless($length) {
         @return $length;
     }

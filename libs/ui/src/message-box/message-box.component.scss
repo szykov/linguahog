@@ -13,6 +13,9 @@
 }
 
 .message-box__content {
+    // The card sets a background, but no colour for its text.
+    color: var(--mat-sys-on-surface);
+
     @include lh.text(body-large);
 }
 

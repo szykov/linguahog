@@ -85,7 +85,6 @@ $-kinds-with-fill: (filled, tonal, protected);
     );
 }
 
-/// The same in `plain` and `brand`.
 @mixin styles {
     @include -every-kind;
     @include -kinds-with-fill;

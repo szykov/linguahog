@@ -66,5 +66,4 @@ const onWordCard = {
 };
 const plainTheme = { theme: 'plain' };
 
-/** Always the plain theme, so it doesn't follow the toolbar. */
 export const OnWordCard: Story = { globals: plainTheme, render: () => onWordCard };

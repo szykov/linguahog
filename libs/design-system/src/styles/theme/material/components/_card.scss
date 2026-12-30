@@ -13,8 +13,7 @@
     );
 }
 
-// The look that the theme gives every elevated card. A window hands its own tokens down to the cards inside, so they
-// need this one again.
+// Cards inside a window inherit its tokens, so this sets the normal ones again.
 @mixin -panel {
     @include mat.card-overrides(
         (
@@ -25,7 +24,6 @@
     );
 }
 
-/// The same in `plain` and `brand`.
 @mixin styles {
     .lh-card--window {
         @include -window;

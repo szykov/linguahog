@@ -35,7 +35,6 @@ $-material-padding: 24px;
     }
 }
 
-/// `$mode` is `plain` or `brand`.
 @mixin styles($mode) {
     @include mat.expansion-overrides(
         (

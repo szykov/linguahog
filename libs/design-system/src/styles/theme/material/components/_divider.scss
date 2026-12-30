@@ -1,6 +1,5 @@
 @use '@angular/material' as mat;
 
-/// Only for `plain`: the word card has lines only inside its panels. On pages, Material's own `outline-variant` is right.
 @mixin styles {
     @include mat.divider-overrides(
         (

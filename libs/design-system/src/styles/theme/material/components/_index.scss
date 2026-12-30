@@ -10,7 +10,7 @@
 @use 'option';
 @use 'select';
 
-/// Includes the mixin `styles` of every file in this folder. `$mode` is `plain` or `brand`.
+/// Includes the mixin `styles` of every file in this folder.
 @mixin styles($mode) {
     @include button.styles;
     @include card.styles;
@@ -18,12 +18,10 @@
     @include icon-button.styles($mode);
     @include list.styles;
 
-    // Pages need no change.
     @if $mode == plain {
         @include divider.styles;
     }
 
-    // Not for `plain`.
     @if $mode == brand {
         @include autocomplete.styles;
         @include button-toggle.styles;

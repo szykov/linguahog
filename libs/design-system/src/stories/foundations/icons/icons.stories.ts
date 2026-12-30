@@ -102,18 +102,18 @@ export const InChips: StoryObj = { render: () => inChips };
 
 const inListRows = {
     template: `
-        <mat-list>
-            <mat-list-item>
+        <mat-nav-list aria-label="Settings">
+            <a mat-list-item href="#languages">
                 <span matListItemIcon><svg lucideGlobe></svg></span>
                 <span matListItemTitle>Languages</span>
                 <span matListItemMeta><svg lucideChevronRight size="20"></svg></span>
-            </mat-list-item>
-            <mat-list-item>
+            </a>
+            <a mat-list-item href="#appearance">
                 <span matListItemIcon><svg lucideSun></svg></span>
                 <span matListItemTitle>Appearance</span>
                 <span matListItemMeta><svg lucideChevronRight size="20"></svg></span>
-            </mat-list-item>
-        </mat-list>`
+            </a>
+        </mat-nav-list>`
 };
 
 export const InListRows: StoryObj = { render: () => inListRows };

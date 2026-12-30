@@ -1,7 +1,7 @@
 @use '@angular/material' as mat;
 @use '../../../variables/height';
 
-/// Only for `brand`, and only the outlined field: our design has no filled one.
+/// Only the outlined field: our design has no filled one.
 @mixin styles {
     @include mat.form-field-overrides(
         (

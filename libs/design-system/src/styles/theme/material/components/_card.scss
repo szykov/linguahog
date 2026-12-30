@@ -13,9 +13,23 @@
     );
 }
 
-/// The same in `plain` and `brand`.
+// Cards inside a window inherit its tokens, so this sets the normal ones again.
+@mixin -panel {
+    @include mat.card-overrides(
+        (
+            elevated-container-color: var(--mat-sys-surface-container),
+            elevated-container-shape: corner.$corner-12,
+            elevated-container-elevation: shadow.$shadow-low
+        )
+    );
+}
+
 @mixin styles {
     .lh-card--window {
         @include -window;
+
+        > * {
+            @include -panel;
+        }
     }
 }

@@ -1,7 +1,7 @@
 @use '@angular/material' as mat;
 @use '../../../variables/shadow';
 
-/// Only for `brand`. The box around it is in `_form-field.scss`, the rows of its list in `_option.scss`.
+/// The box around it is in `_form-field.scss`, the rows of its list in `_option.scss`.
 @mixin styles {
     @include mat.select-overrides(
         (

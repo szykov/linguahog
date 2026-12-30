@@ -13,7 +13,7 @@
     );
 }
 
-/// The rows of select and autocomplete. Only for `brand`.
+/// The rows of select and autocomplete.
 @mixin styles {
     @include mat.option-overrides(
         (

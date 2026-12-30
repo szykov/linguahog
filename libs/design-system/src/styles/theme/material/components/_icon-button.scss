@@ -2,7 +2,6 @@
 @use '../../../variables/height';
 @use '../../../variables/icon';
 
-/// `$mode` is `plain` or `brand`.
 @mixin styles($mode) {
     @include mat.icon-button-overrides(
         (

@@ -10,23 +10,34 @@ A box that holds things that belong together.
 
 ## Stories
 
-A window that floats over a page, such as the word card: `surface`, 16 px corners and the high shadow. For a window over our own pages, use a dialog.
+Elevated is the default: a white panel on the background of the page.
+
+<Canvas of={CardStories.Elevated} />
+
+Outlined, for a box that should stand out less.
+
+<Canvas of={CardStories.Outlined} />
+
+Filled, for a box inside another one.
+
+<Canvas of={CardStories.Filled} />
+
+A window that floats over a page, such as the word card: `surface`, 16 px corners and the high shadow. The panels in it are elevated cards. For a window over our own pages, use a dialog.
 
 <Canvas of={CardStories.Window} />
 
 ## The class `lh-card--window`
 
-- **Put it on the card itself.** On a container, it changes every elevated card inside.
+- **Put it on the card itself.** On a container, it does nothing.
 - **Only for elevated cards,** which is the default kind.
-- **An elevated card inside a window** gets the same look. Use an outlined or filled one there.
 
 ## On the word card
 
-Yes. Its window is a card with this class.
+Yes. Its window is a card with this class, and its panels are elevated cards.
 
 ## Which file to edit
 
-`src/styles/theme/material/components/_card.scss`.
+`src/styles/theme/material/components/_card.scss`, for the window. The three kinds need no file: they look right with the theme alone.
 
 ## Links
 

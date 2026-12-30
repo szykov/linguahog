@@ -1,22 +1,19 @@
-@use 'sass:math';
 @use '@angular/material' as mat;
-@use '../../../variables/color';
 
-$-kinds: (selected, unselected);
-
-// The wash lies around the green track, so it is stronger than elsewhere. Its colour already has the strength of pressed, so
-// pressed shows all of it and hover only a part.
+// Stronger than elsewhere, because the wash lies around the green track. The colours already have their strength.
 @mixin -washes {
-    @each $kind in $-kinds {
-        @include mat.slide-toggle-overrides(
-            (
-                #{$kind}-hover-state-layer-color: var(--lh-state-halo),
-                #{$kind}-hover-state-layer-opacity: math.div(color.$pressed-strength, color.$halo-strength),
-                #{$kind}-pressed-state-layer-color: var(--lh-state-halo),
-                #{$kind}-pressed-state-layer-opacity: 1
-            )
-        );
-    }
+    @include mat.slide-toggle-overrides(
+        (
+            selected-hover-state-layer-color: var(--lh-state-pressed),
+            selected-hover-state-layer-opacity: 1,
+            selected-pressed-state-layer-color: var(--lh-state-halo),
+            selected-pressed-state-layer-opacity: 1,
+            unselected-hover-state-layer-color: var(--lh-state-pressed),
+            unselected-hover-state-layer-opacity: 1,
+            unselected-pressed-state-layer-color: var(--lh-state-halo),
+            unselected-pressed-state-layer-opacity: 1
+        )
+    );
 }
 
 // Material changes its colour in every state, and its size when pressed. Our design draws the states only for a toggle that is

@@ -1,0 +1,40 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as SlideToggleStories from './slide-toggle.stories';
+
+<Meta of={SlideToggleStories} />
+
+# Slide toggle
+
+Turns one thing on or off, at once.
+
+## When to use it
+
+- **Use it** for a setting that works as soon as it is switched.
+- **In a form that people send,** use a checkbox.
+- **For a choice between named options,** use radio buttons.
+
+## Stories
+
+Always add `hideIcon`: our design has no icon in the knob, and Material has no token for it.
+
+<Canvas of={SlideToggleStories.Default} />
+
+Disabled.
+
+<Canvas of={SlideToggleStories.Disabled} />
+
+`labelPosition="before"` puts the label on the left, as on Settings.
+
+## On the word card
+
+No. The plain theme leaves it out.
+
+## Which file to edit
+
+`src/styles/theme/material/components/_slide-toggle.scss`.
+
+## Links
+
+- [Material Design 3: switch](https://m3.material.io/components/switch/overview)
+- [Angular Material: slide toggle](https://material.angular.dev/components/slide-toggle/overview)

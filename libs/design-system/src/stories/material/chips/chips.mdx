@@ -1,0 +1,48 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as ChipsStories from './chips.stories';
+
+<Meta of={ChipsStories} />
+
+# Chips
+
+Small labels, to pick one of them or to remove them.
+
+## When to use it
+
+- **One choice:** for word classes, and to filter by language.
+- **Removable:** for the languages someone is learning, up to about 10.
+- **For an action,** use a button.
+- **To switch what a page shows,** use a button toggle.
+
+## Stories
+
+Every group needs an `aria-label`.
+
+**One choice** is a `mat-chip-listbox`. The selected chip is ink, never green. Add two things that Material has no token for:
+
+- **`hideSingleSelectionIndicator`** on the group: our design has no check mark.
+- **`(selectionChange)="$event.source.select()"`** on each chip: one chip is always selected, but in Material a second click clears it. `required` doesn't prevent that.
+
+<Canvas of={ChipsStories.OneChoice} />
+
+**Removable** is a `mat-chip-grid`. Its icon is 16 px, and each remove button has its own `aria-label`. The Delete and Backspace keys remove a chip too.
+
+<Canvas of={ChipsStories.Removable} />
+
+Disabled, a single chip.
+
+<Canvas of={ChipsStories.Disabled} />
+
+## On the word card
+
+Yes, but only the one-choice chips. They have the same size as on pages.
+
+## Which file to edit
+
+`src/styles/theme/material/components/_chips.scss`.
+
+## Links
+
+- [Material Design 3: chips](https://m3.material.io/components/chips/overview)
+- [Angular Material: chips](https://material.angular.dev/components/chips/overview)

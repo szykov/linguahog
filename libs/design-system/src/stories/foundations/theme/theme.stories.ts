@@ -18,7 +18,7 @@ import { moduleMetadata } from '@storybook/angular-vite';
                 <h1>stærk</h1>
                 <h2>strong, spicy</h2>
                 <p>From <a class="lh-link" href="https://en.wiktionary.org">Wiktionary</a></p>
-                <mat-chip-listbox aria-label="Kind of word">
+                <mat-chip-listbox aria-label="Kind of word" hideSingleSelectionIndicator>
                     <mat-chip-option selected>Adjective</mat-chip-option>
                     <mat-chip-option>Noun</mat-chip-option>
                 </mat-chip-listbox>

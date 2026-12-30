@@ -2,6 +2,7 @@
 @use 'button';
 @use 'button-toggle';
 @use 'card';
+@use 'chips';
 @use 'form-field';
 @use 'icon-button';
 @use 'option';
@@ -11,6 +12,7 @@
 @mixin styles($mode) {
     @include button.styles;
     @include card.styles;
+    @include chips.styles;
     @include icon-button.styles($mode);
 
     // Not for `plain`.

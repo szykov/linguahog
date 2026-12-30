@@ -24,6 +24,15 @@ $-material-padding: 24px;
             container-shape: 0 0 corner.$corner-12 corner.$corner-12
         )
     );
+
+    // In an accordion, Material uses the same token for one corner at a time, where four values are invalid.
+    mat-accordion {
+        @include mat.expansion-overrides(
+            (
+                container-shape: corner.$corner-12
+            )
+        );
+    }
 }
 
 /// `$mode` is `plain` or `brand`.

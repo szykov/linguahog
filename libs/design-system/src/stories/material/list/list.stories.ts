@@ -88,12 +88,12 @@ export const Selected: Story = { render: () => selected };
 const disabled = {
     template: `
         <mat-nav-list aria-label="Settings that are off">
-            <button mat-list-item type="button" disabled>
+            <a mat-list-item role="link" [disabled]="true">
                 <span matListItemIcon><svg lucideGlobe></svg></span>
                 <span matListItemTitle>Languages</span>
                 <span matListItemLine>Danish, German, Russian</span>
                 <span matListItemMeta><svg lucideChevronRight size="20"></svg></span>
-            </button>
+            </a>
         </mat-nav-list>`
 };
 
@@ -101,13 +101,13 @@ export const Disabled: Story = { render: () => disabled };
 
 const withoutLinks = {
     template: `
-        <mat-list aria-label="Languages">
-            <mat-list-item>
+        <mat-list aria-label="Languages" role="list">
+            <mat-list-item role="listitem">
                 <span matListItemTitle>Danish</span>
                 <span matListItemLine>12 saved words</span>
             </mat-list-item>
-            <mat-divider />
-            <mat-list-item>
+            <mat-divider aria-hidden="true" />
+            <mat-list-item role="listitem">
                 <span matListItemTitle>German</span>
                 <span matListItemLine>3 saved words</span>
             </mat-list-item>

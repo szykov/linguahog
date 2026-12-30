@@ -27,11 +27,13 @@ The row that is open now, with `activated`. It must be a link: Material marks a 
 
 <Canvas of={ListStories.Selected} />
 
-Disabled. It must be a button, because a link can't be disabled.
+Disabled. A link without `href` opens nothing, and with `role="link"` a screen reader still calls it a link.
+
+Don't put a button in a `mat-nav-list`: it keeps the border and the centred text of the browser. Rows that do something, without opening a page, are buttons in a `mat-action-list`. Our design doesn't have that one.
 
 <Canvas of={ListStories.Disabled} />
 
-Rows that only show something stand in a `mat-list`. They have no arrow: it means that the row opens something.
+Rows that only show something stand in a `mat-list`. They have no arrow: it means that the row opens something. Material sets no roles here, so add `list` and `listitem`, and hide the divider from screen readers: a list may hold only rows.
 
 <Canvas of={ListStories.WithoutLinks} />
 

@@ -1,9 +1,32 @@
+import { Component } from '@angular/core';
+import { MatButton, MatIconButton } from '@angular/material/button';
+import { MatCard } from '@angular/material/card';
+
+import { LucideVolume2 } from '@lucide/angular';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { expect, within } from 'storybook/test';
 
 import { mountInShadowRoot, mountWordCard } from '../mount-word-card/mount-word-card';
-import { AllPartsComponent } from './all-parts.component';
 import { WordCardComponent } from './word-card.component';
+
+/** Every Material component the card may use, with the styles of the card. Add each new one here. */
+@Component({
+    selector: 'lh-all-parts',
+    imports: [LucideVolume2, MatButton, MatCard, MatIconButton],
+    template: `
+        <mat-card class="lh-card--window">
+            <button matButton="text" type="button">Text</button>
+            <button matButton="outlined" type="button">Outlined</button>
+            <button matButton="filled" type="button">Filled</button>
+            <button matButton="tonal" type="button">Tonal</button>
+            <button matButton="elevated" type="button">Elevated</button>
+            <button disabled matButton="filled" type="button">Disabled</button>
+            <button aria-label="Play" matIconButton type="button"><svg lucideVolume2></svg></button>
+        </mat-card>
+    `,
+    styleUrl: './word-card.component.scss'
+})
+class AllPartsComponent {}
 
 const args = { word: 'jakker' };
 
@@ -164,7 +187,6 @@ export const IgnoresPageVariables: StoryObj<WordCardComponent> = {
         await expect(pageVariables).toEqual(
             expect.arrayContaining([
                 '--mat-button-filled-container-color',
-                '--mat-chip-elevated-selected-container-color',
                 '--mat-icon-button-container-shape',
                 '--mat-icon-button-icon-color',
                 '--mat-icon-button-state-layer-size'

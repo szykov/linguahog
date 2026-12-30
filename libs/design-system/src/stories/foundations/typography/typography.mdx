@@ -6,7 +6,7 @@ import * as TypographyStories from './typography.stories';
 
 # Typography
 
-Material's 15 text styles with our values, in two sets: `brand` for pages and `plain` for the word card. Both have the same sizes and weights, but not the same font and unit.
+Material's 15 text styles with our values, in two sets: `brand` for pages and `plain` for the word card. Both have the same sizes and weights. Only the unit differs, and the font of the big titles.
 
 ## When to use it
 
@@ -56,7 +56,7 @@ Yes, all of them, but only with the plain set and never with Literata.
 
 ## Tokens we change
 
-All 15 styles, for the wrapper `theme-overrides`. Each has six variables, such as `body-large`, `body-large-font`, `body-large-size`, `body-large-line-height`, `body-large-tracking` and `body-large-weight`. When you change a style, change it in both lists in `src/styles/variables/_typescale.scss`. The file sets all six: Material doesn't build the first one from the others.
+All 15 styles, for the wrapper `theme-overrides`. Each has six variables, such as `body-large`, `body-large-font`, `body-large-size`, `body-large-line-height`, `body-large-tracking` and `body-large-weight`. Each style is written once, in px, in `src/styles/variables/_typescale.scss`. The file makes both sets from it and sets all six variables: Material doesn't build the first one from the others.
 
 ## Links
 

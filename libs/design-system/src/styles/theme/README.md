@@ -10,7 +10,7 @@ Storybook shows both. The word card has `plain-theme`.
 | `material/`   | Everything that changes Angular Material                                                      |
 | `custom/`     | Our own classes, for plain HTML such as headings and links                                    |
 
-`_index.scss` only chooses what differs between the two, such as the text styles, and passes it on. The call to `mat.theme` is in `material/_theme.scss`.
+`_index.scss` only chooses what differs between the two, the text styles and the files of Literata, and passes it on. The call to `mat.theme` is in `material/_theme.scss`.
 
 ## Two themes
 
@@ -21,7 +21,7 @@ Storybook shows both. The word card has `plain-theme`.
 | Big titles    | The computer's font                    | Literata      |
 | Include it on | `:host`                                | `html`        |
 
-Colours, corners and shadows are the same in both, and both have light and dark. A project will include one of them, once:
+Nothing else differs. Both have every component, and both have light and dark. A project will include one of them, once:
 
 ```scss
 @use '@linguahog/design-system/styles' as lh;

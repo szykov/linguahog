@@ -11,6 +11,8 @@ Gives Angular Material our colours, text, corners, shadows and focus ring, and a
 - **`lh.brand-theme`** is for pages: text sizes in rem, and big titles in Literata.
 - **`lh.plain-theme`** is for the word card: text sizes in px, and everything in the computer's font.
 
+Nothing else differs. Both style every component, also those the word card may not use.
+
 ## When to use it
 
 **On a page,** include `brand-theme` once, on the root element:
@@ -80,7 +82,7 @@ A page can still change a few sizes inside Material's own styles that are in rem
 All in `src/styles/`:
 
 - **A colour role, or a colour of ours:** `variables/_color.scss`.
-- **A text style:** `variables/_typescale.scss`, in both lists.
+- **A text style:** `variables/_typescale.scss`, for both themes.
 - **The focus ring:** `variables/_focus.scss`, for Material's components and for links. On a selected button toggle, its colour is in `theme/material/components/_button-toggle.scss`.
 - **Corners:** `theme/material/_corners.scss`.
 - **Shadows:** `theme/material/_shadows.scss`.

@@ -69,6 +69,16 @@ $-styles: (
     @return $variables;
 }
 
+/// One of the 15 styles, for text in a component: `@include lh.text(body-large);`. The theme decides the font and the unit.
+@mixin text($name) {
+    @if not map.has-key($plain-text-styles, #{$name}-tracking) {
+        @error 'There is no text style `#{$name}`.';
+    }
+
+    font: var(--mat-sys-#{$name});
+    letter-spacing: var(--mat-sys-#{$name}-tracking);
+}
+
 // For `mat.theme-overrides`. Both set all 15 styles in full, so `mat.theme` needs no `typography`.
 
 // For pages. rem: text follows the font size set in the browser.

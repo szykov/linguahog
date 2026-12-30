@@ -1,7 +1,8 @@
 // The only stylesheet other projects import: `@use '@linguahog/design-system/styles' as lh;`.
-// Colours, text styles and fonts are not here: they come with the themes.
+// Colours, the values of the text styles and fonts are not here: they come with the themes.
 @forward 'primitives/corner';
 @forward 'primitives/spacing';
 @forward 'theme';
 @forward 'variables/motion';
 @forward 'variables/shadow';
+@forward 'variables/typescale' show text;

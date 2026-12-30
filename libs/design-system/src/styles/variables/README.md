@@ -38,4 +38,4 @@ Each style sets all six of Material's variables, because Material doesn't build 
 
 - May import from `primitives/`, never from `core/` or `theme/`.
 - Don't add a file that only forwards a primitive.
-- Mixins are fine if they only help to use the values, such as the one in `_motion.scss`.
+- Mixins are fine if they only help to use the values, such as `motion` in `_motion.scss` and `text` in `_typescale.scss`.

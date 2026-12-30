@@ -1,3 +1,5 @@
+@use '../../variables/typescale';
+
 /// Headings, and classes for the text styles we choose ourselves. Both themes include it.
 @mixin styles {
     // `:where` makes the defaults weaker than any class, so Material's own headings, such as a dialog title, keep their look.
@@ -8,58 +10,47 @@
         }
 
         :where(h1) {
-            font: var(--mat-sys-display-small);
-            letter-spacing: var(--mat-sys-display-small-tracking);
+            @include typescale.text(display-small);
         }
 
         :where(h2) {
-            font: var(--mat-sys-title-medium);
-            letter-spacing: var(--mat-sys-title-medium-tracking);
+            @include typescale.text(title-medium);
         }
 
         :where(h3, h4, h5, h6) {
-            font: var(--mat-sys-title-small);
-            letter-spacing: var(--mat-sys-title-small-tracking);
+            @include typescale.text(title-small);
         }
 
         .lh-text--display-large {
-            font: var(--mat-sys-display-large);
-            letter-spacing: var(--mat-sys-display-large-tracking);
+            @include typescale.text(display-large);
         }
 
         .lh-text--display-small {
-            font: var(--mat-sys-display-small);
-            letter-spacing: var(--mat-sys-display-small-tracking);
+            @include typescale.text(display-small);
         }
 
         .lh-text--headline-medium {
-            font: var(--mat-sys-headline-medium);
-            letter-spacing: var(--mat-sys-headline-medium-tracking);
+            @include typescale.text(headline-medium);
         }
 
         .lh-text--title-medium {
-            font: var(--mat-sys-title-medium);
-            letter-spacing: var(--mat-sys-title-medium-tracking);
+            @include typescale.text(title-medium);
         }
 
         .lh-text--title-small {
-            font: var(--mat-sys-title-small);
-            letter-spacing: var(--mat-sys-title-small-tracking);
+            @include typescale.text(title-small);
         }
 
         .lh-text--body-large {
-            font: var(--mat-sys-body-large);
-            letter-spacing: var(--mat-sys-body-large-tracking);
+            @include typescale.text(body-large);
         }
 
         .lh-text--body-medium {
-            font: var(--mat-sys-body-medium);
-            letter-spacing: var(--mat-sys-body-medium-tracking);
+            @include typescale.text(body-medium);
         }
 
         .lh-text--label-large {
-            font: var(--mat-sys-label-large);
-            letter-spacing: var(--mat-sys-label-large-tracking);
+            @include typescale.text(label-large);
         }
     }
 }

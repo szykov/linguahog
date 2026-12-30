@@ -1,4 +1,4 @@
-// px in both modes: only text sizes become rem on pages.
+// Always px: only text sizes are in rem on pages.
 
 // Label to hint.
 $spacing-4: 4px;
@@ -21,5 +21,5 @@ $spacing-32: 32px;
 // Page edge.
 $spacing-48: 48px;
 
-// An exception, only for `plain`.
+// An exception, only for the word card.
 $spacing-card-20: 20px;

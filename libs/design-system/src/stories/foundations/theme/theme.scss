@@ -10,7 +10,7 @@
     background: var(--mat-sys-surface);
 }
 
-// Only one of the two at a time: brand would hide what is missing from plain.
+// Only one of the two at a time, as in a real project.
 :host(:not([data-lh-theme='plain'])) {
     @include lh.brand-theme;
 }

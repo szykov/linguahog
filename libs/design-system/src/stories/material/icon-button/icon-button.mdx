@@ -16,7 +16,7 @@ A round button with one icon and no text: Play, Save, Delete.
 
 ## Stories
 
-The theme decides the size, so Lucide's `size` does nothing here.
+The button decides the size of its icon, so Lucide's `size` does nothing here.
 
 <Canvas of={IconButtonStories.Default} />
 
@@ -28,11 +28,16 @@ Disabled.
 
 <Canvas of={IconButtonStories.Disabled} />
 
+**Small** is for tight places, such as the word card. The button is 32 px and its icon 20 px, instead of 40 px and 24 px. The class is `lh-icon-button--small`:
+
+- **Put the class on the button itself.** On a container, it makes every icon button inside small.
+- **In a dialog, menu or other overlay,** a class on the parent of its trigger doesn't reach the buttons. Put it on the button in there.
+
+<Canvas of={IconButtonStories.Small} />
+
 ## On the word card
 
-Yes, and smaller: the button is 32 px and its icon 20 px, instead of 40 px and 24 px on pages. This story always has the plain theme.
-
-<Canvas of={IconButtonStories.OnWordCard} />
+Yes, always the small one.
 
 ## Which file to edit
 

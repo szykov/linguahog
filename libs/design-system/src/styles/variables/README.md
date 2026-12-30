@@ -5,7 +5,7 @@ Values with a meaning. A name here says what a value is for, so its value can ch
 | File              | What it holds                                                                                                                              |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | `_color.scss`     | Material's colour roles with our values, and our own colours, such as gold                                                                 |
-| `_typescale.scss` | Material's 15 text styles with our values, in two sets: `brand` and `plain`                                                                |
+| `_typescale.scss` | Material's 15 text styles with our values, and the two sets made from them                                                                 |
 | `_shadow.scss`    | Shadows by height: `$shadow-low` for panels, `$shadow-middle` for menus and elevated buttons, `$shadow-high` for the word card and dialogs |
 | `_height.scss`    | Heights of controls and rows, such as `$height-button`                                                                                     |
 | `_focus.scss`     | Width and colour of the focus ring                                                                                                         |
@@ -27,7 +27,12 @@ primary: light-dark($green-38, $green-85);
 
 ## Text styles
 
-`plain` is for the word card: px, because rem would follow the font size of the page the card is on. `brand` is for pages: rem, and Literata for big titles. Each style sets all six of Material's variables, because Material doesn't build the combined one from the others.
+Each style is written once, in px, with a mark on the big titles. Two sets are made from that list:
+
+- **`$brand-text-styles`,** for pages: rem, and Literata for big titles.
+- **`$plain-text-styles`,** for the word card: px, because rem would follow the font size of the page the card is on, and the computer's font everywhere.
+
+Each style sets all six of Material's variables, because Material doesn't build the combined one from the others.
 
 ## Rules
 

@@ -6,10 +6,12 @@ import * as ThemeStories from './theme.stories';
 
 # Theme
 
-Gives Angular Material our colours, text, corners, shadows and focus ring, and adds our classes for plain HTML. There are two, and a button in the toolbar switches between them:
+Gives Angular Material our colours, text, corners, shadows and focus ring, and adds our classes for plain HTML. It is one theme with two typographies, one for pages and one for the word card. Each has its own mixin, and a button in the toolbar switches between them:
 
 - **`lh.brand-theme`** is for pages: text sizes in rem, and big titles in Literata.
 - **`lh.plain-theme`** is for the word card: text sizes in px, and everything in the computer's font.
+
+Nothing else differs. Both style every component, also those the word card may not use.
 
 ## When to use it
 
@@ -63,7 +65,7 @@ Without the ripple, a pressed chip, button toggle, tab, menu row or list row kee
 
 ## Stories
 
-The theme in a shadow root, as on the word card. The toolbar switches it, so pick Plain to see what the word card gets. The story **Plain In Shadow Root** is the same, but always plain. Go through it with the Tab key to see the focus ring.
+The theme in a shadow root, as on the word card. The toolbar switches it, so pick Plain to see the font and text sizes of the word card. The story **Plain In Shadow Root** is the same, but always plain. Go through it with the Tab key to see the focus ring.
 
 <Canvas of={ThemeStories.InShadowRoot} sourceState="none" />
 
@@ -80,7 +82,7 @@ A page can still change a few sizes inside Material's own styles that are in rem
 All in `src/styles/`:
 
 - **A colour role, or a colour of ours:** `variables/_color.scss`.
-- **A text style:** `variables/_typescale.scss`, in both lists.
+- **A text style:** `variables/_typescale.scss`, for both themes.
 - **The focus ring:** `variables/_focus.scss`, for Material's components and for links. On a selected button toggle, its colour is in `theme/material/components/_button-toggle.scss`.
 - **Corners:** `theme/material/_corners.scss`.
 - **Shadows:** `theme/material/_shadows.scss`.

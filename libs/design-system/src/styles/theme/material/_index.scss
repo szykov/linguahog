@@ -2,7 +2,7 @@
 @use 'theme';
 
 /// Everything that changes Angular Material: the theme first, then single components.
-@mixin styles($mode, $text-styles) {
+@mixin styles($text-styles) {
     @include theme.theme($text-styles);
-    @include components.styles($mode);
+    @include components.styles;
 }

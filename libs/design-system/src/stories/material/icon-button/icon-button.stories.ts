@@ -34,13 +34,12 @@ const disabled = {
 
 export const Disabled: Story = { render: () => disabled };
 
-const onWordCard = {
+const small = {
     template: `
         <div style="display: flex; gap: 12px">
-            <button matIconButton type="button" aria-label="Play stærk"><svg lucideVolume2></svg></button>
-            <button matIconButton type="button" aria-label="Save stærk"><svg lucideBookmark></svg></button>
+            <button matIconButton class="lh-icon-button--small" type="button" aria-label="Play stærk"><svg lucideVolume2></svg></button>
+            <button matIconButton class="lh-icon-button--small" type="button" aria-label="Save stærk"><svg lucideBookmark></svg></button>
         </div>`
 };
-const plainTheme = { theme: 'plain' };
 
-export const OnWordCard: Story = { globals: plainTheme, render: () => onWordCard };
+export const Small: Story = { render: () => small };

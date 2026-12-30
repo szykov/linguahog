@@ -1,0 +1,52 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as ListStories from './list.stories';
+
+<Meta of={ListStories} />
+
+# List
+
+A short list, with two lines at most in a row, and the divider between its rows.
+
+## When to use it
+
+- **Use it** for short lists, such as the settings.
+- **For rows with several columns,** use a table.
+
+## Stories
+
+Rows that open something are links in a `mat-nav-list`. The whole row is the link, not only the arrow. Give the list a name with `aria-label`.
+
+<Canvas of={ListStories.OneLine} />
+
+With a second line, for the value or a short explanation. A `mat-divider` stands between rows, not after the last one.
+
+<Canvas of={ListStories.TwoLines} />
+
+The row that is open now, with `activated`. It must be a link: Material marks a button only with a colour, which a screen reader doesn't tell.
+
+<Canvas of={ListStories.Selected} />
+
+Disabled. It must be a button, because a link can't be disabled.
+
+<Canvas of={ListStories.Disabled} />
+
+Rows that only show something stand in a `mat-list`. They have no arrow: it means that the row opens something.
+
+<Canvas of={ListStories.WithoutLinks} />
+
+Don't use `matSubheader`. The space around it is in rem, so on the word card it would follow the font size of the website. Use a heading above the list.
+
+## On the word card
+
+Yes. The divider is paler there, because it only stands inside white panels.
+
+## Which file to edit
+
+In `src/styles/theme/material/components/`: `_list.scss` for the rows, and `_divider.scss` for the line on the word card. `src/styles/theme/custom/_icon.scss` puts the icons in the middle of a row.
+
+## Links
+
+- [Material Design 3: lists](https://m3.material.io/components/lists/overview)
+- [Angular Material: list](https://material.angular.dev/components/list/overview)
+- [Angular Material: divider](https://material.angular.dev/components/divider/overview)

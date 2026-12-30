@@ -2,8 +2,10 @@
 @use 'button';
 @use 'button-toggle';
 @use 'card';
+@use 'divider';
 @use 'form-field';
 @use 'icon-button';
+@use 'list';
 @use 'option';
 @use 'select';
 
@@ -12,6 +14,12 @@
     @include button.styles;
     @include card.styles;
     @include icon-button.styles($mode);
+    @include list.styles;
+
+    // Pages need no change.
+    @if $mode == plain {
+        @include divider.styles;
+    }
 
     // Not for `plain`.
     @if $mode == brand {

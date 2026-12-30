@@ -1,0 +1,57 @@
+@use '@angular/material' as mat;
+@use '../../../primitives/corner';
+@use '../../../primitives/weight';
+
+// The fill is `secondary-container`, which is the same colour as `primary-container`.
+@mixin -selected {
+    @include mat.list-overrides(
+        (
+            list-item-label-text-color: var(--mat-sys-on-primary-container),
+            list-item-hover-label-text-color: var(--mat-sys-on-primary-container),
+            list-item-focus-label-text-color: var(--mat-sys-on-primary-container),
+            // The pale fill alone is too faint to show what is selected.
+            list-item-label-text-weight: weight.$semi-bold,
+            list-item-supporting-text-color: var(--mat-sys-on-primary-container),
+            list-item-leading-icon-color: var(--mat-sys-on-primary-container),
+            list-item-trailing-supporting-text-color: var(--mat-sys-on-primary-container)
+        )
+    );
+}
+
+// Material has disabled tokens only for the first line and the icon at the start.
+@mixin -disabled {
+    @include mat.list-overrides(
+        (
+            list-item-disabled-label-text-color: var(--lh-disabled-text),
+            list-item-disabled-label-text-opacity: 1,
+            list-item-disabled-leading-icon-color: var(--lh-disabled-text),
+            list-item-disabled-leading-icon-opacity: 1,
+            list-item-disabled-state-layer-color: transparent,
+            list-item-hover-state-layer-color: transparent,
+            list-item-supporting-text-color: var(--lh-disabled-text),
+            list-item-trailing-supporting-text-color: var(--lh-disabled-text)
+        )
+    );
+}
+
+/// The same in `plain` and `brand`.
+@mixin styles {
+    @include mat.list-overrides(
+        (
+            // The corners of every row of `mat-nav-list`, also of its hover wash and its focus ring.
+            active-indicator-shape: corner.$corner-8,
+            list-item-hover-state-layer-color: var(--mat-sys-primary),
+            // What stands at the end of a row: the arrow.
+            list-item-trailing-supporting-text-color: var(--mat-sys-primary)
+        )
+    );
+
+    // Material sets it on a link with `activated`.
+    [mat-list-item][aria-current='page'] {
+        @include -selected;
+    }
+
+    :is(mat-list-item, [mat-list-item])[aria-disabled='true'] {
+        @include -disabled;
+    }
+}

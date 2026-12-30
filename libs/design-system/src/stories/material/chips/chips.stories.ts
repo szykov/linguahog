@@ -19,9 +19,9 @@ type Story = StoryObj<MatChipListbox>;
 const oneChoice = {
     template: `
         <mat-chip-listbox aria-label="Word class" hideSingleSelectionIndicator>
-            <mat-chip-option selected (selectionChange)="$event.source.select()">Adjective</mat-chip-option>
-            <mat-chip-option (selectionChange)="$event.source.select()">Noun</mat-chip-option>
-            <mat-chip-option (selectionChange)="$event.source.select()">Verb</mat-chip-option>
+            <mat-chip-option selected (selectionChange)="$event.isUserInput && $event.source.select()">Adjective</mat-chip-option>
+            <mat-chip-option (selectionChange)="$event.isUserInput && $event.source.select()">Noun</mat-chip-option>
+            <mat-chip-option (selectionChange)="$event.isUserInput && $event.source.select()">Verb</mat-chip-option>
         </mat-chip-listbox>`
 };
 
@@ -50,7 +50,7 @@ export const Removable: Story = {
 const disabled = {
     template: `
         <mat-chip-listbox aria-label="Word class" hideSingleSelectionIndicator>
-            <mat-chip-option selected (selectionChange)="$event.source.select()">Adjective</mat-chip-option>
+            <mat-chip-option selected (selectionChange)="$event.isUserInput && $event.source.select()">Adjective</mat-chip-option>
             <mat-chip-option disabled>Adverb</mat-chip-option>
         </mat-chip-listbox>`
 };

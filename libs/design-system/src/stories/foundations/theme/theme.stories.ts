@@ -1,7 +1,6 @@
 import { Component, ViewEncapsulation } from '@angular/core';
 import { MatButton, MatIconButton } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
-import { MatCheckbox } from '@angular/material/checkbox';
 import { MatChipsModule } from '@angular/material/chips';
 
 import { LucideVolume2 } from '@lucide/angular';
@@ -11,7 +10,7 @@ import { moduleMetadata } from '@storybook/angular-vite';
 /** With `ShadowDom`, Angular puts the styles of Material's components into the shadow root too. */
 @Component({
     selector: 'lh-shadow-root-demo',
-    imports: [MatButton, MatCardModule, MatCheckbox, MatChipsModule, MatIconButton, LucideVolume2],
+    imports: [MatButton, MatCardModule, MatChipsModule, MatIconButton, LucideVolume2],
     template: `
         <mat-card>
             <mat-card-content>
@@ -22,7 +21,6 @@ import { moduleMetadata } from '@storybook/angular-vite';
                     <mat-chip-option selected>Adjective</mat-chip-option>
                     <mat-chip-option>Noun</mat-chip-option>
                 </mat-chip-listbox>
-                <mat-checkbox checked>Underline this word</mat-checkbox>
             </mat-card-content>
             <mat-card-actions class="row">
                 <button matButton="filled" type="button">Continue</button>

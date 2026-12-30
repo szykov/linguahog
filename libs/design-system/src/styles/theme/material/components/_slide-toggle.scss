@@ -19,7 +19,8 @@ $-kinds: (selected, unselected);
     }
 }
 
-// Material changes its colour in every state, and its size when pressed.
+// Material changes its colour in every state, and its size when pressed. Our design draws the states only for a toggle that is
+// on, so one that is off keeps Material's colours.
 @mixin -knob {
     @include mat.slide-toggle-overrides(
         (

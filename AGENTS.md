@@ -7,6 +7,7 @@ Browser extension (WXT, Manifest V3, Chrome first) that shows a word card on any
 - `apps/extension`: WXT. `background.ts` injects `card.content.ts` on a toolbar click.
 - `libs/card`: the word card, Angular and Material.
 - `libs/design-system`: our Angular Material theme, as Sass. Other projects `@use '@linguahog/design-system/styles' as lh;`, nothing deeper.
+- `libs/ui`: our own Angular components that more than one project uses. Its README has the rules.
 - `libs/core`: plain TypeScript. No Angular, no other project; ESLint enforces it.
 
 `libs/card`, `libs/design-system` and `apps/extension` have an `AGENTS.md` of their own. Read it before you change anything there.
@@ -20,9 +21,9 @@ Components of our own go in the project that uses them, or in `libs/ui` once two
 - `pnpm check`: format, lint, types, tests and build. Run it before you call work done.
 - `pnpm format`: Prettier. Run it last, after any `eslint --fix`. That fix can also add or remove dependencies in `package.json`, so check the diff.
 - `pnpm nx test card`: one task in one project. For one test file, add its name: `pnpm nx test card -- word-card.stories.ts`.
-- `pnpm storybook`: the design system. `pnpm storybook:card`: the card on its own.
+- `pnpm storybook`: the design system. `pnpm storybook:card`: the card on its own. `pnpm storybook:ui`: our own shared components.
 - `pnpm dev`: the extension in a browser. Rebuilds on `.ts` changes only; restart it after `.html` or `.scss` changes.
-- `pnpm exec playwright install chromium`: needed for the card and design system tests, once and again after each Playwright update.
+- `pnpm exec playwright install chromium`: needed for the tests of the card, the design system and `libs/ui`, once and again after each Playwright update.
 
 Fix the code rather than turn a lint rule off; if you must, say why in a comment.
 

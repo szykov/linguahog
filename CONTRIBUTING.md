@@ -14,6 +14,7 @@ pnpm exec playwright install chromium
 
 - `pnpm storybook` shows the design system. Start with its **Start here** page.
 - `pnpm storybook:card` shows the card on its own.
+- `pnpm storybook:ui` shows our own shared components.
 - `pnpm dev` opens a browser with the extension loaded.
 
 Before you open a pull request, run `pnpm format` and `pnpm check`.

@@ -1,0 +1,6 @@
+@if (heading()) {
+    <!-- The level is an input, and Angular can't choose a tag by input. -->
+    <div [attr.aria-level]="headingLevel()" class="message-box__heading" role="heading">{{ heading() }}</div>
+}
+<ng-content />
+<div class="message-box__actions"><ng-content select="[matButton]" /></div>

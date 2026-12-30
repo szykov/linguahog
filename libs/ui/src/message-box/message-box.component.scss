@@ -1,0 +1,30 @@
+@use '@linguahog/design-system/styles' as lh;
+
+:host {
+    display: block;
+    padding: lh.$spacing-12 lh.$spacing-16 lh.$spacing-16;
+    font: var(--mat-sys-body-large);
+    color: var(--mat-sys-on-surface);
+    letter-spacing: var(--mat-sys-body-large-tracking);
+    overflow-wrap: anywhere;
+    background: var(--mat-sys-surface);
+    border: 1px solid var(--lh-line);
+    border-radius: lh.$corner-12;
+}
+
+.message-box__heading {
+    font: var(--mat-sys-title-medium);
+    letter-spacing: var(--mat-sys-title-medium-tracking);
+}
+
+.message-box__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: lh.$spacing-8;
+    margin-top: lh.$spacing-12;
+
+    // Most limits have nothing to click.
+    &:empty {
+        display: none;
+    }
+}

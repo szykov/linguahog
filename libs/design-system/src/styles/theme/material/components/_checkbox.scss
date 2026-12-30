@@ -11,7 +11,6 @@
     );
 }
 
-/// Only for `brand`.
 @mixin styles {
     @include mat.checkbox-overrides(
         (

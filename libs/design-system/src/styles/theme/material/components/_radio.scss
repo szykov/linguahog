@@ -13,7 +13,6 @@
     );
 }
 
-/// Only for `brand`.
 @mixin styles {
     @include mat.radio-overrides(
         (

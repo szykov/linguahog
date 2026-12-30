@@ -51,7 +51,6 @@ $-kinds: (selected, unselected);
     );
 }
 
-/// Only for `brand`.
 @mixin styles {
     @include mat.slide-toggle-overrides(
         (

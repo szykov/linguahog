@@ -15,23 +15,20 @@
 @use 'slide-toggle';
 
 /// Includes the mixin `styles` of every file in this folder.
-@mixin styles($mode) {
+@mixin styles {
+    @include autocomplete.styles;
     @include button.styles;
+    @include button-toggle.styles;
     @include card.styles;
+    @include checkbox.styles;
     @include chips.styles;
     @include divider.styles;
     @include expansion.styles;
-    @include icon-button.styles($mode);
+    @include form-field.styles;
+    @include icon-button.styles;
     @include list.styles;
-
-    @if $mode == brand {
-        @include autocomplete.styles;
-        @include button-toggle.styles;
-        @include checkbox.styles;
-        @include form-field.styles;
-        @include option.styles;
-        @include radio.styles;
-        @include select.styles;
-        @include slide-toggle.styles;
-    }
+    @include option.styles;
+    @include radio.styles;
+    @include select.styles;
+    @include slide-toggle.styles;
 }

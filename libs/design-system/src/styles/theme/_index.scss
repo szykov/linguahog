@@ -7,10 +7,10 @@
 @use 'material';
 
 /// What both themes share.
-@mixin -theme($mode, $text-styles) {
+@mixin -theme($text-styles) {
     color-scheme: light dark;
 
-    @include material.styles($mode, $text-styles);
+    @include material.styles($text-styles);
     @include color.tokens;
     @include text.styles;
     @include link.styles;
@@ -19,11 +19,11 @@
 
 /// For a shadow root on any page: sizes in px and the computer's font. Works on `:host`.
 @mixin plain-theme {
-    @include -theme(plain, typescale.$plain-text-styles);
+    @include -theme(typescale.$plain-text-styles);
 }
 
 /// For pages: text sizes in rem, and big titles in Literata. Include it on `html`, so that menus and dialogs get it too.
 @mixin brand-theme {
     @include literata.literata;
-    @include -theme(brand, typescale.$brand-text-styles);
+    @include -theme(typescale.$brand-text-styles);
 }

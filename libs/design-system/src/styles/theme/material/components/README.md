@@ -2,7 +2,7 @@
 
 One file for each Material component that our design changes, named after it: `_button.scss`, `_form-field.scss`. If a component looks right with the theme alone, it gets no file.
 
-`_index.scss` includes the mixin of every file here, and both themes include that. Components the word card may not use are only in `brand-theme`.
+`_index.scss` includes the mixin of every file here, and both themes include that. No file here knows which theme it is in.
 
 ## What a file looks like
 
@@ -38,7 +38,7 @@ One small mixin per variant, then `styles`, which sets the defaults and holds th
 }
 ```
 
-`styles` takes `$mode`, `plain` or `brand`, only when the word card and pages differ. `_icon-button.scss` has it, for its sizes.
+If a component needs a second look, give it a class, such as `lh-icon-button--small`, or style it by where it stands, such as inside a `mat-card` in `_divider.scss`. Never by theme.
 
 ## Rules
 
@@ -51,6 +51,6 @@ One small mixin per variant, then `styles`, which sets the defaults and holds th
 
 1. Look at it in Storybook with the theme alone. Often that is enough.
 2. Find the names of its tokens on the Styling tab of its page in the Angular Material docs.
-3. Look for sizes in rem in Material's own styles. In the plain theme they must not follow the font size of the website.
-4. Add the file here and include it in `_index.scss`. If the word card may not use the component, include it only for `brand`.
+3. Look for sizes in rem in Material's own styles. On the word card they would follow the font size of the website.
+4. Add the file here and include it in `_index.scss`, also if the word card may not use the component.
 5. Show each class in its story in `src/stories/material/`.

@@ -1,0 +1,27 @@
+@use '@angular/material' as mat;
+
+@mixin -disabled {
+    @include mat.checkbox-overrides(
+        (
+            disabled-label-color: var(--lh-disabled-text),
+            disabled-selected-icon-color: var(--lh-disabled-text),
+            disabled-selected-checkmark-color: var(--mat-sys-surface-container),
+            disabled-unselected-icon-color: var(--lh-disabled-text)
+        )
+    );
+}
+
+/// Only for `brand`.
+@mixin styles {
+    @include mat.checkbox-overrides(
+        (
+            label-text-size: var(--mat-sys-body-large-size),
+            label-text-line-height: var(--mat-sys-body-large-line-height),
+            label-text-tracking: var(--mat-sys-body-large-tracking),
+            // Material's wash is ink in these two states and green in the others.
+            unselected-hover-state-layer-color: var(--mat-sys-primary),
+            selected-pressed-state-layer-color: var(--mat-sys-primary)
+        )
+    );
+    @include -disabled;
+}

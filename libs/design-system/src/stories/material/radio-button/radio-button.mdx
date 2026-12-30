@@ -1,0 +1,41 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as RadioButtonStories from './radio-button.stories';
+
+<Meta of={RadioButtonStories} />
+
+# Radio button
+
+One choice from a short list that stays in view.
+
+## When to use it
+
+- **Use it** for a setting that is kept, with 2 to 4 choices.
+- **For 5 or more choices,** use Select.
+- **To turn one thing on,** use a slide toggle.
+- **To switch what a page shows,** use a button toggle.
+
+## Stories
+
+The group needs an `aria-label` that says what the choice is about.
+
+<Canvas of={RadioButtonStories.Default} />
+
+Disabled, the whole group.
+
+<Canvas of={RadioButtonStories.Disabled} />
+
+Its hover is fainter than elsewhere, and nothing more shows when it is pressed. Material has no token for either, and we accept that.
+
+## On the word card
+
+No. The plain theme leaves it out.
+
+## Which file to edit
+
+`src/styles/theme/material/components/_radio.scss`.
+
+## Links
+
+- [Material Design 3: radio button](https://m3.material.io/components/radio-button/overview)
+- [Angular Material: radio button](https://material.angular.dev/components/radio/overview)

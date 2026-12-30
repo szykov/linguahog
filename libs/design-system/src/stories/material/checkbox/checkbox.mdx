@@ -1,0 +1,42 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as CheckboxStories from './checkbox.stories';
+
+<Meta of={CheckboxStories} />
+
+# Checkbox
+
+Several choices that are saved together.
+
+## When to use it
+
+- **Use it** in a form, where it is saved with the rest, and to select rows.
+- **For a setting that works at once,** use a slide toggle.
+- **For one choice out of a few,** use radio buttons.
+
+## Stories
+
+Several that belong together need a group with a name: `role="group"` and an `aria-label`. One without text beside it, such as in a row, needs an `aria-label` of its own.
+
+<Canvas of={CheckboxStories.Default} />
+
+`indeterminate`: a line instead of the tick, when some but not all are chosen.
+
+<Canvas of={CheckboxStories.Indeterminate} />
+
+Disabled.
+
+<Canvas of={CheckboxStories.Disabled} />
+
+## On the word card
+
+No. The plain theme leaves it out.
+
+## Which file to edit
+
+`src/styles/theme/material/components/_checkbox.scss`.
+
+## Links
+
+- [Material Design 3: checkbox](https://m3.material.io/components/checkbox/overview)
+- [Angular Material: checkbox](https://material.angular.dev/components/checkbox/overview)

@@ -13,6 +13,7 @@
     },
     "dependencies": {
         "@angular/core": "catalog:",
+        "@angular/material": "catalog:",
         "@linguahog/design-system": "workspace:*"
     },
     "devDependencies": {
@@ -26,7 +27,6 @@
         "@angular/compiler": "catalog:",
         "@angular/compiler-cli": "catalog:",
         "@angular/forms": "catalog:",
-        "@angular/material": "catalog:",
         "@angular/platform-browser": "catalog:",
         "@lucide/angular": "catalog:",
         "@storybook/addon-a11y": "catalog:",

@@ -510,6 +510,9 @@ importers:
       '@angular/core':
         specifier: 'catalog:'
         version: 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)
+      '@angular/material':
+        specifier: 'catalog:'
+        version: 22.3.4(74adc102f89988593fa415996fbb02b8)
       '@linguahog/design-system':
         specifier: workspace:*
         version: link:../design-system
@@ -544,9 +547,6 @@ importers:
       '@angular/forms':
         specifier: 'catalog:'
         version: 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2)
-      '@angular/material':
-        specifier: 'catalog:'
-        version: 22.3.4(74adc102f89988593fa415996fbb02b8)
       '@angular/platform-browser':
         specifier: 'catalog:'
         version: 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))

@@ -4,12 +4,6 @@ import { Component } from '@angular/core';
 @Component({
     selector: '[lhMessageBoxHeading]',
     template: '<ng-content />',
-    styles: `
-        :host {
-            margin: 0;
-            font: var(--mat-sys-title-medium);
-            letter-spacing: var(--mat-sys-title-medium-tracking);
-        }
-    `
+    styleUrl: './message-box-heading.component.scss'
 })
 export class MessageBoxHeadingComponent {}

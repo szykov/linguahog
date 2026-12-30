@@ -1,15 +1,19 @@
+@use '@angular/material' as mat;
 @use '@linguahog/design-system/styles' as lh;
 
 :host {
     display: block;
-    padding: lh.$spacing-12 lh.$spacing-16 lh.$spacing-16;
-    font: var(--mat-sys-body-large);
-    color: var(--mat-sys-on-surface);
-    letter-spacing: var(--mat-sys-body-large-tracking);
-    overflow-wrap: anywhere;
-    background: var(--mat-sys-surface);
-    border: 1px solid var(--lh-line);
-    border-radius: lh.$corner-12;
+
+    // A line that is easy to see. The normal one of the card is only decoration.
+    @include mat.card-overrides(
+        (
+            outlined-outline-color: var(--lh-line)
+        )
+    );
+}
+
+.message-box__content {
+    @include lh.text(body-large);
 }
 
 .message-box__actions {

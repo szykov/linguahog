@@ -1,0 +1,7 @@
+@use '@linguahog/design-system/styles' as lh;
+
+:host {
+    margin: 0;
+
+    @include lh.text(title-medium);
+}

@@ -11,5 +11,5 @@ It runs on other people's pages.
 ## Tests
 
 - Stories in `*.stories.ts`, run in Chromium by Vitest. Put assertions in `play`. Every story is also checked for accessibility; a violation fails the test.
-- When the card gets a new Material component, add it to `AllPartsComponent` in `all-parts.component.ts`: the leak tests use it.
+- When the card gets a new Material component, add it to `AllPartsComponent` in `word-card.stories.ts`: the two leak tests use it.
 - No test covers the built extension. After changing `mount-word-card.ts`, load the build in Chrome and click, or say in the PR that nobody did.

@@ -30,8 +30,9 @@
     width: 42px;
 }
 
-// `light-dark()` gives only colours, so a mask hides one of the two drawings. A media query would ask the computer, not
-// `color-scheme`. Without `no-clip`, the mask would cut the lines at the edge.
+// Awake and asleep lie on top of each other, and a mask hides one: #000 shows the drawing, transparent hides it.
+// `display: none` can't do this, because CSS has no way to ask for `color-scheme`, only for the computer's setting.
+// A mask must be an image, so each is a gradient of one colour. `no-clip` keeps the lines at the edge whole.
 .hedgehog__only-light {
     mask: linear-gradient(light-dark(#000, transparent) 0 0) no-clip;
 }

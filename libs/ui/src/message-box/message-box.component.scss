@@ -8,7 +8,7 @@
     margin-top: lh.$spacing-24;
 }
 
-// His body stops at the border, and his paws reach 3 px into the box.
+// He holds on to the top edge. The lowest 4 px of his drawing hold only the paws, and they lie over the box.
 .message-box__hedgehog {
     position: absolute;
     right: lh.$spacing-24;

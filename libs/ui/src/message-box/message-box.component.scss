@@ -5,6 +5,9 @@
 }
 
 .message-box__content {
+    // Danish has very long words. `break-word` would not help in a flex row.
+    overflow-wrap: anywhere;
+
     @include lh.text(body-large);
 }
 

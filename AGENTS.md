@@ -43,7 +43,7 @@ Fix the code rather than turn a lint rule off; if you must, say why in a comment
 
 [REVIEW.md](REVIEW.md) says which rules a review uses. Don't review from that file alone: start one of the two skills below. If they are missing, tell the user to install the plugins as [CONTRIBUTING.md](CONTRIBUTING.md) says.
 
-1. Before you open a PR, run `pnpm check`, then `/code-standards:branch-review`. Skip the review when only Markdown or MDX changed. Configuration is not an exception: it holds the extension's permissions, CI and the supply-chain settings.
+1. Before you open a PR, run `pnpm check`, then `/code-standards:branch-review`. Skip the review when only Markdown, MDX or `skills-lock.json` changed. Other configuration is not an exception: it holds the extension's permissions, CI and the supply-chain settings.
 2. Check each finding yourself, fix the real ones and run `pnpm check` again. Commit, then do the same with one [CodeRabbit review](#coderabbit-review). One round of each is enough.
 3. In the PR, list the findings you didn't fix, and why. If one should be fixed later, create a Linear issue without asking first, and link it: a promise in the PR gets lost.
 4. Tell the user what you fixed, and what the report says under "Needs your call" and "Now outdated".

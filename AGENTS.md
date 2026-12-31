@@ -12,7 +12,7 @@ Browser extension (WXT, Manifest V3, Chrome first) that shows a word card on any
 
 `libs/card`, `libs/design-system` and `apps/extension` have an `AGENTS.md` of their own. Read it before you change anything there.
 
-The card runs on other people's pages, inside a shadow root. Code that it uses, from any project, must not leak styles into the page, load anything from a server or size anything in rem.
+The card runs on other people's pages, inside a shadow root. Code that it uses, from any project, must not leak styles into the page, load anything from a server, size anything in rem or open a Material overlay (menu, dialog, select, tooltip). ESLint blocks overlays only in `libs/card`.
 
 Components of our own go in the project that uses them, or in `libs/ui` once two do.
 

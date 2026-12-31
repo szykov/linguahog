@@ -125,7 +125,12 @@ const peeking = {
 };
 
 /** The message box draws him itself. */
-export const Peeking: Story = { render: () => peeking };
+export const Peeking: Story = {
+    render: () => peeking,
+    play: async ({ canvas }) => {
+        await expect(canvas.getByRole('status').querySelector('.hedgehog--peeking')).toBeVisible();
+    }
+};
 
 const shadowRoot = { template: `<lh-hedgehog-shadow-root-demo />` };
 

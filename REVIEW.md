@@ -28,6 +28,12 @@ Do not report a difference that the design system has already accepted.
 - **Rule:** drop it. Material has no setting for the first, and the second is on purpose: a story can be read and copied without looking at others.
 - **Exceptions:** the change makes the difference bigger, or brings it to a component the list doesn't name. Any other problem with a listed component, such as a missing accessible name, is still a finding.
 
+### repo/fixed-values-in-capitals
+
+- **Look for:** a fixed value at the top of a `.ts` file, such as a number, a text or a list, in camelCase.
+- **Rule:** write it in UPPER_CASE: `FULL_LOAD`, not `fullLoad`.
+- **Exceptions:** functions, Angular providers and other configuration objects, and everything in `*.stories.ts`.
+
 ## Limits
 
 - Do not run lint, tests or builds: CI runs `pnpm check`.

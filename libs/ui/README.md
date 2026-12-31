@@ -1,8 +1,6 @@
 # UI
 
-Our own Angular components that more than one project uses, such as a message box shown on the word card and on pages.
-
-Empty for now. The first shared component adds the `package.json` and the rest of the setup. Until then, pnpm and Nx don't see this folder.
+Our own Angular components that more than one project uses, such as the message box, for the word card and for pages. Run `pnpm storybook:ui` to see them.
 
 ## Does it go here?
 
@@ -38,7 +36,7 @@ message-box/
 
 - **It must work in the word card,** if the card uses it: inside a shadow root, sizes in px, nothing loaded from a server, and no Material overlays such as menus or tooltips.
 - **Colours and sizes come from the design system,** such as `var(--mat-sys-primary)` and `lh.$spacing-16`.
-- **Text is an input,** so it can be translated.
+- **Text comes from outside,** so it can be translated: as content, or as an input when nobody sees it, such as an `aria-label`.
 - **Test the behaviour** with `play` in the stories: this is our code, unlike Material's.
 
 ## Dependencies

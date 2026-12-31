@@ -1,0 +1,24 @@
+@use '@linguahog/design-system/styles' as lh;
+
+:host {
+    display: block;
+}
+
+.message-box__content {
+    // Danish has very long words. `break-word` would not help in a flex row.
+    overflow-wrap: anywhere;
+
+    @include lh.text(body-large);
+}
+
+.message-box__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: lh.$spacing-8;
+    margin-top: lh.$spacing-12;
+
+    // Most limits have nothing to click.
+    &:empty {
+        display: none;
+    }
+}

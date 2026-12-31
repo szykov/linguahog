@@ -5,9 +5,6 @@
     all: initial;
     display: block;
 
-    // `all: initial` also resets the colour of text, and Material's card doesn't set one.
-    color: var(--mat-sys-on-surface);
-
     // `all` leaves this one out, so a page in Arabic or Hebrew would turn the card around.
     direction: ltr;
 

@@ -18,10 +18,10 @@ Add `"@linguahog/design-system": "workspace:*"` to the dependencies of the proje
 
 - **Theme:** `@include lh.brand-theme;` on `html` for pages, `@include lh.plain-theme;` on `:host` for the word card. Foundations/Theme has the details, and how to turn the ripple off.
 - **Material components:** import them from `@angular/material`. There are no wrappers.
-- **Our own components:** one that several projects use goes in `libs/ui`, any other in the project that uses it. `libs/ui` is still empty.
+- **Our own components:** one that several projects use goes in `libs/ui`, any other in the project that uses it. `pnpm storybook:ui` shows those in `libs/ui`.
 - **Icons:** from [Lucide](https://lucide.dev), with `@lucide/angular`. Foundations shows which ones we use, and for what.
 - **Colours:** Foundations shows each name and value.
-- **Text:** a class such as `lh-text--body-large`, or `font: var(--mat-sys-body-large)` in a stylesheet. Foundations shows each style and when to use it. `h1` to `h6` have a style of their own.
+- **Text:** a class such as `lh-text--body-large`, or `@include lh.text(body-large);` in a stylesheet. Foundations shows each style and when to use it. `h1` to `h6` have a style of their own.
 - **Links in text:** the class `lh-link`.
 - **Spacing, corners, shadows and motion:** Sass variables, such as `lh.$spacing-16`. The files in `src/styles/primitives/` and `src/styles/variables/` say what each one is for.
 

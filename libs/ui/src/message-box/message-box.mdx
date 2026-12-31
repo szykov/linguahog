@@ -1,0 +1,66 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as MessageBoxStories from './message-box.stories';
+
+<Meta of={MessageBoxStories} />
+
+# Message box
+
+What LinguaHog itself has to say, on the word card or on a page. It speaks as the hedgehog, so nobody takes it for dictionary data.
+
+## When to use it
+
+- **Something went wrong,** or there is nothing to show: in place of what is missing.
+- **A limit is reached.**
+- **Signing in would help** with what people just did, such as saving a word.
+
+## When not to use it
+
+- **Something can't be undone,** such as deleting: use a dialog.
+- **Something is done and can be undone:** use a snack bar.
+- **A field is filled in wrong:** say it under the field.
+- **People choose "Sign in":** no message and no dialog. They go straight to the sign-in page.
+
+## Stories
+
+An error. The heading says what happened, and the text what to do.
+
+<Canvas of={MessageBoxStories.Error} />
+
+An invitation always has "Not now", which closes it.
+
+<Canvas of={MessageBoxStories.Invitation} />
+
+Without buttons, for a limit that only time lifts. A short message needs no heading.
+
+<Canvas of={MessageBoxStories.WithoutActions} />
+
+## How to use it
+
+- **The heading** is optional: an `h2` to `h6` before the text, one level below the heading above the box. An `h2` looks right as it is. Give any other level the class `lh-text--title-medium`, such as an `h3` on the word card.
+- **In a component inside the word card,** the class doesn't work. Use `margin: 0` and `@include lh.text(title-medium);` in its styles.
+- **The text** goes inside.
+- **Buttons:** inside too, at most two. Everything with `matButton` lands in the row under the text, links as well. First the outlined one, whose text says exactly what it does, then "Not now" as a text button.
+- **In an `@if` or `@for`,** each button needs a block of its own. Angular puts a block with several elements into the text.
+- **The words:** one light line, then the plain facts. Never a joke about the person or their mistake.
+
+The box has no shadow and no space around it. It never floats: it stands inside the word card or on a page.
+
+## Keyboard and screen readers
+
+- **It is a `status` and never takes the focus.** People stay where they are.
+- **Closing it is up to whoever shows it.** Give the focus back to the button that opened the box. If that is gone, to what the box stood on, such as the word card.
+- **A screen reader may stay silent** when the box arrives together with its text, because many only announce a change in a `status` that is already there. We haven't tested this with a real one yet.
+
+## On the word card
+
+Yes, it may be used there.
+
+## Which file to edit
+
+`libs/ui/src/message-box/message-box.component.scss`. The heading and the colour of the border come from the theme, and the background, corners and padding from Material's outlined card.
+
+## Links
+
+- [WAI-ARIA: status](https://www.w3.org/TR/wai-aria-1.2/#status)
+- [MDN: live regions](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions)

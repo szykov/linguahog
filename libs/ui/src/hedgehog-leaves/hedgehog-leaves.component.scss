@@ -1,0 +1,33 @@
+.hedgehog-leaves {
+    display: block;
+    width: 100%;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+// Sets each leaf apart from what is behind it. The colour of the ground he stands on.
+.hedgehog-leaves__edge {
+    fill: var(--mat-sys-surface);
+    stroke: var(--mat-sys-surface);
+}
+
+.hedgehog-leaves__blade {
+    stroke: var(--lh-leaf-line);
+}
+
+.hedgehog-leaves__blade--pale {
+    fill: var(--lh-leaf-pale);
+}
+
+.hedgehog-leaves__blade--middle {
+    fill: var(--lh-leaf-middle);
+}
+
+.hedgehog-leaves__blade--dark {
+    fill: var(--lh-leaf-dark);
+}
+
+.hedgehog-leaves__veins {
+    fill: none;
+    stroke: var(--lh-leaf-line);
+}

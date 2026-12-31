@@ -1,0 +1,42 @@
+:host {
+    display: block;
+    width: fit-content;
+}
+
+.hedgehog,
+.hedgehog__drawing {
+    display: grid;
+}
+
+// Awake and asleep are in the same place, and so are the leaves and the drawing under them.
+.hedgehog__drawing,
+.hedgehog__layer {
+    grid-area: 1 / 1;
+}
+
+.hedgehog--small {
+    width: 38px;
+}
+
+.hedgehog--large {
+    width: 120px;
+
+    @media (width >= 600px) {
+        width: 180px;
+    }
+}
+
+.hedgehog--peeking {
+    width: 42px;
+}
+
+// Awake and asleep lie on top of each other, and a mask hides one: #000 shows the drawing, transparent hides it.
+// `display: none` can't do this, because CSS has no way to ask for `color-scheme`, only for the computer's setting.
+// A mask must be an image, so each is a gradient of one colour. `no-clip` keeps the lines at the edge whole.
+.hedgehog__only-light {
+    mask: linear-gradient(light-dark(#000, transparent) 0 0) no-clip;
+}
+
+.hedgehog__only-dark {
+    mask: linear-gradient(light-dark(transparent, #000) 0 0) no-clip;
+}

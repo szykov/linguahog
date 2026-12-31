@@ -30,7 +30,9 @@ message-box/
 └── message-box.mdx             when and how to use it
 ```
 
-`src/index.ts` exports what other projects may use. They import nothing deeper.
+`src/index.ts` exports what other projects may use. They import nothing deeper. A folder that it doesn't export is private, such as `hedgehog-leaves/`, and needs no stories or docs page of its own.
+
+A drawing is an `.svg` file, which its component uses as the template, such as in `hedgehog-peeking/`. Keep Angular out of that file.
 
 ## Rules
 

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="hedgehog-drawing" viewBox="304 1 38 20">
+    <g transform="translate(326 20) scale(0.74)">
+        <path class="hedgehog-drawing__spines hedgehog-drawing__outline" d="M-10.9 -8.8L-13.3 -11.9L-9.4 -11.9L-11.0 -15.8L-6.6 -14.5L-5.7 -17.9L-2.7 -16.3L-0.4 -20.0L1.8 -17.1L5.7 -19.4L6.5 -16.8L11.7 -18.7L10.8 -15.5L15.9 -15.6L14.2 -13.3L20.0 -12.5L16.3 -10.4L20.4 -8.4L17.0 -7.3L20.8 -4.2L16.1 -4.1L17.4 -0.7L13.7 -1.3L11 0H-9z" stroke-width="1.35" />
+        <path class="hedgehog-drawing__face hedgehog-drawing__outline" d="M-9.500-10.500C-14-9.500-17-5.500-22.500-2.600Q-23.800-1.300-21.900-.500C-17 .300-12 .200-7 0C-4.500-3-5-8-9.500-10.500z" stroke-width="1.35" />
+        <circle
+            class="hedgehog-drawing__features hedgehog-drawing__nose-edge"
+            cx="-22.800"
+            cy="-1.900"
+            r="1.300"
+            stroke-width="0.81" />
+        <path class="hedgehog-drawing__line" d="M-16.600-4.500q2.300 2.100 4.800.100" stroke-width="1.89" />
+        <path
+            class="hedgehog-drawing__snore"
+            d="M-2.0 -2.0H2.0L-2.0 2.0H2.0"
+            stroke-width="1.69"
+            transform="translate(-26 -9) rotate(-6)" />
+        <path
+            class="hedgehog-drawing__snore"
+            d="M-2.8 -2.8H2.8L-2.8 2.8H2.8"
+            stroke-width="1.69"
+            transform="translate(-23 -17.5) rotate(4)" />
+        <path class="hedgehog-drawing__line" d="M-10.300-7.400q2.500-.300 2.700 2.300" stroke-width="1.35" />
+    </g>
+</svg>

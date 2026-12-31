@@ -1,7 +1,18 @@
 @use '@linguahog/design-system/styles' as lh;
 
 :host {
+    position: relative;
     display: block;
+
+    // Room for the hedgehog, who stands on the top edge.
+    margin-top: lh.$spacing-24;
+}
+
+// He holds on to the top edge. The lowest 4 px of his drawing hold only the paws, and they lie over the box.
+.message-box__hedgehog {
+    position: absolute;
+    right: lh.$spacing-24;
+    bottom: calc(100% - 4px);
 }
 
 .message-box__content {

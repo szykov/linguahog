@@ -1,0 +1,78 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as HedgehogStories from './hedgehog.stories';
+
+<Meta of={HedgehogStories} />
+
+# Hedgehog
+
+He carries the saved words of the people who use LinguaHog: one leaf for every ten. He is awake in light and asleep in dark.
+
+## When to use it
+
+- **`small`:** on the ground of the word card. He is too small for leaves there.
+- **`large`:** in the landscape of a page, with his leaves.
+- **`peeking`:** on the top edge of every dialog and message box, also for errors and deleting. The message box has him already.
+
+## When not to use it
+
+- **To count anything but saved words.**
+- **Twice in one landscape.** A dialog or message box on top still has its own.
+- **In the logo.**
+
+## Stories
+
+Small, for the word card.
+
+<Canvas of={HedgehogStories.Small} />
+
+With `awake`, he is awake in dark too. Use it on the word card while a message is open. The first one here doesn't have it.
+
+<Canvas of={HedgehogStories.Awake} />
+
+Large, without leaves: fewer than ten words, or signed out.
+
+<Canvas of={HedgehogStories.NoLeaves} />
+
+The first leaf comes with the tenth word.
+
+<Canvas of={HedgehogStories.OneLeaf} />
+
+<Canvas of={HedgehogStories.SixLeaves} />
+
+Ten leaves are a full load.
+
+<Canvas of={HedgehogStories.TenLeaves} />
+
+Peeking, on a message box. He is awake in light and in dark.
+
+<Canvas of={HedgehogStories.Peeking} />
+
+## How to use it
+
+- **`leaves`** is the number of leaves, not of words: 64 words are 6 leaves. Below 0 he carries none, and above 10 he carries ten.
+- **Say the number in words next to him,** such as "64 of 100".
+- **Put the large one on `surface`.** The edge around each leaf has that colour.
+- **Size:** each pose has its own. The large one is 180 px wide, and 120 px in windows under 600 px.
+- **Light or dark** comes from `color-scheme`. There is no input for it.
+- **Peeking on something new:** place him 24 px from the right, with his lower 3 px inside the border. His body then ends where the border begins, and only his paws reach over it. Leave room for him above.
+
+## Screen readers
+
+They don't notice him. What he shows must also be there in words.
+
+## On the word card
+
+Yes, `small`, and `peeking` on its message boxes.
+
+## Which file to edit
+
+Each drawing is an `.svg` file, copied from the design, in the folder of its own component:
+
+- `hedgehog-small-awake/` and `hedgehog-small-asleep/`
+- `hedgehog-large-awake/` and `hedgehog-large-asleep/`
+- `hedgehog-peeking/`
+
+The leaves have no `.svg` file, because their number changes: `hedgehog-leaves/` has one leaf in its `.html` and the place of each in its `.ts`.
+
+All these folders are in `libs/ui/src/`. `hedgehog/hedgehog.component.html` decides which drawings to show. The colours are in `hedgehog/hedgehog-drawing.scss` and never in an `.svg` file: the word card renames our variables, and that only works in stylesheets.

@@ -1,0 +1,31 @@
+<!-- `@default never` can't check a signal, only a variable. -->
+@let current = pose();
+
+@switch (current) {
+    @case ('small') {
+        <div class="hedgehog hedgehog--small">
+            <lh-hedgehog-small-awake [class.hedgehog__only-light]="!awake()" class="hedgehog__drawing" />
+            @if (!awake()) {
+                <lh-hedgehog-small-asleep class="hedgehog__drawing hedgehog__only-dark" />
+            }
+        </div>
+    }
+    @case ('large') {
+        <div class="hedgehog hedgehog--large">
+            <div [class.hedgehog__only-light]="!awake()" class="hedgehog__drawing">
+                <lh-hedgehog-large-awake class="hedgehog__layer" />
+                <lh-hedgehog-leaves [count]="leaves()" class="hedgehog__layer" />
+            </div>
+            @if (!awake()) {
+                <div class="hedgehog__drawing hedgehog__only-dark">
+                    <lh-hedgehog-large-asleep class="hedgehog__layer" />
+                    <lh-hedgehog-leaves [asleep]="true" [count]="leaves()" class="hedgehog__layer" />
+                </div>
+            }
+        </div>
+    }
+    @case ('peeking') {
+        <lh-hedgehog-peeking class="hedgehog hedgehog--peeking" />
+    }
+    @default never;
+}

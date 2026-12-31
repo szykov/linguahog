@@ -1,0 +1,23 @@
+<svg aria-hidden="true" class="hedgehog-leaves" viewBox="16 40 236 146">
+    <g [attr.transform]="back()">
+        @for (leaf of leaves(); track leaf.place) {
+            <g [attr.transform]="leaf.place">
+                <path
+                    class="hedgehog-leaves__edge"
+                    d="M0 7.500V5.500C-3.600 5.600-5.600 2.200-4.600-1.200C-4-3.600-1.800-5.200 0-7.500C1.800-5.200 4-3.600 4.600-1.200C5.600 2.200 3.600 5.600 0 5.500"
+                    stroke-width="1.44" />
+                <path
+                    [class.hedgehog-leaves__blade--dark]="leaf.tone === 'dark'"
+                    [class.hedgehog-leaves__blade--middle]="leaf.tone === 'middle'"
+                    [class.hedgehog-leaves__blade--pale]="leaf.tone === 'pale'"
+                    class="hedgehog-leaves__blade"
+                    d="M0 7.500V5.500C-3.600 5.600-5.600 2.200-4.600-1.200C-4-3.600-1.800-5.200 0-7.500C1.800-5.200 4-3.600 4.600-1.200C5.600 2.200 3.600 5.600 0 5.500"
+                    stroke-width="0.46" />
+                <path
+                    class="hedgehog-leaves__veins"
+                    d="M0 5.500V-4.500M0 2.600L2.700.300M0 2.600L-2.700.300M0-.600L2.200-2.600M0-.600L-2.200-2.600"
+                    stroke-width="0.36" />
+            </g>
+        }
+    </g>
+</svg>

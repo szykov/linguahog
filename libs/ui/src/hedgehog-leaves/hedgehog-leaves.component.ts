@@ -6,7 +6,7 @@ type Leaf = {
 };
 
 /** The full load, in the order the leaves are added. */
-const fullLoad: Leaf[] = [
+const FULL_LOAD: Leaf[] = [
     { tone: 'middle', place: 'translate(6.5 -16.5) rotate(72) scale(.74)' },
     { tone: 'pale', place: 'translate(12.5 -11.5) rotate(112) scale(.74)' },
     { tone: 'dark', place: 'translate(0.5 -12.5) rotate(48) scale(.74)' },
@@ -20,11 +20,11 @@ const fullLoad: Leaf[] = [
 ];
 
 /** He can't carry fewer than none or more than the full load. */
-const toPossibleCount = (count: number): number => Math.min(Math.max(count, 0), fullLoad.length);
+const toPossibleCount = (count: number): number => Math.min(Math.max(count, 0), FULL_LOAD.length);
 
 // Where his back is in `hedgehog-large-awake.component.svg` and `hedgehog-large-asleep.component.svg`.
-const awakeBack = 'translate(134 157) scale(4)';
-const asleepBack = 'translate(134 160.5) scale(4) translate(1 1.3) scale(.86)';
+const AWAKE_BACK = 'translate(134 157) scale(4)';
+const ASLEEP_BACK = 'translate(134 160.5) scale(4) translate(1 1.3) scale(.86)';
 
 /** The leaves on the back of the large hedgehog, to lay over his drawing. Only `lh-hedgehog` uses this. */
 @Component({
@@ -38,7 +38,7 @@ export class HedgehogLeavesComponent {
     /** His back is lower when he sleeps. */
     public readonly asleep = input(false);
 
-    protected readonly leaves = computed(() => fullLoad.slice(0, this.count()));
+    protected readonly leaves = computed(() => FULL_LOAD.slice(0, this.count()));
 
-    protected readonly back = computed(() => (this.asleep() ? asleepBack : awakeBack));
+    protected readonly back = computed(() => (this.asleep() ? ASLEEP_BACK : AWAKE_BACK));
 }

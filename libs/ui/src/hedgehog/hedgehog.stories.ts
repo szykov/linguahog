@@ -31,12 +31,12 @@ type Story = StoryObj<HedgehogComponent>;
 
 type Drawing = 'asleep' | 'awake';
 
-const transparent = 'rgba(0, 0, 0, 0)';
+const TRANSPARENT = 'rgba(0, 0, 0, 0)';
 
 /** The drawings of one hedgehog that people can see. One is always in the markup but masked. */
 const visibleDrawings = (hedgehog: Element | null | undefined): Drawing[] => {
     const drawings = Array.from(hedgehog?.querySelectorAll('.hedgehog__drawing') ?? []);
-    const visible = drawings.filter((drawing) => !getComputedStyle(drawing).maskImage.includes(transparent));
+    const visible = drawings.filter((drawing) => !getComputedStyle(drawing).maskImage.includes(TRANSPARENT));
 
     return visible.map((drawing) => (drawing.matches('.hedgehog__only-dark') ? 'asleep' : 'awake'));
 };

@@ -2,7 +2,7 @@ import { Component, input } from '@angular/core';
 
 import { HedgehogLargeAsleepComponent } from '../hedgehog-large-asleep/hedgehog-large-asleep.component';
 import { HedgehogLargeAwakeComponent } from '../hedgehog-large-awake/hedgehog-large-awake.component';
-import { HedgehogLeavesComponent } from '../hedgehog-leaves/hedgehog-leaves.component';
+import { HedgehogLeavesComponent, toPossibleCount } from '../hedgehog-leaves/hedgehog-leaves.component';
 import { HedgehogPeekingComponent } from '../hedgehog-peeking/hedgehog-peeking.component';
 import { HedgehogSmallAsleepComponent } from '../hedgehog-small-asleep/hedgehog-small-asleep.component';
 import { HedgehogSmallAwakeComponent } from '../hedgehog-small-awake/hedgehog-small-awake.component';
@@ -28,7 +28,7 @@ export class HedgehogComponent {
     public readonly pose = input.required<HedgehogPose>();
 
     /** How many leaves he carries, 0 to 10: one for every ten saved words. Below 0 he carries none, above 10 ten. Only for `large`. */
-    public readonly leaves = input(0);
+    public readonly leaves = input(0, { transform: toPossibleCount });
 
     /** Keeps him awake in dark too, while a message is open. `peeking` is always awake. */
     public readonly awake = input(false);

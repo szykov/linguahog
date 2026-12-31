@@ -20,7 +20,7 @@ const FULL_LOAD: Leaf[] = [
 ];
 
 /** He can't carry fewer than none or more than the full load. */
-const toPossibleCount = (count: number): number => Math.min(Math.max(count, 0), FULL_LOAD.length);
+export const toPossibleCount = (count: number): number => Math.min(Math.max(count, 0), FULL_LOAD.length);
 
 // Where his back is in `hedgehog-large-awake.component.svg` and `hedgehog-large-asleep.component.svg`.
 const AWAKE_BACK = 'translate(134 157) scale(4)';

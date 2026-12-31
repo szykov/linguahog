@@ -67,6 +67,8 @@ Skip it when step 1 skips `branch-review`. Don't ask for a review with a comment
 
 If there was no review, don't try again: tell the user why and go on with the PR.
 
+The `coderabbit-review` skill explains the CLI's output and login problems. Load it when you need that, not when the user asks for a review in general: that means `/code-standards:branch-review`. This section still decides when a review runs, how often and what it may cost.
+
 ## Skills
 
 - This file wins where a skill disagrees with it.

@@ -25,6 +25,11 @@
 }
 
 @mixin styles {
+    // A card has a background of its own, but no token for the colour of its text.
+    mat-card {
+        color: var(--mat-sys-on-surface);
+    }
+
     .lh-card--window {
         @include -window;
 

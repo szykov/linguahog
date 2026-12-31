@@ -1,15 +1,7 @@
-@use '@angular/material' as mat;
 @use '@linguahog/design-system/styles' as lh;
 
 :host {
     display: block;
-
-    // A line that is easy to see. The normal one of the card is only decoration.
-    @include mat.card-overrides(
-        (
-            outlined-outline-color: var(--lh-line)
-        )
-    );
 }
 
 .message-box__content {

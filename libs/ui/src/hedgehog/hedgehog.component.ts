@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 
-import { HedgehogLeavesComponent } from './hedgehog-leaves.component';
+import { HedgehogLeavesComponent } from '../hedgehog-leaves/hedgehog-leaves.component';
 
 /** `small` is for the word card, `large` for pages, and `peeking` for the top edge of a message box or dialog. */
 type HedgehogPose = 'large' | 'peeking' | 'small';

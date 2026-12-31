@@ -72,6 +72,7 @@ Each drawing is an `.svg` file, copied from the design, in the folder of its own
 - `hedgehog-small-awake/` and `hedgehog-small-asleep/`
 - `hedgehog-large-awake/` and `hedgehog-large-asleep/`
 - `hedgehog-peeking/`
-- `hedgehog-leaves/` for the leaves
 
-These folders are in `libs/ui/src/`. `hedgehog/hedgehog.component.html` decides which drawings to show. The colours are in `hedgehog/hedgehog-drawing.scss` and never in an `.svg` file: the word card renames our variables, and that only works in stylesheets.
+The leaves have no `.svg` file, because their number changes: `hedgehog-leaves/` has one leaf in its `.html` and the place of each in its `.ts`.
+
+All these folders are in `libs/ui/src/`. `hedgehog/hedgehog.component.html` decides which drawings to show. The colours are in `hedgehog/hedgehog-drawing.scss` and never in an `.svg` file: the word card renames our variables, and that only works in stylesheets.

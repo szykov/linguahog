@@ -19,6 +19,9 @@ const fullLoad: Leaf[] = [
     { tone: 'pale', place: 'translate(14.4 -23.4) rotate(112) scale(.74)' }
 ];
 
+/** He can't carry fewer than none or more than the full load. */
+const toPossibleCount = (count: number): number => Math.min(Math.max(count, 0), fullLoad.length);
+
 // Where his back is in `hedgehog-large-awake.component.svg` and `hedgehog-large-asleep.component.svg`.
 const awakeBack = 'translate(134 157) scale(4)';
 const asleepBack = 'translate(134 160.5) scale(4) translate(1 1.3) scale(.86)';
@@ -30,7 +33,7 @@ const asleepBack = 'translate(134 160.5) scale(4) translate(1 1.3) scale(.86)';
     styleUrl: './hedgehog-leaves.component.scss'
 })
 export class HedgehogLeavesComponent {
-    public readonly count = input.required<number>();
+    public readonly count = input.required({ transform: toPossibleCount });
 
     /** His back is lower when he sleeps. */
     public readonly asleep = input(false);

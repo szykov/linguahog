@@ -27,7 +27,7 @@ type HedgehogPose = 'large' | 'peeking' | 'small';
 export class HedgehogComponent {
     public readonly pose = input.required<HedgehogPose>();
 
-    /** How many leaves he carries, 0 to 10: one for every ten saved words. Only for `large`. */
+    /** How many leaves he carries, 0 to 10: one for every ten saved words. Below 0 he carries none, above 10 ten. Only for `large`. */
     public readonly leaves = input(0);
 
     /** Keeps him awake in dark too, while a message is open. `peeking` is always awake. */

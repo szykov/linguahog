@@ -62,13 +62,16 @@ export const Awake: Story = {
     }
 };
 
+const leavesPerDrawing = (canvasElement: HTMLElement): number[] => {
+    const drawings = Array.from(canvasElement.querySelectorAll('.hedgehog__drawing'));
+
+    return drawings.map((drawing) => drawing.querySelectorAll('.hedgehog-leaves__blade').length);
+};
+
 /** Both drawings carry the same load. */
 const expectLeaves = (count: number): NonNullable<Story['play']> => {
     return async ({ canvasElement }) => {
-        const drawings = Array.from(canvasElement.querySelectorAll('.hedgehog__drawing'));
-        const counts = drawings.map((drawing) => drawing.querySelectorAll('.hedgehog-leaves__blade').length);
-
-        await expect(counts).toEqual([count, count]);
+        await expect(leavesPerDrawing(canvasElement)).toEqual([count, count]);
     };
 };
 
@@ -119,6 +122,24 @@ const tenLeaves = {
 };
 
 export const TenLeaves: Story = { render: () => tenLeaves, play: expectLeaves(10) };
+
+const outOfRange = {
+    template: `
+        <mat-card appearance="outlined">
+            <mat-card-content>
+                <lh-hedgehog pose="large" [leaves]="-1" />
+                <lh-hedgehog pose="large" [leaves]="11" />
+            </mat-card-content>
+        </mat-card>`
+};
+
+/** Fewer than none is none, and more than ten is ten. */
+export const OutOfRange: Story = {
+    render: () => outOfRange,
+    play: async ({ canvasElement }) => {
+        await expect(leavesPerDrawing(canvasElement)).toEqual([0, 0, 10, 10]);
+    }
+};
 
 const peeking = {
     template: `<lh-message-box>10 translations done, so I’m off for a nap. Come back tomorrow for more.</lh-message-box>`

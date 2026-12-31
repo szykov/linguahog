@@ -1,14 +1,17 @@
-// Colours are here and not in the markup: the word card renames our variables, and Angular does that only in styles.
-
 :host {
     display: block;
     width: fit-content;
 }
 
-.hedgehog {
-    display: block;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+.hedgehog,
+.hedgehog__drawing {
+    display: grid;
+}
+
+// Awake and asleep are in the same place, and so are the leaves and the drawing under them.
+.hedgehog__drawing,
+.hedgehog__layer {
+    grid-area: 1 / 1;
 }
 
 .hedgehog--small {
@@ -35,37 +38,4 @@
 
 .hedgehog__only-dark {
     mask: linear-gradient(light-dark(transparent, #000) 0 0) no-clip;
-}
-
-.hedgehog__spines {
-    fill: var(--lh-hog-spines);
-}
-
-.hedgehog__face {
-    fill: var(--lh-hog-face);
-}
-
-// Eyes and nose.
-.hedgehog__features {
-    fill: var(--lh-hog-features);
-}
-
-.hedgehog__outline {
-    stroke: var(--lh-hog-spines);
-}
-
-.hedgehog__nose-edge {
-    stroke: var(--lh-hog-face);
-}
-
-// The ear and the closed eye.
-.hedgehog__line {
-    fill: none;
-    stroke: var(--lh-hog-features);
-}
-
-// The "z z z".
-.hedgehog__snore {
-    fill: none;
-    stroke: var(--lh-line);
 }

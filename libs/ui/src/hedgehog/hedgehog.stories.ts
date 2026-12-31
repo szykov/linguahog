@@ -35,7 +35,7 @@ const transparent = 'rgba(0, 0, 0, 0)';
 
 /** The drawings of one hedgehog that people can see. One is always in the markup but masked. */
 const visibleDrawings = (hedgehog: Element | null | undefined): Drawing[] => {
-    const drawings = Array.from(hedgehog?.querySelectorAll('svg > g') ?? []);
+    const drawings = Array.from(hedgehog?.querySelectorAll('.hedgehog__drawing') ?? []);
     const visible = drawings.filter((drawing) => !getComputedStyle(drawing).maskImage.includes(transparent));
 
     return visible.map((drawing) => (drawing.matches('.hedgehog__only-dark') ? 'asleep' : 'awake'));
@@ -65,7 +65,7 @@ export const Awake: Story = {
 /** Both drawings carry the same load. */
 const expectLeaves = (count: number): NonNullable<Story['play']> => {
     return async ({ canvasElement }) => {
-        const drawings = Array.from(canvasElement.querySelectorAll('lh-hedgehog svg > g'));
+        const drawings = Array.from(canvasElement.querySelectorAll('.hedgehog__drawing'));
         const counts = drawings.map((drawing) => drawing.querySelectorAll('.hedgehog-leaves__blade').length);
 
         await expect(counts).toEqual([count, count]);

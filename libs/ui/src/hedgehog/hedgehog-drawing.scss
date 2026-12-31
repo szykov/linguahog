@@ -1,0 +1,42 @@
+// For the `.svg` file of every drawing. Colours are here and not in those files: the word card renames our variables, and
+// Angular does that only in styles.
+
+.hedgehog-drawing {
+    display: block;
+    width: 100%;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.hedgehog-drawing__spines {
+    fill: var(--lh-hog-spines);
+}
+
+.hedgehog-drawing__face {
+    fill: var(--lh-hog-face);
+}
+
+// Eyes and nose.
+.hedgehog-drawing__features {
+    fill: var(--lh-hog-features);
+}
+
+.hedgehog-drawing__outline {
+    stroke: var(--lh-hog-spines);
+}
+
+.hedgehog-drawing__nose-edge {
+    stroke: var(--lh-hog-face);
+}
+
+// The ear and the closed eye.
+.hedgehog-drawing__line {
+    fill: none;
+    stroke: var(--lh-hog-features);
+}
+
+// The "z z z".
+.hedgehog-drawing__snore {
+    fill: none;
+    stroke: var(--lh-line);
+}

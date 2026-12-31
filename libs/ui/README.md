@@ -32,6 +32,8 @@ message-box/
 
 `src/index.ts` exports what other projects may use. They import nothing deeper. A folder that it doesn't export is private, such as `hedgehog-leaves/`, and needs no stories or docs page of its own.
 
+A drawing is an `.svg` file, which its component uses as the template, such as in `hedgehog-peeking/`. Keep Angular out of that file.
+
 ## Rules
 
 - **It must work in the word card,** if the card uses it: inside a shadow root, sizes in px, nothing loaded from a server, and no Material overlays such as menus or tooltips.

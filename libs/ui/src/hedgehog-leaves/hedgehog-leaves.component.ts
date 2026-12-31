@@ -19,14 +19,23 @@ const fullLoad: Leaf[] = [
     { tone: 'pale', place: 'translate(14.4 -23.4) rotate(112) scale(.74)' }
 ];
 
-/** The leaves on the hedgehog's back. Only `lh-hedgehog` uses this: he has them awake and asleep. */
+// Where his back is in `hedgehog-large-awake.component.svg` and `hedgehog-large-asleep.component.svg`.
+const awakeBack = 'translate(134 157) scale(4)';
+const asleepBack = 'translate(134 160.5) scale(4) translate(1 1.3) scale(.86)';
+
+/** The leaves on the back of the large hedgehog, to lay over his drawing. Only `lh-hedgehog` uses this. */
 @Component({
-    selector: 'g[lhHedgehogLeaves]',
+    selector: 'lh-hedgehog-leaves',
     templateUrl: './hedgehog-leaves.component.html',
     styleUrl: './hedgehog-leaves.component.scss'
 })
 export class HedgehogLeavesComponent {
     public readonly count = input.required<number>();
 
+    /** His back is lower when he sleeps. */
+    public readonly asleep = input(false);
+
     protected readonly leaves = computed(() => fullLoad.slice(0, this.count()));
+
+    protected readonly back = computed(() => (this.asleep() ? asleepBack : awakeBack));
 }

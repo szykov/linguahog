@@ -1,0 +1,145 @@
+import { Component, ViewEncapsulation } from '@angular/core';
+import { MatCardModule } from '@angular/material/card';
+
+import type { Meta, StoryObj } from '@storybook/angular-vite';
+import { moduleMetadata } from '@storybook/angular-vite';
+import { expect } from 'storybook/test';
+
+import { MessageBoxComponent } from '../message-box/message-box.component';
+import { HedgehogComponent } from './hedgehog.component';
+
+/** With `ShadowDom`, Angular puts the styles of the hedgehog into the shadow root, as on the word card. */
+@Component({
+    selector: 'lh-hedgehog-shadow-root-demo',
+    imports: [HedgehogComponent],
+    template: `<lh-hedgehog pose="small" />`,
+    encapsulation: ViewEncapsulation.ShadowDom
+})
+class ShadowRootDemoComponent {}
+
+const imports = [HedgehogComponent, MatCardModule, MessageBoxComponent, ShadowRootDemoComponent];
+
+const meta: Meta<HedgehogComponent> = {
+    title: 'Components/Hedgehog',
+    component: HedgehogComponent,
+    decorators: [moduleMetadata({ imports })]
+};
+
+export default meta;
+
+type Story = StoryObj<HedgehogComponent>;
+
+type Drawing = 'asleep' | 'awake';
+
+const transparent = 'rgba(0, 0, 0, 0)';
+
+/** The drawings of one hedgehog that people can see. One is always in the markup but masked. */
+const visibleDrawings = (hedgehog: Element | null | undefined): Drawing[] => {
+    const drawings = Array.from(hedgehog?.querySelectorAll('svg > g') ?? []);
+    const visible = drawings.filter((drawing) => !getComputedStyle(drawing).maskImage.includes(transparent));
+
+    return visible.map((drawing) => (drawing.matches('.hedgehog__only-dark') ? 'asleep' : 'awake'));
+};
+
+const small = { template: `<lh-hedgehog pose="small" />` };
+
+export const Small: Story = { render: () => small };
+
+const awake = {
+    template: `
+        <lh-hedgehog pose="small" />
+        <lh-hedgehog pose="small" [awake]="true" />`
+};
+
+/** Two on one page, and only one has `awake`. */
+export const Awake: Story = {
+    render: () => awake,
+    play: async ({ canvasElement, globals }) => {
+        const [normal, alwaysAwake] = Array.from(canvasElement.querySelectorAll('lh-hedgehog'));
+
+        await expect(visibleDrawings(normal)).toEqual([globals['colorScheme'] === 'dark' ? 'asleep' : 'awake']);
+        await expect(visibleDrawings(alwaysAwake)).toEqual(['awake']);
+    }
+};
+
+/** Both drawings carry the same load. */
+const expectLeaves = (count: number): NonNullable<Story['play']> => {
+    return async ({ canvasElement }) => {
+        const drawings = Array.from(canvasElement.querySelectorAll('lh-hedgehog svg > g'));
+        const counts = drawings.map((drawing) => drawing.querySelectorAll('.hedgehog-leaves__blade').length);
+
+        await expect(counts).toEqual([count, count]);
+    };
+};
+
+const noLeaves = {
+    template: `
+        <mat-card appearance="outlined">
+            <mat-card-content>
+                <lh-hedgehog pose="large" />
+                0 of 100
+            </mat-card-content>
+        </mat-card>`
+};
+
+export const NoLeaves: Story = { render: () => noLeaves, play: expectLeaves(0) };
+
+const oneLeaf = {
+    template: `
+        <mat-card appearance="outlined">
+            <mat-card-content>
+                <lh-hedgehog pose="large" [leaves]="1" />
+                10 of 100
+            </mat-card-content>
+        </mat-card>`
+};
+
+export const OneLeaf: Story = { render: () => oneLeaf, play: expectLeaves(1) };
+
+const sixLeaves = {
+    template: `
+        <mat-card appearance="outlined">
+            <mat-card-content>
+                <lh-hedgehog pose="large" [leaves]="6" />
+                60 of 100
+            </mat-card-content>
+        </mat-card>`
+};
+
+export const SixLeaves: Story = { render: () => sixLeaves, play: expectLeaves(6) };
+
+const tenLeaves = {
+    template: `
+        <mat-card appearance="outlined">
+            <mat-card-content>
+                <lh-hedgehog pose="large" [leaves]="10" />
+                100 of 100
+            </mat-card-content>
+        </mat-card>`
+};
+
+export const TenLeaves: Story = { render: () => tenLeaves, play: expectLeaves(10) };
+
+const peeking = {
+    template: `<lh-message-box>10 translations done, so I’m off for a nap. Come back tomorrow for more.</lh-message-box>`
+};
+
+/** The message box draws him itself. */
+export const Peeking: Story = { render: () => peeking };
+
+const shadowRoot = { template: `<lh-hedgehog-shadow-root-demo />` };
+
+/** Light or dark comes from `color-scheme`, so he also follows a switch while he is shown. */
+export const InShadowRoot: Story = {
+    render: () => shadowRoot,
+    play: async ({ canvasElement }) => {
+        const host = canvasElement.querySelector<HTMLElement>('lh-hedgehog-shadow-root-demo');
+        const hedgehog = host?.shadowRoot?.querySelector('lh-hedgehog');
+
+        host?.style.setProperty('color-scheme', 'light');
+        await expect(visibleDrawings(hedgehog)).toEqual(['awake']);
+        host?.style.setProperty('color-scheme', 'dark');
+        await expect(visibleDrawings(hedgehog)).toEqual(['asleep']);
+        host?.style.removeProperty('color-scheme');
+    }
+};

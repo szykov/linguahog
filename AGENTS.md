@@ -49,9 +49,23 @@ Fix the code rather than turn a lint rule off; if you must, say why in a comment
 4. Tell the user what you fixed, and what the report says under "Needs your call" and "Now outdated".
 5. After the PR is open, wait until CI and any review bots have finished. Fix what fails in CI, and check the bots' comments once: fix the real ones, and tell the user why you left the others. Run `branch-review` again only if later commits change behaviour.
 
-Use `/code-standards:pr-review <number>` for a PR from another person. Leave Dependabot's PRs alone. Our own PR doesn't need it: it runs the same review as `branch-review`. Post nothing on a PR that the user has not approved.
+Use `/code-standards:pr-review <number>` for a PR from another person. Leave Dependabot's PRs alone. Our own PR doesn't need it: it runs the same review as `branch-review`. Post nothing on a PR that the user has not approved, except the comment below.
 
-Exception: on our own PR, when the branch is finished and CodeRabbit has not reviewed its latest commits, you may post `@coderabbitai review` once.
+### Asking CodeRabbit for a review
+
+CodeRabbit does not review every PR by itself. On our own PR, when the branch is finished and pushed:
+
+1. While `gh pr checks <number>` shows `CodeRabbit` as pending, it is reviewing: wait. No other result proves a review: the check can also pass when CodeRabbit skipped the PR.
+2. Count its reviews of the newest commit. This leaves out its replies in threads, which GitHub also lists as reviews:
+
+    ```sh
+    gh pr view <number> --json headRefOid,reviews --jq '.headRefOid as $c | [.reviews[] | select(.author.login == "coderabbitai" and .commit.oid == $c and (.state != "COMMENTED" or .body != ""))] | length'
+    ```
+
+3. If the count is 0, read CodeRabbit's comment on the PR (`gh pr view <number> --comments`):
+    - It says "Reviews paused" or "does not receive automatic reviews": post `@coderabbitai review`. You don't need the user's approval for this, but do it only once per PR, so look for an earlier request first.
+    - Anything else, such as a limit or an error: don't post, and tell the user.
+4. After posting, wait up to 15 minutes until the count is no longer 0, then handle the comments as in step 5 above. If it stays 0, tell the user and go on.
 
 ## Skills
 

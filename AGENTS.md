@@ -51,6 +51,8 @@ Fix the code rather than turn a lint rule off; if you must, say why in a comment
 
 Use `/code-standards:pr-review <number>` for a PR from another person. Leave Dependabot's PRs alone. Our own PR doesn't need it: it runs the same review as `branch-review`. Post nothing on a PR that the user has not approved.
 
+Exception: on our own PR, when the branch is finished and CodeRabbit has not reviewed its latest commits, you may post `@coderabbitai review` once.
+
 ## Skills
 
 - This file wins where a skill disagrees with it.

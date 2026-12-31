@@ -53,19 +53,13 @@ Use `/code-standards:pr-review <number>` for a PR from another person. Leave Dep
 
 ### Asking CodeRabbit for a review
 
-CodeRabbit does not review every PR by itself. On our own PR, when the branch is finished and pushed:
+CodeRabbit does not review every PR by itself, and a passed check does not prove that it did. On our own PR, when the branch is finished and pushed and the `CodeRabbit` check is no longer pending, count its reviews of the newest commit, without its replies in threads:
 
-1. While `gh pr checks <number>` shows `CodeRabbit` as pending, it is reviewing: wait. No other result proves a review: the check can also pass when CodeRabbit skipped the PR.
-2. Count its reviews of the newest commit. This leaves out its replies in threads, which GitHub also lists as reviews:
+```sh
+gh pr view <number> --json headRefOid,reviews --jq '.headRefOid as $c | [.reviews[] | select(.author.login == "coderabbitai" and .commit.oid == $c and (.state != "COMMENTED" or .body != ""))] | length'
+```
 
-    ```sh
-    gh pr view <number> --json headRefOid,reviews --jq '.headRefOid as $c | [.reviews[] | select(.author.login == "coderabbitai" and .commit.oid == $c and (.state != "COMMENTED" or .body != ""))] | length'
-    ```
-
-3. If the count is 0, read CodeRabbit's comment on the PR (`gh pr view <number> --comments`):
-    - It says "Reviews paused" or "does not receive automatic reviews": post `@coderabbitai review`. You don't need the user's approval for this, but do it only once per PR, so look for an earlier request first.
-    - Anything else, such as a limit or an error: don't post, and tell the user.
-4. After posting, wait up to 15 minutes until the count is no longer 0, then handle the comments as in step 5 above. If it stays 0, tell the user and go on.
+If the count is 0, read its comment (`gh pr view <number> --comments`). Only if that says "Reviews paused" or "does not receive automatic reviews", post `@coderabbitai review`: once per PR, without asking the user. Wait up to 15 minutes for the count to rise, then go on with step 5 above. If no review comes, or the comment says anything else, such as a limit, tell the user and go on.
 
 ## Skills
 

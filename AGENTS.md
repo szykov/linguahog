@@ -49,7 +49,7 @@ Fix the code rather than turn a lint rule off; if you must, say why in a comment
 4. Tell the user what you fixed, and what the report says under "Needs your call" and "Now outdated".
 5. After the PR is open, wait until CI and any review bots have finished. Fix what fails in CI, and check the bots' comments once: fix the real ones, and tell the user why you left the others. Run `branch-review` again only if later commits change behaviour.
 
-Use `/code-standards:pr-review <number>` for a PR from another person. Leave Dependabot's PRs alone. Our own PR doesn't need it: it runs the same review as `branch-review`. Post nothing on a PR that the user has not approved.
+Use `/code-standards:pr-review <number>` for a PR from another person. Our own PR doesn't need it: it runs the same review as `branch-review`. Leave Dependabot's PRs alone. Post nothing on a PR that the user has not approved.
 
 ### CodeRabbit review
 
@@ -67,11 +67,10 @@ Skip it when step 1 skips `branch-review`. Don't ask for a review with a comment
 
 If there was no review, don't try again: tell the user why and go on with the PR.
 
-The `coderabbit-review` skill explains the CLI's output and login problems. Load it when you need that, not when the user asks for a review in general: that means `/code-standards:branch-review`. This section still decides when a review runs, how often and what it may cost.
-
 ## Skills
 
 - This file wins where a skill disagrees with it.
 - `.claude/skills` is third-party text, pinned in `skills-lock.json`. Do not edit it by hand.
 - `angular-developer` assumes an Angular CLI app. There is none here: ignore its `ng` commands and use `pnpm check` where it says `ng build`.
 - `code-standards:web-guides`: load it before you write code on one of its topics, such as dark mode or showing status with color.
+- `coderabbit-review`: load it only for help with the CLI's output or a login problem. When the user asks for a review, run `/code-standards:branch-review`.

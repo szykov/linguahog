@@ -59,7 +59,9 @@ CodeRabbit does not review every PR by itself, and a passed check does not prove
 gh pr view <number> --json headRefOid,reviews --jq '.headRefOid as $c | [.reviews[] | select(.author.login == "coderabbitai" and .commit.oid == $c and (.state != "COMMENTED" or .body != ""))] | length'
 ```
 
-If the count is 0, read its comment (`gh pr view <number> --comments`). Only if that says "Reviews paused" or "does not receive automatic reviews", post `@coderabbitai review`: once per PR, without asking the user. Wait up to 15 minutes for the count to rise, then go on with step 5 above. If no review comes, or the comment says anything else, such as a limit, tell the user and go on.
+If the count is 0, read its comment (`gh pr view <number> --comments`). Only if that says "Reviews paused" or "does not receive automatic reviews", post `@coderabbitai review`: once per PR, without asking the user. Wait up to 15 minutes for the count to rise. If it doesn't, or the comment says anything else, such as a limit, stop waiting for CodeRabbit, tell the user and go on.
+
+Handle its findings as step 5 above says. They can be in the text of a review, not only in inline comments.
 
 ## Skills
 

@@ -6,6 +6,14 @@
       "skillPath": "angular-developer/SKILL.md",
       "source": "angular/skills",
       "sourceType": "github"
+    },
+    "coderabbit-review": {
+      "commit": "e021108f605c30133b8700cdb53cc79aa1838555",
+      "computedHash": "794eec230aff0e9bb471a18b332c9338894cd59aed75c6e0440036496899213d",
+      "installMode": "copy",
+      "skillPath": "skills/coderabbit-review/SKILL.md",
+      "source": "coderabbitai/skills",
+      "sourceType": "github"
     }
   },
   "version": 2

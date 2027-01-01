@@ -34,6 +34,12 @@ Do not report a difference that the design system has already accepted.
 - **Rule:** write it in UPPER_CASE: `FULL_LOAD`, not `fullLoad`.
 - **Exceptions:** functions, Angular providers and other configuration objects, and everything in `*.stories.ts`.
 
+### repo/comments
+
+- **Look for:** a new or changed comment that takes two or more lines, repeats what the code shows, such as its numbers, or is of the wrong kind (`/** */`, `///`, `//`).
+- **Rule:** "Comments" in [AGENTS.md](AGENTS.md). Suggest the shorter text in the finding.
+- **Exceptions:** a reason that doesn't fit on one line without losing something a reader needs. Comments the change doesn't touch.
+
 ## Limits
 
 - Do not run lint, tests or builds: CI runs `pnpm check`.

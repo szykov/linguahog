@@ -176,6 +176,8 @@ export const OnDialog: Story = {
         if (hedgehog === null) throw new Error('The hedgehog is not in the dialog.');
 
         await waitFor(async () => expect(elementAboveDialog(dialog, hedgehog)?.closest('lh-hedgehog')).toBe(hedgehog));
+        // His paws lie on the dialog, so he doesn't float above it.
+        await expect(hedgehog.getBoundingClientRect().bottom).toBeGreaterThan(dialog.getBoundingClientRect().top);
         await expect(within(dialog).getByRole('button', { name: 'Keep it' })).toHaveFocus();
     }
 };

@@ -10,6 +10,7 @@
 @use 'form-field';
 @use 'icon-button';
 @use 'list';
+@use 'menu';
 @use 'option';
 @use 'progress-spinner';
 @use 'radio';
@@ -33,6 +34,7 @@
     @include form-field.styles;
     @include icon-button.styles;
     @include list.styles;
+    @include menu.styles;
     @include option.styles;
     @include progress-spinner.styles;
     @include radio.styles;

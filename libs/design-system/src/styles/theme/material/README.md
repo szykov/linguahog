@@ -50,7 +50,7 @@ It compares with the names in `mat.define-theme()`, because Material has no publ
 
 ## Rules
 
-- **Never style `.mat-*` classes or set `--mat-*` variables by hand.** Stylelint reports both. Reading them, such as `var(--mat-sys-primary)`, is fine.
+- **Never style `.mat-*` classes or set `--mat-*` variables by hand.** Stylelint reports both. To read one of `--mat-sys-*`, use its Sass variable, such as `system.$color-primary`.
 - **Density stays at 0.** Set heights in the file of the component.
 - **If Material has no token for something,** first ask if the difference matters. We accept some, listed on the Start here page in Storybook.
 

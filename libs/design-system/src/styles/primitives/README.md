@@ -21,4 +21,4 @@ Raw values: the scales everything else picks from. A name here says what a value
 
 ## Using them
 
-Spacing and corners are used directly, also by other projects: `lh.$spacing-16`. The raw colours are only for `variables/`, and the palette is only for the theme. In components, use a colour role such as `var(--mat-sys-primary)`, never a raw colour or a tone.
+Spacing and corners are used directly, also by other projects: `lh.$spacing-16`. The raw colours are only for `variables/`, and the palette is only for the theme. In components, use a colour role such as `lh.$color-primary`, never a raw colour or a tone.

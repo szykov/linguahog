@@ -10,9 +10,10 @@ Material's colour roles with our values, and the few colours of our own that Mat
 
 ## When to use it
 
-- **Use a role**, such as `var(--mat-sys-primary)`, for everything Material has a role for.
-- **Use one of our own**, such as `var(--lh-gold)`, only for what it is named after. Gold marks the form people clicked, and nothing else.
+- **Use a role**, such as `lh.$color-primary`, for everything Material has a role for.
+- **Use one of our own**, such as `lh.$color-disabled-text`, only for what it is named after. Gold marks the form people clicked, and nothing else.
 - **Don't use** a hex value or a tone of the palette. They don't follow later changes to the theme.
+- **Write the Sass variable,** not `var(--mat-sys-primary)`, because only a typo in a Sass variable stops the build. Only `style="…"` in a template needs `var(…)`. If a colour has no Sass variable yet, add a line to `src/styles/variables/_system.scss`.
 - **Don't mix pairs.** Put a colour only on the role it belongs to, such as `on-primary` on `primary`. Any other pair needs a check first: text has at least 4.5:1.
 
 ## Stories

@@ -16,20 +16,6 @@ $-link: (
     );
 }
 
-// Material has no token for the space inside, and no second row for the same markup.
-@mixin -wide {
-    gap: spacing.$spacing-24;
-    padding-inline: spacing.$spacing-24;
-
-    nav {
-        @include -link-color(var(--mat-sys-primary));
-
-        display: flex;
-        flex: 1;
-        gap: spacing.$spacing-4;
-    }
-}
-
 // Logo and account first, the pages below them. Both heights, because Material changes from one to the other at 599px, and
 // a zoomed window can be 599.5px wide.
 @mixin -narrow {
@@ -87,7 +73,18 @@ $-link: (
     // For the top of a page: the logo, a `nav` with the pages as text buttons, and the account button.
     .lh-toolbar {
         @include mat.button-overrides($-link);
-        @include -wide;
+
+        // Material has no token for the space inside.
+        gap: spacing.$spacing-24;
+        padding-inline: spacing.$spacing-24;
+
+        nav {
+            @include -link-color(var(--mat-sys-primary));
+
+            display: flex;
+            flex: 1;
+            gap: spacing.$spacing-4;
+        }
 
         @media (width < 600px) {
             @include -narrow;

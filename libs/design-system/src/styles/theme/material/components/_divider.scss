@@ -1,11 +1,11 @@
 @use '@angular/material' as mat;
-@use '../../../variables/extended';
+@use '../../../variables/color';
 
 @mixin styles {
     mat-card {
         @include mat.divider-overrides(
             (
-                color: extended.$color-panel-line
+                color: color.$panel-line
             )
         );
     }

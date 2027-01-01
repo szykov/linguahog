@@ -39,7 +39,7 @@ Change something as early in this list as you can. If all corners are wrong, tha
     );
     ```
 
-- `$color-roles` in `variables/` is a map for the wrapper. Don't write the roles as `--mat-sys-*` on `:root`: Stylelint reports it, and `:root` matches nothing in styles inside the word card's shadow root.
+- `$roles` in `variables/_color-roles.scss` is a map for the wrapper. Don't write the roles as `--mat-sys-*` on `:root`: Stylelint reports it, and `:root` matches nothing in styles inside the word card's shadow root.
 - The text styles in `variables/` set all 15 styles in full, so `mat.theme` gets no `typography`.
 
 ## Why the wrapper
@@ -50,7 +50,7 @@ It compares with the names in `mat.define-theme()`, because Material has no publ
 
 ## Rules
 
-- **Never style `.mat-*` classes or set `--mat-*` variables by hand.** Stylelint reports both. To read one of `--mat-sys-*`, use its Sass variable, such as `system.$color-primary`.
+- **Never style `.mat-*` classes or set `--mat-*` variables by hand.** Stylelint reports both. To read one of `--mat-sys-*`, use its Sass variable, such as `color.$primary`.
 - **Density stays at 0.** Set heights in the file of the component.
 - **If Material has no token for something,** first ask if the difference matters. We accept some, listed on the Start here page in Storybook.
 

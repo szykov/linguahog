@@ -1,32 +1,32 @@
 @use '@angular/material' as mat;
 @use '../../../primitives/corner';
 @use '../../../primitives/spacing';
-@use '../../../variables/extended';
+@use '../../../variables/color';
 @use '../../../variables/focus';
 @use '../../../variables/height';
-@use '../../../variables/system';
+@use '../../../variables/typescale';
 
 $-material-padding: 24px;
 
 // Material has no token for a border, but the shadow can draw one.
-$-line: 0 0 0 1px system.$color-outline-variant;
+$-line: 0 0 0 1px color.$outline-variant;
 
 @mixin styles {
     @include mat.expansion-overrides(
         (
-            container-background-color: system.$color-surface-container,
+            container-background-color: color.$surface-container,
             container-elevation-shadow: $-line,
             header-collapsed-state-height: height.$height-row,
             header-expanded-state-height: height.$height-row,
-            header-text-color: system.$color-primary,
-            header-text-font: system.$text-label-large-font,
-            header-text-size: system.$text-label-large-size,
-            header-text-line-height: system.$text-label-large-line-height,
-            header-text-tracking: system.$text-label-large-tracking,
-            header-text-weight: system.$text-label-large-weight,
-            header-indicator-color: system.$color-primary,
-            header-hover-state-layer-color: extended.$color-state-hover,
-            header-disabled-state-text-color: extended.$color-disabled-text
+            header-text-color: color.$primary,
+            header-text-font: typescale.$label-large-font,
+            header-text-size: typescale.$label-large-size,
+            header-text-line-height: typescale.$label-large-line-height,
+            header-text-tracking: typescale.$label-large-tracking,
+            header-text-weight: typescale.$label-large-weight,
+            header-indicator-color: color.$primary,
+            header-hover-state-layer-color: color.$state-hover,
+            header-disabled-state-text-color: color.$disabled-text
         )
     );
 

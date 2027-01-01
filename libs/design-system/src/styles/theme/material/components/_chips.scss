@@ -1,15 +1,14 @@
 @use '@angular/material' as mat;
 @use '../../../primitives/corner';
-@use '../../../variables/extended';
+@use '../../../variables/color';
 @use '../../../variables/height';
-@use '../../../variables/system';
 
 // Ink, not green. The hidden check mark needs no colour.
 @mixin -selected {
     @include mat.chips-overrides(
         (
-            elevated-selected-container-color: system.$color-on-surface,
-            selected-label-text-color: extended.$color-on-ink
+            elevated-selected-container-color: color.$on-surface,
+            selected-label-text-color: color.$on-ink
         )
     );
 }
@@ -20,12 +19,12 @@
             // The same as Material's own, which are fixed: without these two, chips would not follow our values.
             container-height: height.$height-chip,
             container-shape-radius: corner.$corner-8,
-            label-text-color: system.$color-on-surface,
-            with-trailing-icon-trailing-icon-color: system.$color-on-surface,
-            hover-state-layer-color: system.$color-primary,
-            trailing-action-state-layer-color: system.$color-primary,
-            disabled-label-text-color: extended.$color-disabled-text,
-            disabled-outline-color: system.$color-outline-variant
+            label-text-color: color.$on-surface,
+            with-trailing-icon-trailing-icon-color: color.$on-surface,
+            hover-state-layer-color: color.$primary,
+            trailing-action-state-layer-color: color.$primary,
+            disabled-label-text-color: color.$disabled-text,
+            disabled-outline-color: color.$outline-variant
         )
     );
     @include -selected;

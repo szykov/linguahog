@@ -1,22 +1,21 @@
 @use '@angular/material' as mat;
 @use '../../../primitives/corner';
 @use '../../../primitives/weight';
-@use '../../../variables/extended';
-@use '../../../variables/system';
+@use '../../../variables/color';
 
 // The fill is `secondary-container`, which is the same colour as `primary-container`.
 @mixin -selected {
     @include mat.list-overrides(
         (
-            list-item-label-text-color: system.$color-on-primary-container,
-            list-item-hover-label-text-color: system.$color-on-primary-container,
-            list-item-focus-label-text-color: system.$color-on-primary-container,
+            list-item-label-text-color: color.$on-primary-container,
+            list-item-hover-label-text-color: color.$on-primary-container,
+            list-item-focus-label-text-color: color.$on-primary-container,
             // The pale fill alone is too faint to show what is selected.
             list-item-label-text-weight: weight.$semi-bold,
-            list-item-supporting-text-color: system.$color-on-primary-container,
-            list-item-leading-icon-color: system.$color-on-primary-container,
-            list-item-hover-leading-icon-color: system.$color-on-primary-container,
-            list-item-trailing-supporting-text-color: system.$color-on-primary-container
+            list-item-supporting-text-color: color.$on-primary-container,
+            list-item-leading-icon-color: color.$on-primary-container,
+            list-item-hover-leading-icon-color: color.$on-primary-container,
+            list-item-trailing-supporting-text-color: color.$on-primary-container
         )
     );
 }
@@ -25,14 +24,14 @@
 @mixin -disabled {
     @include mat.list-overrides(
         (
-            list-item-disabled-label-text-color: extended.$color-disabled-text,
+            list-item-disabled-label-text-color: color.$disabled-text,
             list-item-disabled-label-text-opacity: 1,
-            list-item-disabled-leading-icon-color: extended.$color-disabled-text,
+            list-item-disabled-leading-icon-color: color.$disabled-text,
             list-item-disabled-leading-icon-opacity: 1,
             list-item-disabled-state-layer-color: transparent,
             list-item-hover-state-layer-color: transparent,
-            list-item-supporting-text-color: extended.$color-disabled-text,
-            list-item-trailing-supporting-text-color: extended.$color-disabled-text
+            list-item-supporting-text-color: color.$disabled-text,
+            list-item-trailing-supporting-text-color: color.$disabled-text
         )
     );
 }
@@ -42,11 +41,11 @@
         (
             // The corners of every row of `mat-nav-list`, also of its hover wash and its focus ring.
             active-indicator-shape: corner.$corner-8,
-            list-item-hover-state-layer-color: system.$color-primary,
+            list-item-hover-state-layer-color: color.$primary,
             // The same as without the mouse. Material leaves it empty, and the icon then takes the colour of the row.
-            list-item-hover-leading-icon-color: system.$color-on-surface-variant,
+            list-item-hover-leading-icon-color: color.$on-surface-variant,
             // What stands at the end of a row: the arrow.
-            list-item-trailing-supporting-text-color: system.$color-primary
+            list-item-trailing-supporting-text-color: color.$primary
         )
     );
 

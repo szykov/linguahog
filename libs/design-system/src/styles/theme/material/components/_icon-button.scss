@@ -1,8 +1,7 @@
 @use '@angular/material' as mat;
-@use '../../../variables/extended';
+@use '../../../variables/color';
 @use '../../../variables/height';
 @use '../../../variables/icon';
-@use '../../../variables/system';
 
 // The area that takes a tap is 48px. Around small buttons it would cover their neighbours.
 @mixin -small {
@@ -21,9 +20,9 @@
             state-layer-size: height.$height-icon-button,
             icon-size: icon.$icon-alone,
             touch-target-display: block,
-            icon-color: system.$color-primary,
-            state-layer-color: system.$color-primary,
-            disabled-icon-color: extended.$color-disabled-text,
+            icon-color: color.$primary,
+            state-layer-color: color.$primary,
+            disabled-icon-color: color.$disabled-text,
             disabled-state-layer-color: transparent
         )
     );

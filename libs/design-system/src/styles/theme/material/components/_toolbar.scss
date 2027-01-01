@@ -1,7 +1,7 @@
 @use '@angular/material' as mat;
 @use '../../../primitives/spacing';
+@use '../../../variables/color';
 @use '../../../variables/height';
-@use '../../../variables/system';
 
 // Through the toolbar, because its text colour is stronger than the button's own token.
 @mixin -link-color($color) {
@@ -14,14 +14,14 @@
 
 // A text button has no token for a line.
 @mixin -current {
-    @include -link-color(system.$color-on-surface);
+    @include -link-color(color.$on-surface);
     @include mat.button-overrides(
         (
             text-container-shape: 0
         )
     );
 
-    box-shadow: inset 0 (-(height.$height-current-line)) 0 system.$color-primary;
+    box-shadow: inset 0 (-(height.$height-current-line)) 0 color.$primary;
 
     // High contrast removes shadows. Not a border everywhere, because it would push the text up.
     @media (forced-colors: active) {
@@ -30,7 +30,7 @@
 }
 
 @mixin -links {
-    @include -link-color(system.$color-primary);
+    @include -link-color(color.$primary);
     @include mat.button-overrides(
         (
             text-container-height: height.$height-icon-button,

@@ -1,0 +1,34 @@
+// Stops the build on a typo in the colours and text values that hold one of Material's variables. Writes no CSS.
+@use 'sass:map';
+@use 'sass:meta';
+@use 'sass:string';
+@use '../variables/color';
+@use '../variables/color-roles';
+@use '../variables/typescale';
+
+// Stops unless the Sass variable holds the variable of the same name. The build already checks the names in `$roles` and in the
+// text styles against Material.
+@mixin -check($file, $name, $value) {
+    @if '#{$value}' != 'var(--mat-sys-#{$name})' {
+        @error 'variables/#{$file}: `$#{$name}` must be `var(--mat-sys-#{$name})`, not `#{$value}`.';
+    }
+}
+
+@each $name, $value in meta.module-variables('color') {
+    @if map.has-key(color-roles.$roles, $name) {
+        @include -check('_color.scss', $name, $value);
+    } @else if string.index('#{$value}', 'var(') {
+        @error 'variables/_color.scss: Material has no colour role for `$#{$name}`, so it can\'t be `#{$value}`. Check the spelling.';
+    }
+}
+
+@each $name, $value in meta.module-variables('typescale') {
+    // The maps are the two sets of text styles.
+    @if meta.type-of($value) != 'map' {
+        @if not map.has-key(typescale.$plain-text-styles, $name) {
+            @error 'variables/_typescale.scss: there is no text value for `$#{$name}`. Check the spelling.';
+        }
+
+        @include -check('_typescale.scss', $name, $value);
+    }
+}

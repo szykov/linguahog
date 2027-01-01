@@ -1,0 +1,79 @@
+@use '../primitives/color' as *;
+
+// Material's colour roles, for `mat.theme-overrides`.
+$roles: (
+    primary: light-dark($green-38, $green-85),
+    on-primary: light-dark($white, $moss-9),
+    primary-container: light-dark($green-87, $green-40),
+    error: light-dark($red-38, $red-74),
+    surface: light-dark($olive-94, $moss-9),
+    surface-container: light-dark($white, $moss-18),
+    surface-variant: light-dark($olive-91, $moss-27),
+    inverse-surface: light-dark($moss-22, $olive-94),
+    on-surface: light-dark($olive-14, $olive-96),
+    on-surface-variant: light-dark($olive-34, $moss-79),
+    outline: light-dark($olive-54, $moss-67),
+    outline-variant: light-dark($olive-74, $moss-46),
+    on-error: light-dark($white, $moss-9),
+    error-container: light-dark($red-90, $red-27),
+    inverse-primary: light-dark($green-85, $green-38),
+    on-primary-container: light-dark($olive-14, $white),
+
+    // The same as primary-container
+    secondary-container: light-dark($green-87, $green-40),
+    tertiary-container: light-dark($green-87, $green-40),
+
+    on-error-container: light-dark($red-27, $red-90),
+    inverse-on-surface: light-dark($olive-96, $olive-14),
+
+    // Each role below, up to the fixed ones, repeats the role named in its comment.
+    // on-primary-container
+    on-secondary-container: light-dark($olive-14, $white),
+    on-tertiary-container: light-dark($olive-14, $white),
+
+    // on-surface-variant: Material's secondary is a greyer, quieter primary
+    secondary: light-dark($olive-34, $moss-79),
+
+    // primary: Material makes tertiary from the primary palette when it gets one palette
+    tertiary: light-dark($green-38, $green-85),
+    surface-tint: light-dark($green-38, $green-85),
+
+    // on-primary
+    on-secondary: light-dark($white, $moss-9),
+    on-tertiary: light-dark($white, $moss-9),
+
+    // surface
+    surface-bright: light-dark($olive-94, $moss-9),
+    surface-dim: light-dark($olive-94, $moss-9),
+
+    // on-surface
+    on-background: light-dark($olive-14, $olive-96),
+
+    // surface-container: one colour for pages and for everything that lies on the surface
+    background: light-dark($white, $moss-18),
+    surface-container-lowest: light-dark($white, $moss-18),
+    surface-container-low: light-dark($white, $moss-18),
+    surface-container-high: light-dark($white, $moss-18),
+
+    // surface-variant: nearest in tone
+    surface-container-highest: light-dark($olive-91, $moss-27),
+
+    // "Fixed" roles look the same in both themes, so both take a light value: primary-container, inverse-primary,
+    // on-primary-container and primary
+    primary-fixed: light-dark($green-87, $green-87),
+    secondary-fixed: light-dark($green-87, $green-87),
+    tertiary-fixed: light-dark($green-87, $green-87),
+    primary-fixed-dim: light-dark($green-85, $green-85),
+    secondary-fixed-dim: light-dark($green-85, $green-85),
+    tertiary-fixed-dim: light-dark($green-85, $green-85),
+    on-primary-fixed: light-dark($olive-14, $olive-14),
+    on-secondary-fixed: light-dark($olive-14, $olive-14),
+    on-tertiary-fixed: light-dark($olive-14, $olive-14),
+    on-primary-fixed-variant: light-dark($green-38, $green-38),
+    on-secondary-fixed-variant: light-dark($green-38, $green-38),
+    on-tertiary-fixed-variant: light-dark($green-38, $green-38),
+
+    // Black, as in Material: tone 0 of the neutral palette
+    scrim: light-dark($black, $black),
+    shadow: light-dark($black, $black)
+);

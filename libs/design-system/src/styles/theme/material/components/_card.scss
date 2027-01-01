@@ -1,14 +1,13 @@
 @use '@angular/material' as mat;
 @use '../../../primitives/corner';
-@use '../../../variables/extended';
+@use '../../../variables/color';
 @use '../../../variables/shadow';
-@use '../../../variables/system';
 
 // A line that is easy to see. Material's own is only decoration.
 @mixin -outlined {
     @include mat.card-overrides(
         (
-            outlined-outline-color: extended.$color-line
+            outlined-outline-color: color.$line
         )
     );
 }
@@ -17,7 +16,7 @@
 @mixin -window {
     @include mat.card-overrides(
         (
-            elevated-container-color: system.$color-surface,
+            elevated-container-color: color.$surface,
             elevated-container-shape: corner.$corner-16,
             elevated-container-elevation: shadow.$shadow-high
         )
@@ -28,7 +27,7 @@
 @mixin -panel {
     @include mat.card-overrides(
         (
-            elevated-container-color: system.$color-surface-container,
+            elevated-container-color: color.$surface-container,
             elevated-container-shape: corner.$corner-12,
             elevated-container-elevation: shadow.$shadow-low
         )

@@ -1,16 +1,16 @@
 @use '../core/fonts/literata';
-@use '../variables/system';
+@use '../variables/color';
 @use '../variables/typescale';
 @use 'custom/icon';
 @use 'custom/link';
 @use 'custom/text';
 @use 'material';
-@use 'system-check';
+@use 'variables-check';
 
 // What both themes share.
 @mixin -theme($text-styles) {
     // For all text that sets no colour of its own, such as the text in a card: Material has no token for that.
-    color: system.$color-on-surface;
+    color: color.$on-surface;
     color-scheme: light dark;
 
     @include material.styles($text-styles);

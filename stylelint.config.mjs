@@ -5,7 +5,7 @@ const { createPlugin, utils } = stylelint;
 const noHandwrittenVariables = 'linguahog/no-handwritten-variables';
 const messages = utils.ruleMessages(noHandwrittenVariables, {
     rejected: (variable) =>
-        `Do not write ${variable} by hand, because a typo in it builds without an error. Use the Sass variable, such as lh.$color-primary. The design system has Material's in variables/_system.scss and ours in variables/_extended.scss.`
+        `Do not write ${variable} by hand, because a typo in it builds without an error. Use the Sass variable, such as lh.$color-primary. They are in variables/_color.scss and variables/_typescale.scss of the design system.`
 });
 
 /** Reports `var(--mat-sys-…)`, and `var(--lh-…)`, which nothing sets. Stylelint's own rules miss values passed to a mixin. */
@@ -60,8 +60,8 @@ export default {
             rules: { [noHandwrittenVariables]: true }
         },
         {
-            // The list of the Sass variables, and the mixin `text`, which builds the name from a variable and checks it.
-            files: ['libs/design-system/src/styles/variables/_system.scss', 'libs/design-system/src/styles/variables/_typescale.scss'],
+            // The Sass variables themselves, and the mixin `text`, which builds the name from a variable and checks it.
+            files: ['libs/design-system/src/styles/variables/_color.scss', 'libs/design-system/src/styles/variables/_typescale.scss'],
             rules: { [noHandwrittenVariables]: null }
         }
     ]

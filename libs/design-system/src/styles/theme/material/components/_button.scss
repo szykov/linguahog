@@ -3,10 +3,9 @@
 @use '../../../primitives/corner';
 @use '../../../primitives/spacing';
 @use '../../../variables/color';
-@use '../../../variables/extended';
 @use '../../../variables/height';
 @use '../../../variables/shadow';
-@use '../../../variables/system';
+@use '../../../variables/state';
 
 // Material calls the elevated button `protected`.
 $-kinds: (outlined, filled, text, tonal, protected);
@@ -19,7 +18,7 @@ $-kinds-with-fill: (filled, tonal, protected);
                 #{$kind}-container-height: height.$height-button,
                 #{$kind}-container-shape: corner.$corner-8,
                 #{$kind}-horizontal-padding: spacing.$spacing-16,
-                #{$kind}-disabled-label-text-color: extended.$color-disabled-text,
+                #{$kind}-disabled-label-text-color: color.$disabled-text,
                 // With `disabledInteractive`, a disabled button still gets the wash of hover.
                 #{$kind}-disabled-state-layer-color: transparent
             )
@@ -33,9 +32,9 @@ $-kinds-with-fill: (filled, tonal, protected);
     @each $kind in $-kinds-with-fill {
         @include mat.button-overrides(
             (
-                #{$kind}-disabled-container-color: extended.$color-disabled-fill,
-                #{$kind}-state-layer-color: extended.$color-state-pressed-filled,
-                #{$kind}-hover-state-layer-opacity: math.div(color.$hover-filled-strength, color.$pressed-filled-strength),
+                #{$kind}-disabled-container-color: color.$disabled-fill,
+                #{$kind}-state-layer-color: color.$state-pressed-filled,
+                #{$kind}-hover-state-layer-opacity: math.div(state.$hover-filled-strength, state.$pressed-filled-strength),
                 #{$kind}-pressed-state-layer-opacity: 1
             )
         );
@@ -45,8 +44,8 @@ $-kinds-with-fill: (filled, tonal, protected);
 @mixin -outlined {
     @include mat.button-overrides(
         (
-            outlined-outline-color: system.$color-primary,
-            outlined-disabled-outline-color: system.$color-outline-variant
+            outlined-outline-color: color.$primary,
+            outlined-disabled-outline-color: color.$outline-variant
         )
     );
 }
@@ -64,7 +63,7 @@ $-kinds-with-fill: (filled, tonal, protected);
 @mixin -elevated {
     @include mat.button-overrides(
         (
-            protected-container-color: system.$color-surface-container,
+            protected-container-color: color.$surface-container,
             protected-container-elevation-shadow: shadow.$shadow-middle,
             protected-hover-container-elevation-shadow: shadow.$shadow-middle,
             protected-focus-container-elevation-shadow: shadow.$shadow-middle,
@@ -77,11 +76,11 @@ $-kinds-with-fill: (filled, tonal, protected);
 @mixin -danger {
     @include mat.button-overrides(
         (
-            filled-container-color: system.$color-error,
-            filled-label-text-color: system.$color-on-error,
-            text-label-text-color: system.$color-error,
-            text-state-layer-color: extended.$color-state-pressed-danger,
-            text-hover-state-layer-opacity: math.div(color.$hover-danger-strength, color.$pressed-danger-strength),
+            filled-container-color: color.$error,
+            filled-label-text-color: color.$on-error,
+            text-label-text-color: color.$error,
+            text-state-layer-color: color.$state-pressed-danger,
+            text-hover-state-layer-opacity: math.div(state.$hover-danger-strength, state.$pressed-danger-strength),
             text-pressed-state-layer-opacity: 1
         )
     );

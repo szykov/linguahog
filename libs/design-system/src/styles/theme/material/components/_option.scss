@@ -1,16 +1,16 @@
 @use '@angular/material' as mat;
 @use '../../../variables/color';
-@use '../../../variables/extended';
-@use '../../../variables/system';
+@use '../../../variables/state';
+@use '../../../variables/typescale';
 
 // Material drops the fill of the selected row while it has hover or the keyboard's focus, and an opened list puts the
 // focus there. So the tokens for those two states get the fill as well.
 @mixin -selected {
     @include mat.option-overrides(
         (
-            label-text-color: system.$color-on-primary-container,
-            focus-state-layer-color: system.$color-primary-container,
-            hover-state-layer-color: color-mix(in srgb, system.$color-primary color.$hover-strength, system.$color-primary-container)
+            label-text-color: color.$on-primary-container,
+            focus-state-layer-color: color.$primary-container,
+            hover-state-layer-color: color-mix(in srgb, color.$primary state.$hover-strength, color.$primary-container)
         )
     );
 }
@@ -19,10 +19,10 @@
 @mixin styles {
     @include mat.option-overrides(
         (
-            hover-state-layer-color: extended.$color-state-hover,
+            hover-state-layer-color: color.$state-hover,
             // Material mixes the size of `body-large` with the rest of `label-large`.
-            label-text-line-height: system.$text-body-large-line-height,
-            label-text-tracking: system.$text-body-large-tracking
+            label-text-line-height: typescale.$body-large-line-height,
+            label-text-tracking: typescale.$body-large-tracking
         )
     );
 

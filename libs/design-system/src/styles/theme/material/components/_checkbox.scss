@@ -1,14 +1,14 @@
 @use '@angular/material' as mat;
-@use '../../../variables/extended';
-@use '../../../variables/system';
+@use '../../../variables/color';
+@use '../../../variables/typescale';
 
 @mixin -disabled {
     @include mat.checkbox-overrides(
         (
-            disabled-label-color: extended.$color-disabled-text,
-            disabled-selected-icon-color: extended.$color-disabled-text,
-            disabled-selected-checkmark-color: system.$color-surface-container,
-            disabled-unselected-icon-color: extended.$color-disabled-text
+            disabled-label-color: color.$disabled-text,
+            disabled-selected-icon-color: color.$disabled-text,
+            disabled-selected-checkmark-color: color.$surface-container,
+            disabled-unselected-icon-color: color.$disabled-text
         )
     );
 }
@@ -16,12 +16,12 @@
 @mixin styles {
     @include mat.checkbox-overrides(
         (
-            label-text-size: system.$text-body-large-size,
-            label-text-line-height: system.$text-body-large-line-height,
-            label-text-tracking: system.$text-body-large-tracking,
+            label-text-size: typescale.$body-large-size,
+            label-text-line-height: typescale.$body-large-line-height,
+            label-text-tracking: typescale.$body-large-tracking,
             // Material's wash is ink in these two states and green in the others.
-            unselected-hover-state-layer-color: system.$color-primary,
-            selected-pressed-state-layer-color: system.$color-primary
+            unselected-hover-state-layer-color: color.$primary,
+            selected-pressed-state-layer-color: color.$primary
         )
     );
     @include -disabled;

@@ -1,16 +1,15 @@
 @use '@angular/material' as mat;
-@use '../../../variables/extended';
+@use '../../../variables/color';
 @use '../../../variables/shadow';
-@use '../../../variables/system';
 
 /// The box around it is in `_form-field.scss`, the rows of its list in `_option.scss`.
 @mixin styles {
     @include mat.select-overrides(
         (
             container-elevation-shadow: shadow.$shadow-middle,
-            focused-arrow-color: system.$color-on-surface-variant,
-            disabled-trigger-text-color: extended.$color-disabled-text,
-            disabled-arrow-color: extended.$color-disabled-text
+            focused-arrow-color: color.$on-surface-variant,
+            disabled-trigger-text-color: color.$disabled-text,
+            disabled-arrow-color: color.$disabled-text
         )
     );
 }

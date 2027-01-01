@@ -1,10 +1,11 @@
 // The only stylesheet other projects import: `@use '@linguahog/design-system/styles' as lh;`.
 // Raw colours and fonts are not here: they come with the themes.
+// Colours and text values get a prefix, because here they stand beside everything else: `lh.$color-primary`.
 @forward 'primitives/corner';
 @forward 'primitives/spacing';
 @forward 'theme';
-@forward 'variables/extended';
+@forward 'variables/color' as color-*;
 @forward 'variables/motion';
 @forward 'variables/shadow';
-@forward 'variables/system';
-@forward 'variables/typescale';
+@forward 'variables/typescale' show text;
+@forward 'variables/typescale' as text-* hide text-text, $text-brand-text-styles, $text-plain-text-styles;

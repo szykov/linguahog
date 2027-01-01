@@ -18,19 +18,19 @@ primitives  →  variables  →  theme/material, theme/custom  →  theme/_index
 
 An arrow means "is used by". Imports never go the other way, because Sass stops on a circle.
 
-| Folder or file      | May import                                                                                                    | Never                      |
-| ------------------- | ------------------------------------------------------------------------------------------------------------- | -------------------------- |
-| `primitives/`       | Nothing of ours                                                                                               | Anything else here         |
-| `variables/`        | `primitives/`                                                                                                 | `core/`, `theme/`          |
-| `core/`             | Nothing of ours                                                                                               | Anything else here         |
-| `theme/material/`   | `primitives/`, `variables/`, `@angular/material`                                                              | `core/`, `theme/custom/`   |
-| `theme/custom/`     | `primitives/`, `variables/`                                                                                   | `core/`, `theme/material/` |
-| `theme/_index.scss` | `theme/material/`, `theme/custom/`, `theme/_system-check.scss`, `variables/`, `core/fonts/` for `brand-theme` |                            |
-| `_index.scss`       | Forwards what other projects may use                                                                          |                            |
+| Folder or file      | May import                                                                                                       | Never                      |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------- | -------------------------- |
+| `primitives/`       | Nothing of ours                                                                                                  | Anything else here         |
+| `variables/`        | `primitives/`                                                                                                    | `core/`, `theme/`          |
+| `core/`             | Nothing of ours                                                                                                  | Anything else here         |
+| `theme/material/`   | `primitives/`, `variables/`, `@angular/material`                                                                 | `core/`, `theme/custom/`   |
+| `theme/custom/`     | `primitives/`, `variables/`                                                                                      | `core/`, `theme/material/` |
+| `theme/_index.scss` | `theme/material/`, `theme/custom/`, `theme/_variables-check.scss`, `variables/`, `core/fonts/` for `brand-theme` |                            |
+| `_index.scss`       | Forwards what other projects may use                                                                             |                            |
 
 - **Import the file you need** with a relative path, such as `@use '../../../primitives/corner';`. Inside `styles/`, never import `_index.scss`: that makes a circle.
-- **Files in one folder don't import each other,** except an `_index.scss`, which collects them, and `_theme.scss`, which puts the files beside it together. Any file in `variables/` may import `_system.scss`, and `_extended.scss` imports `_color.scss`.
-- **Colours in component files come from `variables/_system.scss`,** such as `system.$color-primary`, or from `variables/_extended.scss` if Material has no role for it, such as `extended.$color-disabled-text`. Never from `$color-roles` in `variables/_color.scss`: a fixed value doesn't follow later changes to the theme. The strength of a wash is a number, not a colour, so it may be imported from that file.
+- **Files in one folder don't import each other,** except an `_index.scss`, which collects them, and `_theme.scss`, which puts the files beside it together. In `variables/`, `_color.scss` also imports `_state.scss`, and `_focus.scss` imports `_color.scss`.
+- **Colours in component files come from `variables/_color.scss`,** such as `color.$primary` or `color.$disabled-text`. Never from `variables/_color-roles.scss`: a fixed value doesn't follow later changes to the theme.
 - **Stories import `styles/`,** never the other way round. Other projects import only the package, `@linguahog/design-system/styles`.
 
 ## Using it from another project
@@ -46,7 +46,7 @@ An arrow means "is used by". Imports never go the other way, because Sass stops 
 }
 ```
 
-When you add a file that others need, forward it there. Don't forward what only the theme uses, such as the raw colours, the palette, the map `$color-roles` and the fonts. Our own stories import those files directly.
+When you add a file that others need, forward it there. Don't forward what only the theme uses, such as the raw colours, the palette, the values of the colour roles and the fonts. Our own stories import those files directly.
 
 ## No CSS outside a mixin
 
@@ -66,8 +66,8 @@ html {
 
 ## Where does a new value go?
 
-1. Material already has a variable for it, such as `--mat-sys-primary`: use its Sass variable, `$color-primary`. If it isn't in `variables/_system.scss` yet, add that one line.
-2. It is a colour that Material has no role for: `variables/_extended.scss`.
+1. Material already has a variable for it, such as `--mat-sys-primary`: use its Sass variable, `color.$primary`. If it isn't in `variables/_color.scss` or `variables/_typescale.scss` yet, add that one line.
+2. It is a colour that Material has no role for: `variables/_color.scss`, below Material's.
 3. It has a meaning, or differs between light and dark: `variables/`.
 4. It is a plain step on a scale: `primitives/`.
 5. Only one component needs it: keep it in that component's file.

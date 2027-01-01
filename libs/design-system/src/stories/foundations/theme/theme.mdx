@@ -81,13 +81,13 @@ A page can still change a few sizes inside Material's own styles that are in rem
 
 All in `src/styles/`:
 
-- **A colour role:** `variables/_color.scss`.
-- **A colour of our own:** `variables/_extended.scss`.
+- **A colour role:** `variables/_color-roles.scss`.
+- **A colour of our own:** `variables/_color.scss`.
 - **A text style:** `variables/_typescale.scss`, for both themes.
 - **The focus ring:** `variables/_focus.scss`, for Material's components, the border of a focused field, and links. Its colour on a selected button toggle and in a snack bar is in their files in `theme/material/components/`.
 - **Corners:** `theme/material/_corners.scss`.
 - **Shadows:** `theme/material/_shadows.scss`.
-- **The strength of hover and pressed:** `variables/_color.scss`, for Material's components and for ours.
+- **The strength of hover and pressed:** `variables/_state.scss`, for Material's components and for ours.
 - **One component, everywhere:** the mixin `styles` in its file in `theme/material/components/`.
 - **One component, sometimes:** a variant class in the same file, such as `lh-button--danger`. It goes on Material's own element.
 - **Plain HTML:** `theme/custom/`.

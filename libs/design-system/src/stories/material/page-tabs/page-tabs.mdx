@@ -1,0 +1,38 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as PageTabsStories from './page-tabs.stories';
+
+<Meta of={PageTabsStories} />
+
+# Page tabs
+
+Links between the pages of one section, with a line under the open one.
+
+## When to use it
+
+- **Use it** for the pages of one section.
+- **For the main pages,** such as Saved words and Settings, use `lh-page-toolbar`. See Components/Page toolbar in `pnpm storybook:ui`.
+- **To switch what one page shows,** use a Button toggle.
+
+## Stories
+
+- **Each tab is a link** to a page of its own, so use `mat-tab-nav-bar` and never `mat-tab-group`. Give the bar a name with `aria-label`.
+- **What the page shows** stands in the `mat-tab-nav-panel`. With a router, that is the `router-outlet`.
+- **Mark the open tab** with `active`. With a router, take it from `routerLinkActive`.
+- **Never disable a tab.** Leave out one that leads nowhere.
+- **When they don't fit,** Material adds arrows at both ends.
+
+<Canvas of={PageTabsStories.Default} />
+
+## On the word card
+
+No. Its tabs look like joined buttons.
+
+## Which file to edit
+
+`src/styles/theme/material/components/_tabs.scss`.
+
+## Links
+
+- [Material Design 3: tabs](https://m3.material.io/components/tabs/overview)
+- [Angular Material: tabs](https://material.angular.dev/components/tabs/overview)

@@ -1,0 +1,39 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as LogoStories from './logo.stories';
+
+<Meta of={LogoStories} />
+
+# Logo
+
+The name, with "Hog" on a green block, like an ending we mark in a word.
+
+## When to use it
+
+- **Use it** where there is room for the name: the toolbar of a page and the foot of the word card.
+- **Never type the name instead.** As a drawing it looks the same without our font.
+- **Never put the hedgehog or the icon of the extension beside it.**
+
+## Stories
+
+**`large`** is for the toolbar: 34 px high, and 32 px in windows under 600 px. The page toolbar has it built in.
+
+<Canvas of={LogoStories.Large} />
+
+**`small`** is for the foot of the word card: 20 px high. Never make it smaller.
+
+<Canvas of={LogoStories.Small} />
+
+## How to use it
+
+- **Leave at least 8 px free** around it.
+- **Put it on `surface`, `surface-container` or `--lh-ground`.** It follows light and dark by itself.
+- **Screen readers** say "LinguaHog".
+
+## On the word card
+
+Yes, `small`.
+
+## Which file to edit
+
+In `libs/ui/src/logo/`: `logo.component.svg` is the drawing, copied from the design, and `logo.component.scss` has its colours and sizes. It is the drawing for 40 px and under. The design has another one for larger sizes.

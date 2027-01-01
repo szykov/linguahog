@@ -1,0 +1,53 @@
+@use '@angular/material' as mat;
+@use '@linguahog/design-system/styles' as lh;
+
+// Two rows: the logo and the account button, then the pages.
+@mixin -narrow {
+    @include mat.toolbar-overrides(
+        (
+            // Both, because Material switches at 599px, and a zoomed window can be 599.5px wide.
+            standard-height: auto,
+            mobile-height: auto
+        )
+    );
+
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: lh.$spacing-4;
+    padding: lh.$spacing-8;
+
+    // The Tab key follows the screen. In the markup, the account button is last.
+    reading-flow: grid-rows;
+}
+
+:host {
+    display: block;
+}
+
+// Material has no token for the space inside.
+.page-toolbar {
+    gap: lh.$spacing-24;
+    padding-inline: lh.$spacing-24;
+
+    @media (width < 600px) {
+        @include -narrow;
+    }
+}
+
+// The links stand closer to the edge than the logo.
+.page-toolbar__logo {
+    @media (width < 600px) {
+        margin-inline-start: lh.$spacing-8;
+    }
+}
+
+.page-toolbar__pages {
+    display: flex;
+    flex: 1;
+    gap: lh.$spacing-4;
+
+    @media (width < 600px) {
+        flex-wrap: wrap;
+        grid-area: 2 / 1 / auto / -1;
+    }
+}

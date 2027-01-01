@@ -1,0 +1,29 @@
+@use '@angular/material' as mat;
+@use '../../../variables/height';
+
+/// Page tabs: `mat-tab-nav-bar`.
+@mixin styles {
+    @include mat.tabs-overrides(
+        (
+            container-height: height.$height-field,
+            active-indicator-height: height.$height-current-line,
+            divider-color: var(--mat-sys-outline-variant),
+            inactive-label-text-color: var(--mat-sys-on-surface-variant),
+            inactive-hover-label-text-color: var(--mat-sys-on-surface-variant),
+            inactive-focus-label-text-color: var(--mat-sys-on-surface-variant),
+            // The wash of hover. Material fixes its strength at 4%.
+            inactive-ripple-color: var(--mat-sys-primary),
+            // A click on the open tab does nothing, so it has no wash.
+            active-ripple-color: transparent
+        )
+    );
+
+    // The ring shows focus, so there is no wash. Material has no token for that.
+    [mat-tab-link]:focus-visible {
+        @include mat.tabs-overrides(
+            (
+                inactive-ripple-color: transparent
+            )
+        );
+    }
+}

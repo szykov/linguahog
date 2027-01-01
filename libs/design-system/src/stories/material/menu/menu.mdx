@@ -1,0 +1,41 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as MenuStories from './menu.stories';
+
+<Meta of={MenuStories} />
+
+# Menu
+
+What people can do with one word.
+
+## When to use it
+
+- **Use it** for several actions on one thing, such as a saved word.
+- **For a single action,** use a button.
+- **To pick a value,** use a Select.
+
+## Stories
+
+- **Give the button and the menu a name** that says which word they are for.
+- **Each row has an icon:** add `matMenuItemIcon` and `size="20"` to the `svg`.
+- **A row that opens a page** is a link. All others are buttons.
+- **Remove stands last,** after a `mat-divider`.
+
+<Canvas of={MenuStories.Default} />
+
+The stories Open and Disabled are only in the sidebar: here their menus would lie over the page.
+
+A menu opens at the end of the page. A class on a parent of its button doesn't reach it: pass it through the `class` of `mat-menu`.
+
+## On the word card
+
+No. It opens in an overlay.
+
+## Which file to edit
+
+`src/styles/theme/material/components/_menu.scss`. The space after an icon is in `src/styles/theme/custom/_icon.scss`.
+
+## Links
+
+- [Material Design 3: menus](https://m3.material.io/components/menus/overview)
+- [Angular Material: menu](https://material.angular.dev/components/menu/overview)

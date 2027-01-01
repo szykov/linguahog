@@ -1,0 +1,57 @@
+@use '@angular/material' as mat;
+@use '../../../primitives/spacing';
+@use '../../../variables/height';
+
+// Through the toolbar, because its text colour is stronger than the button's own token.
+@mixin -link-color($color) {
+    @include mat.toolbar-overrides(
+        (
+            container-text-color: $color
+        )
+    );
+}
+
+// A text button has no token for a line.
+@mixin -current {
+    @include -link-color(var(--mat-sys-on-surface));
+    @include mat.button-overrides(
+        (
+            text-container-shape: 0
+        )
+    );
+
+    box-shadow: inset 0 (-(height.$height-current-line)) 0 var(--mat-sys-primary);
+
+    // High contrast removes shadows. Not a border everywhere, because it would push the text up.
+    @media (forced-colors: active) {
+        border-block-end: height.$height-current-line solid;
+    }
+}
+
+@mixin -links {
+    @include -link-color(var(--mat-sys-primary));
+    @include mat.button-overrides(
+        (
+            text-container-height: height.$height-icon-button,
+            text-horizontal-padding: spacing.$spacing-16
+        )
+    );
+
+    [aria-current='page'] {
+        @include -current;
+    }
+}
+
+/// Every toolbar, and the links to pages in its `nav`. The layout of a page's toolbar is in `lh-page-toolbar`.
+@mixin styles {
+    @include mat.toolbar-overrides(
+        (
+            // Material makes it lower in a narrow window.
+            mobile-height: height.$height-toolbar
+        )
+    );
+
+    mat-toolbar nav {
+        @include -links;
+    }
+}

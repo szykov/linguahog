@@ -16,6 +16,12 @@
         margin-inline: spacing.$spacing-16 spacing.$spacing-8;
     }
 
+    // Space before the text of a menu row.
+    svg[matMenuItemIcon] {
+        flex-shrink: 0;
+        margin-inline-end: spacing.$spacing-12;
+    }
+
     // In the middle of the holder. Otherwise it stands on the line of the text, a little too high.
     [matChipAvatar]:has(> svg) {
         display: grid;

@@ -22,10 +22,11 @@ In windows under 600 px the pages get a row of their own, and everything stays i
 ## How to use it
 
 - **The logo** is already in it.
-- **The pages** are links with `matButton`, in any place inside. They land in a `nav`. In an `@for`, give each link a block of its own.
+- **The pages** are links with `matButton`, directly inside. They land in a `nav`.
+- **In an `@if` or `@for`,** each link needs a block of its own. Angular puts a block with several elements at the end, outside the `nav`.
 - **Mark the page people are on** with `aria-current="page"`: that also draws the line under it. With the router, `ariaCurrentWhenActive="page"` on a `routerLinkActive` does it.
 - **`label`** is the name of the `nav` for screen readers, such as "Pages".
-- **The account button** is an icon button. Everything without `matButton` stands at the end.
+- **The account button** is an icon button, and stands at the end. There is room for only one.
 
 ## Keyboard
 

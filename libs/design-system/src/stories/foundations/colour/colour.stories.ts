@@ -53,7 +53,7 @@ const toColour = (name: string, value: string): Colour => {
 
 const roles = sassValues('role');
 
-// The first word that is in the name of a role decides its table, so `on-primary-fixed` is in Fixed.
+/** The first word that is in the name of a role decides its table, so `on-primary-fixed` is in Fixed. */
 const familyOf = (role: string): string => {
     const families = ['fixed', 'inverse', 'primary', 'secondary', 'tertiary', 'error'];
 

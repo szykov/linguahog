@@ -33,7 +33,7 @@ $-styles: (
     label-small: weight.$semi-bold 14px 20px 0.1px
 );
 
-/// Turns px into rem for pages, such as 24px into 1.5rem. With `$unit: px`, for the word card, nothing changes.
+// Turns px into rem for pages, such as 24px into 1.5rem. With `$unit: px`, for the word card, nothing changes.
 @function -in-unit($length, $unit) {
     // A 0 without a unit, divided by 16px, would give broken CSS.
     @if $unit == px or math.is-unitless($length) {
@@ -43,7 +43,7 @@ $-styles: (
     @return math.div($length, 16px) * 1rem;
 }
 
-/// The six variables Material has for each style. It does not build the first from the others, so all are set.
+// The variables Material has for each style. It does not build the first from the others, so all are set.
 @function -variables($unit, $big-title-font) {
     $variables: ();
 

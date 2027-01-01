@@ -11,7 +11,7 @@ $-material: mat.define-theme();
     @error 'Angular Material no longer lists its names under `#{$-key}`. Find the new place for `_overrides.scss`.';
 }
 
-/// Names that are in the list, but that `mat.theme-overrides` ignores.
+// Names that are in the list, but that `mat.theme-overrides` ignores.
 @function -is-ignored($name) {
     $others: density-scale, neutral10, neutral-variant20;
 

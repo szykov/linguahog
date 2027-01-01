@@ -1,6 +1,6 @@
 import shared from '../../eslint.config.mjs';
 
-// Angular Material modules that open an overlay. The card must not use them.
+/** Angular Material modules that open an overlay. The card must not use them. */
 const overlayModules = [
     'autocomplete',
     'bottom-sheet',

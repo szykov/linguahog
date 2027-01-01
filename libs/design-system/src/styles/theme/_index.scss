@@ -6,7 +6,7 @@
 @use 'custom/text';
 @use 'material';
 
-/// What both themes share.
+// What both themes share.
 @mixin -theme($text-styles) {
     // For all text that sets no colour of its own, such as the text in a card: Material has no token for that.
     color: var(--mat-sys-on-surface);

@@ -77,7 +77,7 @@ If there was no review, don't try again: tell the user why and go on with the PR
 ## Skills
 
 - This file wins where a skill disagrees with it.
-- `.claude/skills` is third-party text, pinned in `skills-lock.json`. Do not edit it by hand.
+- `.claude/skills` is third-party text, pinned in `skills-lock.json`. Do not edit it by hand. Only `repo-rules` is ours: it holds the rules for reviews that no other repository has, and says how to add one.
 - `angular-developer` assumes an Angular CLI app. There is none here: ignore its `ng` commands and use `pnpm check` where it says `ng build`.
 - `code-standards:web-guides`: load it before you write code on one of its topics, such as dark mode or showing status with color.
 - `coderabbit-review`: load it only for help with the CLI's output or a login problem. When the user asks for a review, run `/code-standards:branch-review`.

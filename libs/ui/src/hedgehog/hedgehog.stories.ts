@@ -159,11 +159,11 @@ const onDialog = {
     template: `<button lhDeleteAccount matButton class="lh-button--danger" type="button">Delete account</button>`
 };
 
-/** The element that people see 5 px below the top of his drawing, where the dialog would cut him off. */
-const elementAtHisSpines = (hedgehog: Element): Element | null => {
-    const { left, top, width } = hedgehog.getBoundingClientRect();
+/** What people see 17 px above the dialog, where he shows his spines unless the dialog cuts him off. */
+const elementAboveDialog = (dialog: Element, hedgehog: Element): Element | null => {
+    const { left, width } = hedgehog.getBoundingClientRect();
 
-    return document.elementFromPoint(left + width / 2, top + 5);
+    return document.elementFromPoint(left + width / 2, dialog.getBoundingClientRect().top - 17);
 };
 
 /** He stands out above the dialog, and Enter doesn't delete by accident. */
@@ -175,7 +175,7 @@ export const OnDialog: Story = {
 
         if (hedgehog === null) throw new Error('The hedgehog is not in the dialog.');
 
-        await waitFor(async () => expect(elementAtHisSpines(hedgehog)?.closest('lh-hedgehog')).toBe(hedgehog));
+        await waitFor(async () => expect(elementAboveDialog(dialog, hedgehog)?.closest('lh-hedgehog')).toBe(hedgehog));
         await expect(within(dialog).getByRole('button', { name: 'Keep it' })).toHaveFocus();
     }
 };

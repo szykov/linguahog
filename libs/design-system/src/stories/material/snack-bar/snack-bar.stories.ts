@@ -45,8 +45,7 @@ const open = {
     template: `<button matButton="outlined" lhSnackBarTrigger openAtOnce type="button">Remove word</button>`
 };
 
-// Material hides a new snack bar from screen readers for 150 ms and then announces it. The check runs in between and would report
-// the button. The other rules stay on.
+// Material keeps a new snack bar `aria-hidden` for 150 ms, and the check runs before that ends.
 const isNotAnnouncedYet = { id: 'aria-hidden-focus', enabled: false };
 const config = { rules: [isNotAnnouncedYet] };
 const a11y = { config };

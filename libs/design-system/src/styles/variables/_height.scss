@@ -1,12 +1,15 @@
 // Heights of controls and rows. Always px, like spacing.
 
+// Line under the open page, in page tabs and in the toolbar.
+$height-current-line: 3px;
+
 // Chip, small icon button.
 $height-chip: 32px;
 
 // Button, button toggle, joined tabs.
 $height-button: 36px;
 
-// Icon button, tree row.
+// Icon button, tree row, link in the toolbar.
 $height-icon-button: 40px;
 
 // Field, page tabs.

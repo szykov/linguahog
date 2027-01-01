@@ -6,8 +6,7 @@
     @include mat.tabs-overrides(
         (
             container-height: height.$height-field,
-            // As under the open page in the toolbar.
-            active-indicator-height: 3px,
+            active-indicator-height: height.$height-current-line,
             divider-color: var(--mat-sys-outline-variant),
             inactive-label-text-color: var(--mat-sys-on-surface-variant),
             inactive-hover-label-text-color: var(--mat-sys-on-surface-variant),

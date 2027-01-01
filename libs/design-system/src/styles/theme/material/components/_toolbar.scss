@@ -1,14 +1,11 @@
 @use '@angular/material' as mat;
-@use '../../../primitives/corner';
 @use '../../../primitives/spacing';
 @use '../../../variables/height';
 
-// Height of the links, and of the line under the page people are on.
 $-link: (
     text-container-height: height.$height-icon-button,
     text-horizontal-padding: spacing.$spacing-16
 );
-$-line: 3px;
 
 // Material gives buttons in a toolbar the text colour of the toolbar, and that is stronger than the button's own token.
 @mixin -link-color($color) {
@@ -47,15 +44,18 @@ $-line: 3px;
     grid-template-columns: 1fr auto;
     gap: spacing.$spacing-4;
     padding: spacing.$spacing-8;
-    padding-inline-start: spacing.$spacing-16;
 
     // The Tab key goes the way people see it, and not the way of the markup, where the account button is last.
     reading-flow: grid-rows;
 
+    // The padding is that of the links. The logo needs more.
+    > :first-child {
+        margin-inline-start: spacing.$spacing-8;
+    }
+
     nav {
         flex-wrap: wrap;
         grid-area: 2 / 1 / auto / -1;
-        margin-inline-start: -#{spacing.$spacing-8};
     }
 }
 
@@ -68,7 +68,7 @@ $-line: 3px;
         )
     );
 
-    box-shadow: inset 0 (-$-line) 0 var(--mat-sys-primary);
+    box-shadow: inset 0 (-(height.$height-current-line)) 0 var(--mat-sys-primary);
 }
 
 @mixin styles {

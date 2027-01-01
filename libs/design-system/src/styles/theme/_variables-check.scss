@@ -9,8 +9,10 @@
 // Stops unless the Sass variable holds the variable of the same name. The build already checks the names in `$roles` and in the
 // text styles against Material.
 @mixin -check($file, $name, $value) {
-    @if '#{$value}' != 'var(--mat-sys-#{$name})' {
-        @error 'variables/#{$file}: `$#{$name}` must be `var(--mat-sys-#{$name})`, not `#{$value}`.';
+    $variable: '--mat-sys-#{$name}';
+
+    @if '#{$value}' != 'var(#{$variable})' {
+        @error 'variables/#{$file}: `$#{$name}` must be `var(#{$variable})`, not `#{$value}`.';
     }
 }
 

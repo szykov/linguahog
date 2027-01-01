@@ -16,6 +16,7 @@
 @use 'select';
 @use 'slide-toggle';
 @use 'snack-bar';
+@use 'toolbar';
 
 /// Includes the mixin `styles` of every file in this folder.
 @mixin styles {
@@ -37,4 +38,5 @@
     @include select.styles;
     @include slide-toggle.styles;
     @include snack-bar.styles;
+    @include toolbar.styles;
 }

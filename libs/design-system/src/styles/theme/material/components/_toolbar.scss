@@ -1,0 +1,96 @@
+@use '@angular/material' as mat;
+@use '../../../primitives/corner';
+@use '../../../primitives/spacing';
+@use '../../../variables/height';
+
+// Height of the links, and of the line under the page people are on.
+$-link: (
+    text-container-height: height.$height-icon-button,
+    text-horizontal-padding: spacing.$spacing-16
+);
+$-line: 3px;
+
+// Material gives buttons in a toolbar the text colour of the toolbar, and that is stronger than the button's own token.
+@mixin -link-color($color) {
+    @include mat.toolbar-overrides(
+        (
+            container-text-color: $color
+        )
+    );
+}
+
+// Material has no token for the space inside, and no second row for the same markup.
+@mixin -wide {
+    gap: spacing.$spacing-24;
+    padding-inline: spacing.$spacing-24;
+
+    nav {
+        @include -link-color(var(--mat-sys-primary));
+
+        display: flex;
+        flex: 1;
+        gap: spacing.$spacing-4;
+    }
+}
+
+// Logo and account first, the pages below them. Both heights, because Material changes from one to the other at 599px, and
+// a zoomed window can be 599.5px wide.
+@mixin -narrow {
+    @include mat.toolbar-overrides(
+        (
+            standard-height: auto,
+            mobile-height: auto
+        )
+    );
+
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: spacing.$spacing-4;
+    padding: spacing.$spacing-8;
+    padding-inline-start: spacing.$spacing-16;
+
+    // The Tab key goes the way people see it, and not the way of the markup, where the account button is last.
+    reading-flow: grid-rows;
+
+    nav {
+        flex-wrap: wrap;
+        grid-area: 2 / 1 / auto / -1;
+        margin-inline-start: -#{spacing.$spacing-8};
+    }
+}
+
+// A text button has no token for a line.
+@mixin -current {
+    @include -link-color(var(--mat-sys-on-surface));
+    @include mat.button-overrides(
+        (
+            text-container-shape: 0
+        )
+    );
+
+    box-shadow: inset 0 (-$-line) 0 var(--mat-sys-primary);
+}
+
+@mixin styles {
+    @include mat.toolbar-overrides(
+        (
+            // Material makes it lower in a narrow window.
+            mobile-height: height.$height-toolbar
+        )
+    );
+
+    // For the top of a page: the logo, a `nav` with the pages as text buttons, and the account button.
+    .lh-toolbar {
+        @include mat.button-overrides($-link);
+        @include -wide;
+
+        @media (width < 600px) {
+            @include -narrow;
+        }
+
+        // The page people are on.
+        [aria-current='page'] {
+            @include -current;
+        }
+    }
+}

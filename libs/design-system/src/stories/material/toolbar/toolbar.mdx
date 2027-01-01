@@ -1,0 +1,40 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as ToolbarStories from './toolbar.stories';
+
+<Meta of={ToolbarStories} />
+
+# Toolbar
+
+The top of our own pages: the logo, the pages and the account button.
+
+## When to use it
+
+- **Use it** once, at the top of a page.
+- **For pages inside one section,** use Page tabs below it.
+
+## Stories
+
+- **Our class `lh-toolbar`** on the toolbar sets the space in it, and gives the pages a row of their own in windows under 600 px. Everything stays in view at 320 px.
+- **Keep the order** of the markup: the logo, the `nav`, the account button. It is the same for wide and narrow windows.
+- **The pages are text buttons** in a `nav` with a name. Mark the one people are on with `aria-current="page"`: that also draws the line under it. With the router, `ariaCurrentWhenActive="page"` on a `routerLinkActive` does it.
+- **The logo** is text here, because the design system can't import our own components. On a page, use `lh-logo`: Components/Logo in `pnpm storybook:ui` shows it in the toolbar.
+
+<Canvas of={ToolbarStories.Default} />
+
+The story Narrow, in a window of 320 px, is only in the sidebar: a docs page has one width for all its stories.
+
+The class also changes every text button inside the toolbar. Menus open outside it, so it doesn't reach them.
+
+## On the word card
+
+No. It has its own header.
+
+## Which file to edit
+
+`src/styles/theme/material/components/_toolbar.scss`.
+
+## Links
+
+- [Material Design 3: app bars](https://m3.material.io/components/app-bars/overview)
+- [Angular Material: toolbar](https://material.angular.dev/components/toolbar/overview)

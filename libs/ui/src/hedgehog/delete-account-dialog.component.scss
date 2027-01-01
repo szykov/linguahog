@@ -5,6 +5,6 @@
     position: fixed;
     align-self: flex-end;
 
-    // 22 of his 25px stand above the dialog.
+    // Lifts him over the edge, so that only his paws lie on the dialog.
     margin: -22px lh.$spacing-24 0 0;
 }

@@ -2,7 +2,7 @@
 @use '../../../primitives/spacing';
 @use '../../../variables/shadow';
 
-// At most 480px, with 16px free on each side of the window.
+// Never touches the sides of a narrow window.
 $-width: min(480px, calc(100vw - 2 * #{spacing.$spacing-16}));
 
 // `small` is for windows under 600px. The minimum keeps a dialog with a short text as wide.
@@ -16,7 +16,7 @@ $-width: min(480px, calc(100vw - 2 * #{spacing.$spacing-16}));
     );
 }
 
-// Gives 24px around, 12px under the title and 20px above the buttons: Material adds the rest.
+// Makes up for the space that Material itself adds around the title and above the buttons.
 @mixin -padding {
     @include mat.dialog-overrides(
         (

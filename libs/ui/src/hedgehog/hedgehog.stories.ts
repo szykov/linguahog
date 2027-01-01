@@ -159,7 +159,7 @@ const onDialog = {
     template: `<button lhDeleteAccount matButton class="lh-button--danger" type="button">Delete account</button>`
 };
 
-/** What people see 17 px above the dialog: his spines, unless it cuts him off. */
+/** What people see just above the dialog: his spines, unless it cuts him off. */
 const elementAboveDialog = (dialog: Element, hedgehog: Element): Element | null => {
     const { left, width } = hedgehog.getBoundingClientRect();
 

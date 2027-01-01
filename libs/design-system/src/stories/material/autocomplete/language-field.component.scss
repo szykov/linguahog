@@ -10,8 +10,7 @@
 }
 
 .language-field__label {
-    font: lh.$text-label-large;
-    letter-spacing: lh.$text-label-large-tracking;
+    @include lh.text(label-large);
 }
 
 .language-field__hint {

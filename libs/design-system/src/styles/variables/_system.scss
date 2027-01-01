@@ -1,5 +1,4 @@
-// The CSS variables of the theme, as Sass variables: a typo in `var(…)` builds without an error, one in a Sass variable stops
-// the build. Only those we use. To add one, name it after its CSS variable: `theme/_system-check.scss` compares the two.
+// The theme's CSS variables as Sass variables, because a typo in `var(…)` builds without an error.
 
 // Material's colour roles.
 $color-background: var(--mat-sys-background);
@@ -46,7 +45,6 @@ $text-body-large-line-height: var(--mat-sys-body-large-line-height);
 $text-body-large-size: var(--mat-sys-body-large-size);
 $text-body-large-tracking: var(--mat-sys-body-large-tracking);
 $text-body-large-weight: var(--mat-sys-body-large-weight);
-$text-label-large: var(--mat-sys-label-large);
 $text-label-large-font: var(--mat-sys-label-large-font);
 $text-label-large-line-height: var(--mat-sys-label-large-line-height);
 $text-label-large-size: var(--mat-sys-label-large-size);

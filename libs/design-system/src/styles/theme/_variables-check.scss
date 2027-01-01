@@ -11,8 +11,9 @@
 @mixin -check($file, $name, $value) {
     $variable: '--mat-sys-#{$name}';
 
-    @if '#{$value}' != 'var(#{$variable})' {
-        @error 'variables/#{$file}: `$#{$name}` must be `var(#{$variable})`, not `#{$value}`.';
+    // `inspect` keeps quotation marks, which would end up in the CSS and break it.
+    @if meta.inspect($value) != 'var(#{$variable})' {
+        @error 'variables/#{$file}: `$#{$name}` must be `var(#{$variable})`, not `#{meta.inspect($value)}`.';
     }
 }
 

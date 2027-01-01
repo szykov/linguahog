@@ -1,7 +1,7 @@
-@use '../primitives/color' as *;
+@use '../../primitives/color' as *;
 
 // Material's colour roles, for `mat.theme-overrides`.
-$roles: (
+$colors: (
     primary: light-dark($green-38, $green-85),
     on-primary: light-dark($white, $moss-9),
     primary-container: light-dark($green-87, $green-40),

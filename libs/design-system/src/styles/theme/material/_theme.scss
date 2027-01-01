@@ -1,8 +1,8 @@
 @use 'sass:map';
 @use '@angular/material' as mat;
 @use '../../primitives/palette';
-@use '../../variables/color-roles';
 @use '../../variables/focus';
+@use 'colors';
 @use 'corners';
 @use 'overrides';
 @use 'shadows';
@@ -28,7 +28,7 @@ $-palette: map.merge(
             density: 0
         )
     );
-    @include overrides.theme-overrides(color-roles.$roles);
+    @include overrides.theme-overrides(colors.$colors);
     @include overrides.theme-overrides($text-styles);
     @include overrides.theme-overrides(corners.$corners);
     @include overrides.theme-overrides(shadows.$shadows);

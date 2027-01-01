@@ -2,17 +2,16 @@
 
 Values with a meaning. A name here says what a value is for, so its value can change without renaming it everywhere.
 
-| File                | What it holds                                                                                                                              |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `_color.scss`       | Every colour a stylesheet may use: Material's roles, such as `$primary`, and our own, such as `$gold`                                      |
-| `_color-roles.scss` | The values of Material's colour roles. Only the theme reads them                                                                           |
-| `_state.scss`       | How strong hover and pressed are                                                                                                           |
-| `_typescale.scss`   | Material's 15 text styles with our values, and the two sets made from them. Also single values, such as `$body-large-size`                 |
-| `_shadow.scss`      | Shadows by height: `$shadow-low` for panels, `$shadow-middle` for menus and elevated buttons, `$shadow-high` for the word card and dialogs |
-| `_height.scss`      | Heights of controls and rows, such as `$height-button`                                                                                     |
-| `_focus.scss`       | Width and colour of the focus ring                                                                                                         |
-| `_icon.scss`        | Icon sizes for Material's size tokens: `$icon-chip`, `$icon-text` and `$icon-alone`                                                        |
-| `_motion.scss`      | Durations, and a mixin that turns animations off for people who don't want them                                                            |
+| File              | What it holds                                                                                                                              |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `_color.scss`     | Every colour a stylesheet may use: Material's roles, such as `$primary`, and our own, such as `$gold`                                      |
+| `_state.scss`     | How strong hover and pressed are                                                                                                           |
+| `_typescale.scss` | Material's 15 text styles with our values, and the two sets made from them. Also single values, such as `$body-large-size`                 |
+| `_shadow.scss`    | Shadows by height: `$shadow-low` for panels, `$shadow-middle` for menus and elevated buttons, `$shadow-high` for the word card and dialogs |
+| `_height.scss`    | Heights of controls and rows, such as `$height-button`                                                                                     |
+| `_focus.scss`     | Width and colour of the focus ring                                                                                                         |
+| `_icon.scss`      | Icon sizes for Material's size tokens: `$icon-chip`, `$icon-text` and `$icon-alone`                                                        |
+| `_motion.scss`    | Durations, and a mixin that turns animations off for people who don't want them                                                            |
 
 ## Colours
 
@@ -22,7 +21,7 @@ Every colour is a pair, light first, then dark. The values come from `primitives
 primary: light-dark($green-38, $green-85);
 ```
 
-- **Material's roles** get their values in `_color-roles.scss`. Stylesheets use `color.$primary` from `_color.scss`, which holds `var(--mat-sys-primary)`.
+- **Material's roles** get their values in `theme/material/_colors.scss`. Stylesheets use `color.$primary` from `_color.scss`, which holds `var(--mat-sys-primary)`.
 - **Our own colours,** which Material has no role for, are only in `_color.scss`: `color.$disabled-text` holds the pair itself. They need no CSS variable, because both themes have the same value. Add one only if no role fits.
 - **Check the contrast yourself** when you change a value, in light and in dark. Material doesn't do it for values we set.
 - **The roles are values of their own,** not tones of the palette. Changing a tone in `primitives/_palette.scss` doesn't change them.

@@ -30,7 +30,7 @@ An arrow means "is used by". Imports never go the other way, because Sass stops 
 
 - **Import the file you need** with a relative path, such as `@use '../../../primitives/corner';`. Inside `styles/`, never import `_index.scss`: that makes a circle.
 - **Files in one folder don't import each other,** except an `_index.scss`, which collects them, and `_theme.scss`, which puts the files beside it together. In `variables/`, `_color.scss` also imports `_state.scss`, and `_focus.scss` imports `_color.scss`.
-- **Colours in component files come from `variables/_color.scss`,** such as `color.$primary` or `color.$disabled-text`. Never from `variables/_color-roles.scss`: a fixed value doesn't follow later changes to the theme.
+- **Colours in component files come from `variables/_color.scss`,** such as `color.$primary` or `color.$disabled-text`. Never from `theme/material/_colors.scss`: a fixed value doesn't follow later changes to the theme.
 - **Stories import `styles/`,** never the other way round. Other projects import only the package, `@linguahog/design-system/styles`.
 
 ## Using it from another project

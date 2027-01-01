@@ -3,10 +3,10 @@
 @use 'sass:meta';
 @use 'sass:string';
 @use '../variables/color';
-@use '../variables/color-roles';
 @use '../variables/typescale';
+@use 'material/colors';
 
-// Stops unless the Sass variable holds the variable of the same name. The build already checks the names in `$roles` and in the
+// Stops unless the Sass variable holds the variable of the same name. The build already checks the names in `$colors` and in the
 // text styles against Material.
 @mixin -check($file, $name, $value) {
     $variable: '--mat-sys-#{$name}';
@@ -17,7 +17,7 @@
 }
 
 @each $name, $value in meta.module-variables('color') {
-    @if map.has-key(color-roles.$roles, $name) {
+    @if map.has-key(colors.$colors, $name) {
         @include -check('_color.scss', $name, $value);
     } @else if string.index('#{$value}', 'var(') {
         @error 'variables/_color.scss: Material has no colour role for `$#{$name}`, so it can\'t be `#{$value}`. Check the spelling.';

@@ -3,7 +3,7 @@
 
 // Every colour a stylesheet may use. `theme/_variables-check.scss` stops the build on a typo in this file.
 
-// Material's colour roles. They hold the variable, and its value comes from `_color-roles.scss`.
+// Material's colour roles. They hold the variable, and its value comes from `theme/material/_colors.scss`.
 $background: var(--mat-sys-background);
 $error: var(--mat-sys-error);
 $inverse-on-surface: var(--mat-sys-inverse-on-surface);

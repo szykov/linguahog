@@ -57,6 +57,23 @@ Peeking, on a message box. He is awake in light and in dark.
 - **Light or dark** comes from `color-scheme`. There is no input for it.
 - **Peeking on something new:** place him 24 px from the right, with his lower 3 px inside the border. His body then ends where the border begins, and only his paws reach over it. Leave room for him above.
 
+**On a dialog,** put him first in the template, before the title, with a class of yours:
+
+```html
+<lh-hedgehog class="delete-account-dialog__hedgehog" pose="peeking" />
+<h2 matDialogTitle>Delete your account?</h2>
+```
+
+```scss
+.delete-account-dialog__hedgehog {
+    position: fixed;
+    align-self: flex-end;
+    margin: -22px lh.$spacing-24 0 0;
+}
+```
+
+A dialog cuts off what sticks out of it, but not what is `fixed`. Don't set `top` or `right`: without them he stays on the edge of the dialog. He appears when the dialog has finished opening. He only looks on there: the text is plain, without "I". The story On Dialog shows him, only in the sidebar, because it would lie over this page. The page Dialog in `pnpm storybook` has the rules for dialogs.
+
 ## Screen readers
 
 They don't notice him. What he shows must also be there in words.

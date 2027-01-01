@@ -1,0 +1,45 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as SnackBarStories from './snack-bar.stories';
+
+<Meta of={SnackBarStories} />
+
+# Snack bar
+
+Something small is done, and people can undo it.
+
+## When not to use it
+
+- **Anything people must read,** such as an error: use the message box, in `libs/ui`.
+- **Something that can't be undone:** ask first, with a dialog.
+
+## Stories
+
+The button opens it.
+
+<Canvas of={SnackBarStories.Default} />
+
+The story Open is only in the sidebar: here the snack bar would lie over the page.
+
+## How to use it
+
+```ts
+this.snackBar.open('Removed “stærk”', 'Undo');
+```
+
+- **Name the word,** so people see what happened: Removed “stærk”.
+- **Don't set a `duration`.** People who use a screen reader or the keyboard need time to reach "Undo".
+- **It never takes the focus.** Screen readers read it out.
+
+## On the word card
+
+No. It is an overlay.
+
+## Which file to edit
+
+`src/styles/theme/material/components/_snack-bar.scss`, for the focus ring of the button. Colours, corners and text come from the theme. Nothing changes the shadow.
+
+## Links
+
+- [Material Design 3: snackbar](https://m3.material.io/components/snackbar/overview)
+- [Angular Material: snack bar](https://material.angular.dev/components/snack-bar/overview)

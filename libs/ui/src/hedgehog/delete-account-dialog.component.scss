@@ -1,0 +1,11 @@
+@use '@linguahog/design-system/styles' as lh;
+
+// `fixed`, so that the dialog doesn't cut him off. Without `top` or `right` he stays on its edge.
+.delete-account-dialog__hedgehog {
+    position: fixed;
+    align-self: flex-end;
+
+    // Lifts him over the edge, so that only his paws lie on the dialog.
+    margin-block-start: -22px;
+    margin-inline-end: lh.$spacing-24;
+}

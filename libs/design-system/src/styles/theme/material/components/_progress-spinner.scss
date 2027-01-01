@@ -1,0 +1,10 @@
+@use '@angular/material' as mat;
+
+/// The colour of the button's text, also when disabled.
+@mixin styles {
+    @include mat.progress-spinner-overrides(
+        (
+            active-indicator-color: currentColor
+        )
+    );
+}

@@ -1,11 +1,13 @@
 import { Component, ViewEncapsulation } from '@angular/core';
+import { MatButton } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
-import { expect } from 'storybook/test';
+import { expect, screen, waitFor, within } from 'storybook/test';
 
 import { MessageBoxComponent } from '../message-box/message-box.component';
+import { DeleteAccountDirective } from './delete-account.directive';
 import { HedgehogComponent } from './hedgehog.component';
 
 /** With `ShadowDom`, Angular puts the styles of the hedgehog into the shadow root, as on the word card. */
@@ -17,7 +19,7 @@ import { HedgehogComponent } from './hedgehog.component';
 })
 class ShadowRootDemoComponent {}
 
-const imports = [HedgehogComponent, MatCardModule, MessageBoxComponent, ShadowRootDemoComponent];
+const imports = [DeleteAccountDirective, HedgehogComponent, MatButton, MatCardModule, MessageBoxComponent, ShadowRootDemoComponent];
 
 const meta: Meta<HedgehogComponent> = {
     title: 'Components/Hedgehog',
@@ -150,6 +152,33 @@ export const Peeking: Story = {
     render: () => peeking,
     play: async ({ canvas }) => {
         await expect(canvas.getByRole('status').querySelector('.hedgehog--peeking')).toBeVisible();
+    }
+};
+
+const onDialog = {
+    template: `<button lhDeleteAccount matButton class="lh-button--danger" type="button">Delete account</button>`
+};
+
+/** What people see just above the dialog: his spines, unless it cuts him off. */
+const elementAboveDialog = (dialog: Element, hedgehog: Element): Element | null => {
+    const { left, width } = hedgehog.getBoundingClientRect();
+
+    return document.elementFromPoint(left + width / 2, dialog.getBoundingClientRect().top - 17);
+};
+
+/** He stands out above the dialog, and Enter doesn't delete by accident. */
+export const OnDialog: Story = {
+    render: () => onDialog,
+    play: async () => {
+        const dialog = await screen.findByRole('alertdialog', { name: 'Delete your account?' });
+        const hedgehog = dialog.querySelector('lh-hedgehog');
+
+        if (hedgehog === null) throw new Error('The hedgehog is not in the dialog.');
+
+        await waitFor(async () => expect(elementAboveDialog(dialog, hedgehog)?.closest('lh-hedgehog')).toBe(hedgehog));
+        // His paws lie on the dialog, so he doesn't float above it.
+        await expect(hedgehog.getBoundingClientRect().bottom).toBeGreaterThan(dialog.getBoundingClientRect().top);
+        await expect(within(dialog).getByRole('button', { name: 'Keep it' })).toHaveFocus();
     }
 };
 

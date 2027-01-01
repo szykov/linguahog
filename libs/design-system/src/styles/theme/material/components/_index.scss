@@ -4,15 +4,18 @@
 @use 'card';
 @use 'checkbox';
 @use 'chips';
+@use 'dialog';
 @use 'divider';
 @use 'expansion';
 @use 'form-field';
 @use 'icon-button';
 @use 'list';
 @use 'option';
+@use 'progress-spinner';
 @use 'radio';
 @use 'select';
 @use 'slide-toggle';
+@use 'snack-bar';
 
 /// Includes the mixin `styles` of every file in this folder.
 @mixin styles {
@@ -22,13 +25,16 @@
     @include card.styles;
     @include checkbox.styles;
     @include chips.styles;
+    @include dialog.styles;
     @include divider.styles;
     @include expansion.styles;
     @include form-field.styles;
     @include icon-button.styles;
     @include list.styles;
     @include option.styles;
+    @include progress-spinner.styles;
     @include radio.styles;
     @include select.styles;
     @include slide-toggle.styles;
+    @include snack-bar.styles;
 }

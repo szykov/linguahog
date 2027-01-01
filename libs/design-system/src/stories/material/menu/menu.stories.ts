@@ -2,6 +2,7 @@ import { Directive, afterNextRender, inject } from '@angular/core';
 import { MatIconButton } from '@angular/material/button';
 import { MatDivider } from '@angular/material/divider';
 import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
+import { MatTooltip } from '@angular/material/tooltip';
 
 import { LucideEllipsisVertical, LucideSquareArrowUpRightExit, LucideTrash, LucideVolume2, LucideVolumeX } from '@lucide/angular';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
@@ -20,7 +21,7 @@ class OpenAtOnceDirective {
 }
 
 const icons = [LucideEllipsisVertical, LucideSquareArrowUpRightExit, LucideTrash, LucideVolume2, LucideVolumeX];
-const imports = [...icons, MatDivider, MatIconButton, MatMenu, MatMenuItem, MatMenuTrigger, OpenAtOnceDirective];
+const imports = [...icons, MatDivider, MatIconButton, MatMenu, MatMenuItem, MatMenuTrigger, MatTooltip, OpenAtOnceDirective];
 
 const meta: Meta<MatMenu> = {
     title: 'Material/Menu',
@@ -34,7 +35,7 @@ type Story = StoryObj<MatMenu>;
 
 const closed = {
     template: `
-        <button matIconButton type="button" aria-label="More about stærk" [matMenuTriggerFor]="more">
+        <button matIconButton matTooltip="More about stærk" aria-label="More about stærk" type="button" [matMenuTriggerFor]="more">
             <svg lucideEllipsisVertical></svg>
         </button>
         <mat-menu #more aria-label="More about stærk">
@@ -51,7 +52,7 @@ export const Default: Story = { render: () => closed };
 
 const open = {
     template: `
-        <button matIconButton lhOpenAtOnce type="button" aria-label="More about stærk" [matMenuTriggerFor]="more">
+        <button matIconButton lhOpenAtOnce matTooltip="More about stærk" aria-label="More about stærk" type="button" [matMenuTriggerFor]="more">
             <svg lucideEllipsisVertical></svg>
         </button>
         <mat-menu #more aria-label="More about stærk">
@@ -68,7 +69,7 @@ export const Open: Story = { render: () => open };
 
 const disabled = {
     template: `
-        <button matIconButton lhOpenAtOnce type="button" aria-label="More about stærk" [matMenuTriggerFor]="more">
+        <button matIconButton lhOpenAtOnce matTooltip="More about stærk" aria-label="More about stærk" type="button" [matMenuTriggerFor]="more">
             <svg lucideEllipsisVertical></svg>
         </button>
         <mat-menu #more aria-label="More about stærk">

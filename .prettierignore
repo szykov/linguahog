@@ -4,4 +4,7 @@ skills-lock.json
 
 # Third-party text: keep it as it came
 LICENSE
-.claude/skills/
+.claude/skills/*
+
+# Our own skill, so not ignored. Keep this below the line that ignores the folder.
+!.claude/skills/repo-rules/

@@ -11,7 +11,7 @@ button/
 ## What a docs page says
 
 1. What the component is for, and when to use another one instead.
-2. The stories, each with its rules right above it. Show each one once, except a story with an open list: that would lie over the page. Name it in a sentence instead.
+2. The stories, each with its rules right above it. Show each one once, except a story with something open, such as a list or a dialog: that would lie over the page. Name it in a sentence instead.
 3. The classes of ours it has, such as `lh-button--danger`, with two warnings: on a container, a class also changes every matching component inside, and a class on a parent doesn't reach an overlay.
 4. If the word card may use it. It can't use overlays, such as menus, dialogs, selects and tooltips.
 5. Which file to edit to change it. Don't list the tokens: the file does.
@@ -28,7 +28,7 @@ One story per kind or state, not one big grid. Use the same names in every file:
 | -------------- | -------------------------------------------- |
 | The normal one | `Default`, or its kind: `Filled`, `Outlined` |
 | A size         | `Small`, `Large`                             |
-| A state        | `Disabled`, `Error`, `Open` for a list       |
+| A state        | `Disabled`, `Error`, `Open` for an overlay   |
 | Parts of it    | `WithIcon`, `WithActions`                    |
 
 A state that only one component has gets its own name, such as `NoMatch`. Hover, focus and pressed need no story: try them on the others.

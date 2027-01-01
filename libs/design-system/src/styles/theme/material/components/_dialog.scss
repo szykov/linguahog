@@ -1,0 +1,42 @@
+@use '@angular/material' as mat;
+@use '../../../primitives/spacing';
+@use '../../../variables/shadow';
+
+// At most 480px, with 16px free on each side of the window.
+$-width: min(480px, calc(100vw - 2 * #{spacing.$spacing-16}));
+
+// Material has a second setting for windows under 600px. A short text would make the dialog narrower, so the smallest width
+// is the same.
+@mixin -width {
+    @include mat.dialog-overrides(
+        (
+            container-max-width: $-width,
+            container-small-max-width: $-width,
+            container-min-width: $-width
+        )
+    );
+}
+
+// Measured in the browser: 24px around, 12px under the title and 20px above the buttons. The numbers differ because Material
+// adds to them: an invisible bar that makes the title taller, and a see-through line above the buttons.
+@mixin -padding {
+    @include mat.dialog-overrides(
+        (
+            headline-padding: 14px spacing.$spacing-24 11px,
+            actions-padding: 19px spacing.$spacing-24 spacing.$spacing-24
+        )
+    );
+}
+
+@mixin styles {
+    @include mat.dialog-overrides(
+        (
+            container-elevation-shadow: shadow.$shadow-high,
+            supporting-text-size: var(--mat-sys-body-large-size),
+            supporting-text-line-height: var(--mat-sys-body-large-line-height),
+            supporting-text-tracking: var(--mat-sys-body-large-tracking)
+        )
+    );
+    @include -width;
+    @include -padding;
+}

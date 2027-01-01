@@ -1,0 +1,53 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as DialogStories from './dialog.stories';
+
+<Meta of={DialogStories} />
+
+# Dialog
+
+A question that stops people before something they can't undo, such as deleting their account.
+
+## When not to use it
+
+- **Errors,** and inviting people to sign in: use the message box, in `libs/ui`.
+- **Signing in itself:** "Sign in" goes straight to the sign-in page.
+- **Something that can be undone:** just do it, and show a snack bar.
+
+## Stories
+
+The button opens it.
+
+<Canvas of={DialogStories.Default} />
+
+The story Open is only in the sidebar: here the dialog would lie over the page.
+
+## How to use it
+
+Open it as an `alertdialog`, and give it the `id` of its text, so that screen readers read both:
+
+```ts
+this.dialog.open(DeleteAccountDialogComponent, { role: 'alertdialog', ariaDescribedBy: 'consequences' });
+```
+
+- **The title asks, the text says what happens:** "Your saved words go with it. This can't be undone." No jokes, and no "I".
+- **The way out comes first,** as a text button: "Keep it". It has `cdkFocusInitial`, so that Enter doesn't delete by accident.
+- **The other button is the danger button,** and says what it does: "Delete account".
+- **The hedgehog looks over the top edge of every dialog.** He is in `libs/ui`, which the design system can't import, so he is missing here. The page Hedgehog in `pnpm storybook:ui` says how to add him.
+- **Width:** 480 px, with at least 16 px free on each side of the window. Don't set `width`.
+- **A class of ours** on a parent of the button that opens it doesn't reach the dialog. Put it on the element in the dialog, or pass it through `panelClass`.
+
+Material keeps the focus inside, closes on Escape or a click outside, and then gives the focus back.
+
+## On the word card
+
+No. It is an overlay.
+
+## Which file to edit
+
+`src/styles/theme/material/components/_dialog.scss`.
+
+## Links
+
+- [Material Design 3: dialogs](https://m3.material.io/components/dialogs/overview)
+- [Angular Material: dialog](https://material.angular.dev/components/dialog/overview)

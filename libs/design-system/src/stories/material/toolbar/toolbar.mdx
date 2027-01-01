@@ -6,25 +6,19 @@ import * as ToolbarStories from './toolbar.stories';
 
 # Toolbar
 
-The top of our own pages: the logo, the pages and the account button.
+How a toolbar and the links in it look.
 
 ## When to use it
 
-- **Use it** once, at the top of a page.
+- **On a page,** use `lh-page-toolbar` instead. It is this toolbar with the logo, the links and the account button in their places, also in a narrow window. See Components/Page toolbar in `pnpm storybook:ui`.
 - **For pages inside one section,** use Page tabs below it.
 
 ## Stories
 
-- **Our class `lh-toolbar`** on the toolbar sets the space in it, and gives the pages a row of their own in windows under 600 px. Everything stays in view at 320 px.
-- **Keep the order** of the markup: the logo, the `nav`, the account button. It is the same for wide and narrow windows.
-- **The pages are text buttons** in a `nav` with a name. Mark the one people are on with `aria-current="page"`: that also draws the line under it. With the router, `ariaCurrentWhenActive="page"` on a `routerLinkActive` does it.
-- **The logo** is text here, because the design system can't import our own components. On a page, use `lh-logo`: Components/Logo in `pnpm storybook:ui` shows it in the toolbar.
+- **The pages are text buttons** in a `nav` with a name.
+- **Mark the one people are on** with `aria-current="page"`: that also draws the line under it.
 
 <Canvas of={ToolbarStories.Default} />
-
-The story Narrow, in a window of 320 px, is only in the sidebar: a docs page has one width for all its stories.
-
-The class also changes every text button inside the toolbar. Menus open outside it, so it doesn't reach them.
 
 ## On the word card
 
@@ -32,7 +26,7 @@ No. It has its own header.
 
 ## Which file to edit
 
-`src/styles/theme/material/components/_toolbar.scss`.
+`src/styles/theme/material/components/_toolbar.scss`. The layout is in `lh-page-toolbar`, in `libs/ui`.
 
 ## Links
 

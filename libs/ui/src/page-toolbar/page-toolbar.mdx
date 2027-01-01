@@ -1,0 +1,40 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as PageToolbarStories from './page-toolbar.stories';
+
+<Meta of={PageToolbarStories} />
+
+# Page toolbar
+
+The top of our own pages: the logo, the pages and the account button.
+
+## When to use it
+
+- **Use it** once, at the top of a page.
+- **For pages inside one section,** use page tabs below it: Material/Page tabs in `pnpm storybook`.
+
+## Stories
+
+<Canvas of={PageToolbarStories.Default} />
+
+In windows under 600 px the pages get a row of their own, and everything stays in view at 320 px. The story Narrow shows it. It is only in the sidebar: a docs page has one width for all its stories.
+
+## How to use it
+
+- **The logo** is already in it.
+- **The pages** are links with `matButton`, in any place inside. They land in a `nav`. In an `@for`, give each link a block of its own.
+- **Mark the page people are on** with `aria-current="page"`: that also draws the line under it. With the router, `ariaCurrentWhenActive="page"` on a `routerLinkActive` does it.
+- **`label`** is the name of the `nav` for screen readers, such as "Pages".
+- **The account button** is an icon button. Everything without `matButton` stands at the end.
+
+## Keyboard
+
+Tab goes the way people see it, also in two rows. A browser without the CSS property `reading-flow` reaches the account button last.
+
+## On the word card
+
+No. It has its own header.
+
+## Which file to edit
+
+`libs/ui/src/page-toolbar/page-toolbar.component.scss` has the layout. The look of the links and the line come from the theme: `_toolbar.scss` in the design system.

@@ -2,11 +2,6 @@
 @use '../../../primitives/spacing';
 @use '../../../variables/height';
 
-$-link: (
-    text-container-height: height.$height-icon-button,
-    text-horizontal-padding: spacing.$spacing-16
-);
-
 // Through the toolbar, because its text colour is stronger than the button's own token.
 @mixin -link-color($color) {
     @include mat.toolbar-overrides(
@@ -14,35 +9,6 @@ $-link: (
             container-text-color: $color
         )
     );
-}
-
-// Two rows: the logo and the account button, then the pages.
-@mixin -narrow {
-    @include mat.toolbar-overrides(
-        (
-            // Both, because Material switches at 599px, and a zoomed window can be 599.5px wide.
-            standard-height: auto,
-            mobile-height: auto
-        )
-    );
-
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: spacing.$spacing-4;
-    padding: spacing.$spacing-8;
-
-    // The Tab key follows the screen. In the markup, the account button is last.
-    reading-flow: grid-rows;
-
-    // The links stand closer to the edge than the logo.
-    > :first-child {
-        margin-inline-start: spacing.$spacing-8;
-    }
-
-    nav {
-        flex-wrap: wrap;
-        grid-area: 2 / 1 / auto / -1;
-    }
 }
 
 // A text button has no token for a line.
@@ -62,7 +28,21 @@ $-link: (
     }
 }
 
-/// `lh-toolbar`, for the top of a page: the logo, a `nav` with the pages as text buttons, and the account button.
+@mixin -links {
+    @include -link-color(var(--mat-sys-primary));
+    @include mat.button-overrides(
+        (
+            text-container-height: height.$height-icon-button,
+            text-horizontal-padding: spacing.$spacing-16
+        )
+    );
+
+    [aria-current='page'] {
+        @include -current;
+    }
+}
+
+/// Every toolbar, and the links to pages in its `nav`. The layout of a page's toolbar is in `lh-page-toolbar`.
 @mixin styles {
     @include mat.toolbar-overrides(
         (
@@ -71,27 +51,7 @@ $-link: (
         )
     );
 
-    .lh-toolbar {
-        @include mat.button-overrides($-link);
-
-        // Material has no token for the space inside.
-        gap: spacing.$spacing-24;
-        padding-inline: spacing.$spacing-24;
-
-        nav {
-            @include -link-color(var(--mat-sys-primary));
-
-            display: flex;
-            flex: 1;
-            gap: spacing.$spacing-4;
-        }
-
-        @media (width < 600px) {
-            @include -narrow;
-        }
-
-        [aria-current='page'] {
-            @include -current;
-        }
+    mat-toolbar nav {
+        @include -links;
     }
 }

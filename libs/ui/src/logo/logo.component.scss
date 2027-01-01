@@ -1,3 +1,5 @@
+@use '@linguahog/design-system/styles' as lh;
+
 // Lower in the narrow toolbar, which has two rows.
 :host {
     display: block;
@@ -22,13 +24,13 @@
 
 // Colours are here and not in the `.svg` file: the word card renames our variables, and Angular does that only in styles.
 .logo__name {
-    fill: var(--mat-sys-on-surface);
+    fill: lh.$color-on-surface;
 }
 
 .logo__block {
-    fill: var(--mat-sys-primary);
+    fill: lh.$color-primary;
 }
 
 .logo__hog {
-    fill: var(--mat-sys-on-primary);
+    fill: lh.$color-on-primary;
 }

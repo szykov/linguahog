@@ -90,7 +90,7 @@ $pressed-danger-strength: 18%;
 $hover-filled-strength: 13%;
 $pressed-filled-strength: 26%;
 
-// Our own colours: Material has no role for these. Other files read them as `var(--lh-gold)`.
+// Our own colours: Material has no role for these. Other files read them through `_system.scss`.
 $own-colors: (
     'gold': light-dark($gold-81, $gold-81),
     gold-pale: light-dark($gold-94, $moss-37),

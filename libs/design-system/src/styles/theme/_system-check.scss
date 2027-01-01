@@ -1,0 +1,47 @@
+// Stops the build on a typo in `variables/_system.scss`. Writes no CSS.
+@use 'sass:map';
+@use 'sass:meta';
+@use 'sass:string';
+@use '../variables/color';
+@use '../variables/system';
+@use '../variables/typescale';
+
+$-file: 'variables/_system.scss';
+
+// The CSS variable that a Sass variable must hold, or `null` if the theme sets none of that name. The build already checks the
+// names in `$color-roles` and in the text styles against Material.
+@function -expected($variable) {
+    @if string.index($variable, 'color-') == 1 {
+        $name: string.slice($variable, 7);
+
+        @if map.has-key(color.$color-roles, $name) {
+            @return '--mat-sys-#{$name}';
+        }
+
+        @if map.has-key(color.$own-colors, $name) {
+            @return '--lh-#{$name}';
+        }
+    }
+
+    @if string.index($variable, 'text-') == 1 {
+        $name: string.slice($variable, 6);
+
+        @if map.has-key(typescale.$plain-text-styles, $name) {
+            @return '--mat-sys-#{$name}';
+        }
+    }
+
+    @return null;
+}
+
+@each $variable, $value in meta.module-variables('system') {
+    $expected: -expected($variable);
+
+    @if not $expected {
+        @error '#{$-file}: the theme has no colour or text value for `$#{$variable}`. Check the spelling.';
+    }
+
+    @if '#{$value}' != 'var(#{$expected})' {
+        @error '#{$-file}: `$#{$variable}` must be `var(#{$expected})`, not `#{$value}`.';
+    }
+}

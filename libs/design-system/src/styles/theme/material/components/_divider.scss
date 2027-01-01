@@ -1,10 +1,11 @@
 @use '@angular/material' as mat;
+@use '../../../variables/system';
 
 @mixin styles {
     mat-card {
         @include mat.divider-overrides(
             (
-                color: var(--lh-panel-line)
+                color: system.$color-panel-line
             )
         );
     }

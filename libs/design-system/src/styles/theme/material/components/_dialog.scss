@@ -1,6 +1,7 @@
 @use '@angular/material' as mat;
 @use '../../../primitives/spacing';
 @use '../../../variables/shadow';
+@use '../../../variables/system';
 
 // Never touches the sides of a narrow window.
 $-width: min(480px, calc(100vw - 2 * #{spacing.$spacing-16}));
@@ -30,9 +31,9 @@ $-width: min(480px, calc(100vw - 2 * #{spacing.$spacing-16}));
     @include mat.dialog-overrides(
         (
             container-elevation-shadow: shadow.$shadow-high,
-            supporting-text-size: var(--mat-sys-body-large-size),
-            supporting-text-line-height: var(--mat-sys-body-large-line-height),
-            supporting-text-tracking: var(--mat-sys-body-large-tracking)
+            supporting-text-size: system.$text-body-large-size,
+            supporting-text-line-height: system.$text-body-large-line-height,
+            supporting-text-tracking: system.$text-body-large-tracking
         )
     );
     @include -width;

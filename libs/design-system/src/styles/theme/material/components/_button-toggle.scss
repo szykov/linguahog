@@ -1,12 +1,13 @@
 @use '@angular/material' as mat;
 @use '../../../primitives/corner';
 @use '../../../variables/height';
+@use '../../../variables/system';
 
 // The ring is inside the choice, where ink is too dark for the green of the selected one.
 @mixin -selected {
     @include mat.strong-focus-indicators(
         (
-            border-color: var(--lh-on-selected-tab)
+            border-color: system.$color-on-selected-tab
         )
     );
 }
@@ -17,15 +18,15 @@
             // Without the border: with it, the group is 2px higher.
             height: height.$height-button,
             shape: corner.$corner-8,
-            divider-color: var(--mat-sys-outline-variant),
-            background-color: var(--lh-segment),
-            state-layer-color: var(--mat-sys-primary),
-            selected-state-background-color: var(--lh-selected-tab),
-            selected-state-text-color: var(--lh-on-selected-tab),
-            disabled-state-background-color: var(--lh-segment),
-            disabled-state-text-color: var(--lh-disabled-text),
-            disabled-selected-state-background-color: var(--lh-disabled-fill),
-            disabled-selected-state-text-color: var(--lh-disabled-text)
+            divider-color: system.$color-outline-variant,
+            background-color: system.$color-segment,
+            state-layer-color: system.$color-primary,
+            selected-state-background-color: system.$color-selected-tab,
+            selected-state-text-color: system.$color-on-selected-tab,
+            disabled-state-background-color: system.$color-segment,
+            disabled-state-text-color: system.$color-disabled-text,
+            disabled-selected-state-background-color: system.$color-disabled-fill,
+            disabled-selected-state-text-color: system.$color-disabled-text
         )
     );
 

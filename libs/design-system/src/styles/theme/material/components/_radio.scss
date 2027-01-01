@@ -1,13 +1,14 @@
 @use '@angular/material' as mat;
+@use '../../../variables/system';
 
 // Material makes the ring paler on top of its colour. Ours already is the final one.
 @mixin -disabled {
     @include mat.radio-overrides(
         (
-            disabled-label-color: var(--lh-disabled-text),
-            disabled-selected-icon-color: var(--lh-disabled-text),
+            disabled-label-color: system.$color-disabled-text,
+            disabled-selected-icon-color: system.$color-disabled-text,
             disabled-selected-icon-opacity: 1,
-            disabled-unselected-icon-color: var(--lh-disabled-text),
+            disabled-unselected-icon-color: system.$color-disabled-text,
             disabled-unselected-icon-opacity: 1
         )
     );
@@ -16,11 +17,11 @@
 @mixin styles {
     @include mat.radio-overrides(
         (
-            label-text-size: var(--mat-sys-body-large-size),
-            label-text-line-height: var(--mat-sys-body-large-line-height),
-            label-text-tracking: var(--mat-sys-body-large-tracking),
+            label-text-size: system.$text-body-large-size,
+            label-text-line-height: system.$text-body-large-line-height,
+            label-text-tracking: system.$text-body-large-tracking,
             // The wash of hover. Its strength is fixed.
-            ripple-color: var(--mat-sys-primary)
+            ripple-color: system.$color-primary
         )
     );
     @include -disabled;

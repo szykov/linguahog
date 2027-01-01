@@ -1,6 +1,7 @@
 @use '@angular/material' as mat;
 @use '../../../variables/focus';
 @use '../../../variables/height';
+@use '../../../variables/system';
 
 /// Only the outlined field: our design has no filled one.
 @mixin styles {
@@ -12,11 +13,11 @@
             // The border is the focus ring, also after a mouse click. With an error it keeps the colour of errors.
             outlined-focus-outline-color: focus.$focus-color,
             outlined-focus-outline-width: focus.$focus-width,
-            outlined-disabled-outline-color: var(--mat-sys-outline-variant),
-            outlined-disabled-input-text-color: var(--lh-disabled-text),
-            disabled-input-text-placeholder-color: var(--lh-disabled-text),
-            disabled-leading-icon-color: var(--lh-disabled-text),
-            disabled-trailing-icon-color: var(--lh-disabled-text)
+            outlined-disabled-outline-color: system.$color-outline-variant,
+            outlined-disabled-input-text-color: system.$color-disabled-text,
+            disabled-input-text-placeholder-color: system.$color-disabled-text,
+            disabled-leading-icon-color: system.$color-disabled-text,
+            disabled-trailing-icon-color: system.$color-disabled-text
         )
     );
 }

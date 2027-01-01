@@ -1,21 +1,22 @@
 @use '@angular/material' as mat;
 @use '../../../primitives/spacing';
 @use '../../../variables/shadow';
+@use '../../../variables/system';
 
 // The space after an icon is in `custom/_icon.scss`: Material's tokens for icons reach only `mat-icon`.
 @mixin styles {
     @include mat.menu-overrides(
         (
             container-elevation-shadow: shadow.$shadow-middle,
-            divider-color: var(--mat-sys-outline-variant),
-            item-hover-state-layer-color: var(--lh-state-hover),
+            divider-color: system.$color-outline-variant,
+            item-hover-state-layer-color: system.$color-state-hover,
             item-leading-spacing: spacing.$spacing-16,
             item-trailing-spacing: spacing.$spacing-16,
-            item-label-text-font: var(--mat-sys-body-large-font),
-            item-label-text-size: var(--mat-sys-body-large-size),
-            item-label-text-line-height: var(--mat-sys-body-large-line-height),
-            item-label-text-tracking: var(--mat-sys-body-large-tracking),
-            item-label-text-weight: var(--mat-sys-body-large-weight)
+            item-label-text-font: system.$text-body-large-font,
+            item-label-text-size: system.$text-body-large-size,
+            item-label-text-line-height: system.$text-body-large-line-height,
+            item-label-text-tracking: system.$text-body-large-tracking,
+            item-label-text-weight: system.$text-body-large-weight
         )
     );
 }

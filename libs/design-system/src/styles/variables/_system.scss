@@ -1,0 +1,55 @@
+// The CSS variables of the theme, as Sass variables: a typo in `var(…)` builds without an error, one in a Sass variable stops
+// the build. Only those we use. To add one, name it after its CSS variable: `theme/_system-check.scss` compares the two.
+
+// Material's colour roles.
+$color-background: var(--mat-sys-background);
+$color-error: var(--mat-sys-error);
+$color-inverse-on-surface: var(--mat-sys-inverse-on-surface);
+$color-on-error: var(--mat-sys-on-error);
+$color-on-primary: var(--mat-sys-on-primary);
+$color-on-primary-container: var(--mat-sys-on-primary-container);
+$color-on-surface: var(--mat-sys-on-surface);
+$color-on-surface-variant: var(--mat-sys-on-surface-variant);
+$color-outline: var(--mat-sys-outline);
+$color-outline-variant: var(--mat-sys-outline-variant);
+$color-primary: var(--mat-sys-primary);
+$color-primary-container: var(--mat-sys-primary-container);
+$color-surface: var(--mat-sys-surface);
+$color-surface-container: var(--mat-sys-surface-container);
+
+// Our own colours, from `$own-colors`.
+$color-disabled-fill: var(--lh-disabled-fill);
+$color-disabled-text: var(--lh-disabled-text);
+$color-hog-face: var(--lh-hog-face);
+$color-hog-features: var(--lh-hog-features);
+$color-hog-spines: var(--lh-hog-spines);
+$color-leaf-dark: var(--lh-leaf-dark);
+$color-leaf-line: var(--lh-leaf-line);
+$color-leaf-middle: var(--lh-leaf-middle);
+$color-leaf-pale: var(--lh-leaf-pale);
+$color-line: var(--lh-line);
+$color-on-ink: var(--lh-on-ink);
+$color-on-selected-tab: var(--lh-on-selected-tab);
+$color-panel-line: var(--lh-panel-line);
+$color-segment: var(--lh-segment);
+$color-selected-tab: var(--lh-selected-tab);
+$color-state-halo: var(--lh-state-halo);
+$color-state-hover: var(--lh-state-hover);
+$color-state-pressed: var(--lh-state-pressed);
+$color-state-pressed-danger: var(--lh-state-pressed-danger);
+$color-state-pressed-filled: var(--lh-state-pressed-filled);
+
+// Single values of a text style, and a whole style for `font`. In a component, `@include lh.text(body-large);` is shorter.
+$text-body-large: var(--mat-sys-body-large);
+$text-body-large-font: var(--mat-sys-body-large-font);
+$text-body-large-line-height: var(--mat-sys-body-large-line-height);
+$text-body-large-size: var(--mat-sys-body-large-size);
+$text-body-large-tracking: var(--mat-sys-body-large-tracking);
+$text-body-large-weight: var(--mat-sys-body-large-weight);
+$text-label-large: var(--mat-sys-label-large);
+$text-label-large-font: var(--mat-sys-label-large-font);
+$text-label-large-line-height: var(--mat-sys-label-large-line-height);
+$text-label-large-size: var(--mat-sys-label-large-size);
+$text-label-large-tracking: var(--mat-sys-label-large-tracking);
+$text-label-large-weight: var(--mat-sys-label-large-weight);
+$text-title-medium: var(--mat-sys-title-medium);

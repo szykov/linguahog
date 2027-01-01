@@ -13,7 +13,7 @@ html:not([data-lh-theme='plain']),
 
 // Puts stories on the theme's background.
 body {
-    background: var(--mat-sys-background);
+    background: lh.$color-background;
 
     @include lh.text(body-medium);
 }
@@ -21,5 +21,5 @@ body {
 // The same for the box around each story on a docs page. The page itself keeps Storybook's background. Two classes, to be
 // stronger than Storybook's own style.
 .sbdocs.sbdocs-preview {
-    background: var(--mat-sys-background);
+    background: lh.$color-background;
 }

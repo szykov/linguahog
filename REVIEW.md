@@ -14,7 +14,7 @@ A review runs through `/code-standards:branch-review`, or `/code-standards:pr-re
 Look for bugs, and check the changed lines against these. When two disagree, the higher one wins:
 
 1. **The rules of this repository:** [repo-rules](.claude/skills/repo-rules/SKILL.md), which says which of its files fit the change, and every `AGENTS.md` from the root down to the changed files. For `libs/design-system`, also [Start here](libs/design-system/src/stories/start-here.mdx). For any changed folder, its README and those of its parents. Cite a rule of `repo-rules` by its id, the others by path.
-2. **The general rules, by stack:** the skill `code-standards:stack-review`.
+2. **The general rules, by stack:** the skill `code-standards:stack-review`. Off: `naming/document-shared-functions`, because an `@example` takes more than the one line we want for a comment.
 3. **Angular's guidance:** the matching page of the skill in `.claude/skills/angular-developer`. Cite as `angular-guide/<page>`.
 4. **Chrome's Modern Web Guidance:** only the topics in the table of the skill `code-standards:web-guides`.
 

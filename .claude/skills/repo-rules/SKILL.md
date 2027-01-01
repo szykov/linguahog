@@ -22,6 +22,7 @@ When the user narrows the review to some stacks, skip `typescript.md` if TypeScr
 ## How to apply them
 
 - Check each rule against every changed file, its **Exceptions** first. Cite it by its id, such as `repo/comments`.
+- **Old code is no excuse.** The repository is young, so what the first files do is not yet a habit. Apply the rules of `stack-review` that say `unless the repository has another habit` too.
 
 ## Add or change a rule
 

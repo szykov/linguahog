@@ -1,6 +1,6 @@
 @use '@angular/material' as mat;
 
-/// Only the focus ring of its button: on this background, ink can't be seen. The rest is right with the theme alone.
+/// The focus ring of its button: ink can't be seen on this background.
 @mixin styles {
     mat-snack-bar-container {
         @include mat.strong-focus-indicators(

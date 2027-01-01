@@ -31,14 +31,19 @@ export default meta;
 type Story = StoryObj<MatTooltip>;
 
 const tooltip = {
-    template: `<button matIconButton matTooltip="Save word" aria-label="Save word" type="button"><svg lucideBookmark></svg></button>`
+    template: `
+        <button matIconButton matTooltip="Save word" aria-label="Save word" type="button">
+            <svg lucideBookmark></svg>
+        </button>`
 };
 
 export const Default: Story = { render: () => tooltip };
 
 const open = {
     template: `
-        <button matIconButton lhOpenAtOnce matTooltip="Save word" aria-label="Save word" type="button"><svg lucideBookmark></svg></button>`
+        <button matIconButton lhOpenAtOnce matTooltip="Save word" aria-label="Save word" type="button">
+            <svg lucideBookmark></svg>
+        </button>`
 };
 
 export const Open: Story = { render: () => open };

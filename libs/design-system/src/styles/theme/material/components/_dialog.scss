@@ -5,8 +5,7 @@
 // At most 480px, with 16px free on each side of the window.
 $-width: min(480px, calc(100vw - 2 * #{spacing.$spacing-16}));
 
-// Material has a second setting for windows under 600px. A short text would make the dialog narrower, so the smallest width
-// is the same.
+// `small` is for windows under 600px. The minimum keeps a dialog with a short text as wide.
 @mixin -width {
     @include mat.dialog-overrides(
         (
@@ -17,8 +16,7 @@ $-width: min(480px, calc(100vw - 2 * #{spacing.$spacing-16}));
     );
 }
 
-// Measured in the browser: 24px around, 12px under the title and 20px above the buttons. The numbers differ because Material
-// adds to them: an invisible bar that makes the title taller, and a see-through line above the buttons.
+// Gives 24px around, 12px under the title and 20px above the buttons: Material adds the rest.
 @mixin -padding {
     @include mat.dialog-overrides(
         (

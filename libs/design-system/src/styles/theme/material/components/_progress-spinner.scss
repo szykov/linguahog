@@ -1,6 +1,6 @@
 @use '@angular/material' as mat;
 
-/// It stands only in buttons, so it has the colour of their text, also in a disabled one.
+/// The colour of the button's text, also when disabled.
 @mixin styles {
     @include mat.progress-spinner-overrides(
         (

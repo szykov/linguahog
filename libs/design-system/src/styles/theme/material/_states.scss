@@ -1,7 +1,7 @@
 @use 'sass:math';
 @use '../../variables/color';
 
-// Material wants the strength apart from the colour, so it can't take `--lh-state-hover` and `--lh-state-pressed`.
+// Material wants the strength apart from the colour, so it can't take `$color-state-hover` and `$color-state-pressed`.
 // Plain numbers, not percentages: Material multiplies them by 100%.
 $states: (
     hover-state-layer-opacity: math.div(color.$hover-strength, 100%),

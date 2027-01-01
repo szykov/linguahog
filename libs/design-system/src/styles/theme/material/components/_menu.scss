@@ -1,5 +1,6 @@
 @use '@angular/material' as mat;
 @use '../../../primitives/spacing';
+@use '../../../variables/extended';
 @use '../../../variables/shadow';
 @use '../../../variables/system';
 
@@ -9,7 +10,7 @@
         (
             container-elevation-shadow: shadow.$shadow-middle,
             divider-color: system.$color-outline-variant,
-            item-hover-state-layer-color: system.$color-state-hover,
+            item-hover-state-layer-color: extended.$color-state-hover,
             item-leading-spacing: spacing.$spacing-16,
             item-trailing-spacing: spacing.$spacing-16,
             item-label-text-font: system.$text-body-large-font,

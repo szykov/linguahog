@@ -1,5 +1,6 @@
 @use '@angular/material' as mat;
 @use '../../../primitives/corner';
+@use '../../../variables/extended';
 @use '../../../variables/height';
 @use '../../../variables/system';
 
@@ -7,7 +8,7 @@
 @mixin -selected {
     @include mat.strong-focus-indicators(
         (
-            border-color: system.$color-on-selected-tab
+            border-color: extended.$color-on-selected-tab
         )
     );
 }
@@ -19,14 +20,14 @@
             height: height.$height-button,
             shape: corner.$corner-8,
             divider-color: system.$color-outline-variant,
-            background-color: system.$color-segment,
+            background-color: extended.$color-segment,
             state-layer-color: system.$color-primary,
-            selected-state-background-color: system.$color-selected-tab,
-            selected-state-text-color: system.$color-on-selected-tab,
-            disabled-state-background-color: system.$color-segment,
-            disabled-state-text-color: system.$color-disabled-text,
-            disabled-selected-state-background-color: system.$color-disabled-fill,
-            disabled-selected-state-text-color: system.$color-disabled-text
+            selected-state-background-color: extended.$color-selected-tab,
+            selected-state-text-color: extended.$color-on-selected-tab,
+            disabled-state-background-color: extended.$color-segment,
+            disabled-state-text-color: extended.$color-disabled-text,
+            disabled-selected-state-background-color: extended.$color-disabled-fill,
+            disabled-selected-state-text-color: extended.$color-disabled-text
         )
     );
 

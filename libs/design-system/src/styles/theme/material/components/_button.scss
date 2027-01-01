@@ -3,6 +3,7 @@
 @use '../../../primitives/corner';
 @use '../../../primitives/spacing';
 @use '../../../variables/color';
+@use '../../../variables/extended';
 @use '../../../variables/height';
 @use '../../../variables/shadow';
 @use '../../../variables/system';
@@ -18,7 +19,7 @@ $-kinds-with-fill: (filled, tonal, protected);
                 #{$kind}-container-height: height.$height-button,
                 #{$kind}-container-shape: corner.$corner-8,
                 #{$kind}-horizontal-padding: spacing.$spacing-16,
-                #{$kind}-disabled-label-text-color: system.$color-disabled-text,
+                #{$kind}-disabled-label-text-color: extended.$color-disabled-text,
                 // With `disabledInteractive`, a disabled button still gets the wash of hover.
                 #{$kind}-disabled-state-layer-color: transparent
             )
@@ -32,8 +33,8 @@ $-kinds-with-fill: (filled, tonal, protected);
     @each $kind in $-kinds-with-fill {
         @include mat.button-overrides(
             (
-                #{$kind}-disabled-container-color: system.$color-disabled-fill,
-                #{$kind}-state-layer-color: system.$color-state-pressed-filled,
+                #{$kind}-disabled-container-color: extended.$color-disabled-fill,
+                #{$kind}-state-layer-color: extended.$color-state-pressed-filled,
                 #{$kind}-hover-state-layer-opacity: math.div(color.$hover-filled-strength, color.$pressed-filled-strength),
                 #{$kind}-pressed-state-layer-opacity: 1
             )
@@ -79,7 +80,7 @@ $-kinds-with-fill: (filled, tonal, protected);
             filled-container-color: system.$color-error,
             filled-label-text-color: system.$color-on-error,
             text-label-text-color: system.$color-error,
-            text-state-layer-color: system.$color-state-pressed-danger,
+            text-state-layer-color: extended.$color-state-pressed-danger,
             text-hover-state-layer-opacity: math.div(color.$hover-danger-strength, color.$pressed-danger-strength),
             text-pressed-state-layer-opacity: 1
         )

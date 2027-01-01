@@ -1,6 +1,7 @@
 @use '@angular/material' as mat;
 @use '../../../primitives/corner';
 @use '../../../primitives/weight';
+@use '../../../variables/extended';
 @use '../../../variables/system';
 
 // The fill is `secondary-container`, which is the same colour as `primary-container`.
@@ -24,14 +25,14 @@
 @mixin -disabled {
     @include mat.list-overrides(
         (
-            list-item-disabled-label-text-color: system.$color-disabled-text,
+            list-item-disabled-label-text-color: extended.$color-disabled-text,
             list-item-disabled-label-text-opacity: 1,
-            list-item-disabled-leading-icon-color: system.$color-disabled-text,
+            list-item-disabled-leading-icon-color: extended.$color-disabled-text,
             list-item-disabled-leading-icon-opacity: 1,
             list-item-disabled-state-layer-color: transparent,
             list-item-hover-state-layer-color: transparent,
-            list-item-supporting-text-color: system.$color-disabled-text,
-            list-item-trailing-supporting-text-color: system.$color-disabled-text
+            list-item-supporting-text-color: extended.$color-disabled-text,
+            list-item-trailing-supporting-text-color: extended.$color-disabled-text
         )
     );
 }

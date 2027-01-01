@@ -1,5 +1,6 @@
 @use 'sass:meta';
 @use '../../styles/variables/color';
+@use '../../styles/variables/extended';
 @use '../../styles/primitives/palette';
 @use '../../styles/variables/typescale';
 
@@ -10,7 +11,7 @@
         role__#{$name}: #{$value};
     }
 
-    @each $name, $value in color.$own-colors {
+    @each $name, $value in meta.module-variables('extended') {
         own__#{$name}: #{$value};
     }
 

@@ -1,13 +1,14 @@
 @use '@angular/material' as mat;
+@use '../../../variables/extended';
 @use '../../../variables/system';
 
 @mixin -disabled {
     @include mat.checkbox-overrides(
         (
-            disabled-label-color: system.$color-disabled-text,
-            disabled-selected-icon-color: system.$color-disabled-text,
+            disabled-label-color: extended.$color-disabled-text,
+            disabled-selected-icon-color: extended.$color-disabled-text,
             disabled-selected-checkmark-color: system.$color-surface-container,
-            disabled-unselected-icon-color: system.$color-disabled-text
+            disabled-unselected-icon-color: extended.$color-disabled-text
         )
     );
 }

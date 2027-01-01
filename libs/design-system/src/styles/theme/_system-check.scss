@@ -17,10 +17,6 @@ $-file: 'variables/_system.scss';
         @if map.has-key(color.$color-roles, $name) {
             @return '--mat-sys-#{$name}';
         }
-
-        @if map.has-key(color.$own-colors, $name) {
-            @return '--lh-#{$name}';
-        }
     }
 
     @if string.index($variable, 'text-') == 1 {
@@ -38,7 +34,7 @@ $-file: 'variables/_system.scss';
     $expected: -expected($variable);
 
     @if not $expected {
-        @error '#{$-file}: the theme has no colour or text value for `$#{$variable}`. Check the spelling.';
+        @error '#{$-file}: the theme sets no colour or text value of Material for `$#{$variable}`. Check the spelling.';
     }
 
     @if '#{$value}' != 'var(#{$expected})' {

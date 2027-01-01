@@ -1,14 +1,15 @@
 @use '@angular/material' as mat;
+@use '../../../variables/extended';
 @use '../../../variables/system';
 
 // Material makes the ring paler on top of its colour. Ours already is the final one.
 @mixin -disabled {
     @include mat.radio-overrides(
         (
-            disabled-label-color: system.$color-disabled-text,
-            disabled-selected-icon-color: system.$color-disabled-text,
+            disabled-label-color: extended.$color-disabled-text,
+            disabled-selected-icon-color: extended.$color-disabled-text,
             disabled-selected-icon-opacity: 1,
-            disabled-unselected-icon-color: system.$color-disabled-text,
+            disabled-unselected-icon-color: extended.$color-disabled-text,
             disabled-unselected-icon-opacity: 1
         )
     );

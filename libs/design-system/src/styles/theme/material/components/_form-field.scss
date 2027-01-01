@@ -1,4 +1,5 @@
 @use '@angular/material' as mat;
+@use '../../../variables/extended';
 @use '../../../variables/focus';
 @use '../../../variables/height';
 @use '../../../variables/system';
@@ -14,10 +15,10 @@
             outlined-focus-outline-color: focus.$focus-color,
             outlined-focus-outline-width: focus.$focus-width,
             outlined-disabled-outline-color: system.$color-outline-variant,
-            outlined-disabled-input-text-color: system.$color-disabled-text,
-            disabled-input-text-placeholder-color: system.$color-disabled-text,
-            disabled-leading-icon-color: system.$color-disabled-text,
-            disabled-trailing-icon-color: system.$color-disabled-text
+            outlined-disabled-input-text-color: extended.$color-disabled-text,
+            disabled-input-text-placeholder-color: extended.$color-disabled-text,
+            disabled-leading-icon-color: extended.$color-disabled-text,
+            disabled-trailing-icon-color: extended.$color-disabled-text
         )
     );
 }

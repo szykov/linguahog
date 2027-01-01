@@ -1,17 +1,18 @@
 @use '@angular/material' as mat;
+@use '../../../variables/extended';
 @use '../../../variables/system';
 
 // Stronger than elsewhere, because the wash lies around the green track. The colours already have their strength.
 @mixin -washes {
     @include mat.slide-toggle-overrides(
         (
-            selected-hover-state-layer-color: system.$color-state-pressed,
+            selected-hover-state-layer-color: extended.$color-state-pressed,
             selected-hover-state-layer-opacity: 1,
-            selected-pressed-state-layer-color: system.$color-state-halo,
+            selected-pressed-state-layer-color: extended.$color-state-halo,
             selected-pressed-state-layer-opacity: 1,
-            unselected-hover-state-layer-color: system.$color-state-pressed,
+            unselected-hover-state-layer-color: extended.$color-state-pressed,
             unselected-hover-state-layer-opacity: 1,
-            unselected-pressed-state-layer-color: system.$color-state-halo,
+            unselected-pressed-state-layer-color: extended.$color-state-halo,
             unselected-pressed-state-layer-opacity: 1
         )
     );
@@ -37,13 +38,13 @@
 @mixin -disabled {
     @include mat.slide-toggle-overrides(
         (
-            disabled-label-text-color: system.$color-disabled-text,
+            disabled-label-text-color: extended.$color-disabled-text,
             disabled-track-opacity: 1,
             disabled-selected-track-color: transparent,
             disabled-unselected-track-color: transparent,
             disabled-unselected-track-outline-color: system.$color-outline-variant,
-            disabled-selected-handle-color: system.$color-disabled-text,
-            disabled-unselected-handle-color: system.$color-disabled-text,
+            disabled-selected-handle-color: extended.$color-disabled-text,
+            disabled-unselected-handle-color: extended.$color-disabled-text,
             disabled-unselected-handle-opacity: 1
         )
     );

@@ -4,7 +4,7 @@ import type { Globals } from 'storybook/internal/types';
 import { sassValues } from '../sass-values';
 import './colour.scss';
 
-type Colour = { readonly name: string; readonly variable: string; readonly light: string; readonly dark: string };
+type Colour = { readonly name: string; readonly css: string; readonly light: string; readonly dark: string };
 type ColourTable = { readonly title: string; readonly colours: Colour[] };
 
 const meta: Meta = { title: 'Foundations/Colour' };
@@ -23,7 +23,7 @@ const template = `
                     <tr>
                         <th scope="row"><code>{{ colour.name }}</code></th>
                         <td class="colour-table__value">
-                            <span class="colour-table__swatch" [style.background]="colour.variable"></span>{{ colour[mode] }}
+                            <span class="colour-table__swatch" [style.background]="colour.css"></span>{{ colour[mode] }}
                         </td>
                     </tr>
                 }
@@ -42,11 +42,11 @@ const show = (tables: ColourTable[], globals: Globals): Story => {
     return content;
 };
 
-const toColour = (name: string, value: string): Colour => {
+const toColour = (name: string, css: string, value: string): Colour => {
     // Every value is `light-dark(light, dark)`.
     const [light = '', dark = ''] = value.match(/rgba?\([^)]*\)|#[\da-f]+/gu) ?? [];
 
-    const colour = { name, variable: `var(${name})`, light, dark };
+    const colour = { name, css, light, dark };
 
     return colour;
 };
@@ -61,7 +61,7 @@ const familyOf = (role: string): string => {
 };
 
 const roleTables = Object.entries(Object.groupBy(roles, ([role]) => familyOf(role))).map(([title, family = []]): ColourTable => {
-    const colours = family.map(([role, value]) => toColour(`--mat-sys-${role}`, value));
+    const colours = family.map(([role, value]) => toColour(`--mat-sys-${role}`, `var(--mat-sys-${role})`, value));
 
     const table = { title, colours };
 
@@ -70,7 +70,7 @@ const roleTables = Object.entries(Object.groupBy(roles, ([role]) => familyOf(rol
 
 export const MaterialRoles: StoryObj = { render: (_args, { globals }) => show(roleTables, globals) };
 
-const ownColours = sassValues('own').map(([name, value]) => toColour(`--lh-${name}`, value));
+const ownColours = sassValues('own').map(([name, value]) => toColour(`lh.$${name}`, value, value));
 const ownTables: ColourTable[] = [{ title: 'Our own', colours: ownColours }];
 
 export const OwnColours: StoryObj = { render: (_args, { globals }) => show(ownTables, globals) };

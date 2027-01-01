@@ -1,5 +1,6 @@
 @use '@angular/material' as mat;
 @use '../../../primitives/corner';
+@use '../../../variables/extended';
 @use '../../../variables/height';
 @use '../../../variables/system';
 
@@ -8,7 +9,7 @@
     @include mat.chips-overrides(
         (
             elevated-selected-container-color: system.$color-on-surface,
-            selected-label-text-color: system.$color-on-ink
+            selected-label-text-color: extended.$color-on-ink
         )
     );
 }
@@ -23,7 +24,7 @@
             with-trailing-icon-trailing-icon-color: system.$color-on-surface,
             hover-state-layer-color: system.$color-primary,
             trailing-action-state-layer-color: system.$color-primary,
-            disabled-label-text-color: system.$color-disabled-text,
+            disabled-label-text-color: extended.$color-disabled-text,
             disabled-outline-color: system.$color-outline-variant
         )
     );

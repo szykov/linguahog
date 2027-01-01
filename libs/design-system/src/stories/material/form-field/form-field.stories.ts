@@ -6,6 +6,8 @@ import { LucideCircleExclamationPoint, LucideSearch } from '@lucide/angular';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
 
+import './form-field.scss';
+
 /** Shows the error without a form behind the field. */
 @Directive({ selector: '[lhShowError]' })
 class ShowErrorDirective {
@@ -57,7 +59,7 @@ export const Error: Story = { render: () => error };
 const disabled = {
     template: `
         <div style="display: flex; flex-direction: column; gap: 8px; max-width: 320px; padding: 24px; background: var(--mat-sys-surface-container)">
-            <label class="lh-text--label-large" for="fixed-email" style="color: var(--lh-disabled-text)">Email</label>
+            <label class="lh-text--label-large form-field-label--disabled" for="fixed-email">Email</label>
             <mat-form-field appearance="outline" subscriptSizing="dynamic">
                 <input matInput id="fixed-email" type="email" value="sergey@example.com" disabled />
                 <mat-hint style="color: var(--mat-sys-on-surface-variant)">Not editable</mat-hint>

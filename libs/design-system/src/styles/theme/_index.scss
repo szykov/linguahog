@@ -1,5 +1,4 @@
 @use '../core/fonts/literata';
-@use '../variables/color';
 @use '../variables/system';
 @use '../variables/typescale';
 @use 'custom/icon';
@@ -15,7 +14,6 @@
     color-scheme: light dark;
 
     @include material.styles($text-styles);
-    @include color.tokens;
     @include text.styles;
     @include link.styles;
     @include icon.icons;

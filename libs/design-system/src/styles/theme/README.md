@@ -39,7 +39,7 @@ On a page it must be on `html`. Menus, dialogs, tooltips and snack bars open at 
 
 | To change                          | Edit                                                                                                           |
 | ---------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| A colour everywhere                | `variables/_color.scss`                                                                                        |
+| A colour everywhere                | `variables/_color.scss`, or `variables/_extended.scss` for our own                                             |
 | A text style everywhere            | `variables/_typescale.scss`                                                                                    |
 | Corners of all Material components | `material/_corners.scss`                                                                                       |
 | Shadows of all Material components | `material/_shadows.scss`                                                                                       |

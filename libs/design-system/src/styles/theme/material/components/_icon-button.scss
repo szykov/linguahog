@@ -1,4 +1,5 @@
 @use '@angular/material' as mat;
+@use '../../../variables/extended';
 @use '../../../variables/height';
 @use '../../../variables/icon';
 @use '../../../variables/system';
@@ -22,7 +23,7 @@
             touch-target-display: block,
             icon-color: system.$color-primary,
             state-layer-color: system.$color-primary,
-            disabled-icon-color: system.$color-disabled-text,
+            disabled-icon-color: extended.$color-disabled-text,
             disabled-state-layer-color: transparent
         )
     );

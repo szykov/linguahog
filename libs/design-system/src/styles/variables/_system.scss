@@ -1,6 +1,6 @@
-// The theme's CSS variables as Sass variables, because a typo in `var(…)` builds without an error.
+// Material's system variables as Sass variables, because a typo in `var(…)` builds without an error.
 
-// Material's colour roles.
+// Colour roles.
 $color-background: var(--mat-sys-background);
 $color-error: var(--mat-sys-error);
 $color-inverse-on-surface: var(--mat-sys-inverse-on-surface);
@@ -15,28 +15,6 @@ $color-primary: var(--mat-sys-primary);
 $color-primary-container: var(--mat-sys-primary-container);
 $color-surface: var(--mat-sys-surface);
 $color-surface-container: var(--mat-sys-surface-container);
-
-// Our own colours, from `$own-colors`.
-$color-disabled-fill: var(--lh-disabled-fill);
-$color-disabled-text: var(--lh-disabled-text);
-$color-hog-face: var(--lh-hog-face);
-$color-hog-features: var(--lh-hog-features);
-$color-hog-spines: var(--lh-hog-spines);
-$color-leaf-dark: var(--lh-leaf-dark);
-$color-leaf-line: var(--lh-leaf-line);
-$color-leaf-middle: var(--lh-leaf-middle);
-$color-leaf-pale: var(--lh-leaf-pale);
-$color-line: var(--lh-line);
-$color-on-ink: var(--lh-on-ink);
-$color-on-selected-tab: var(--lh-on-selected-tab);
-$color-panel-line: var(--lh-panel-line);
-$color-segment: var(--lh-segment);
-$color-selected-tab: var(--lh-selected-tab);
-$color-state-halo: var(--lh-state-halo);
-$color-state-hover: var(--lh-state-hover);
-$color-state-pressed: var(--lh-state-pressed);
-$color-state-pressed-danger: var(--lh-state-pressed-danger);
-$color-state-pressed-filled: var(--lh-state-pressed-filled);
 
 // Single values of a text style, and a whole style for `font`. In a component, `@include lh.text(body-large);` is shorter.
 $text-body-large: var(--mat-sys-body-large);

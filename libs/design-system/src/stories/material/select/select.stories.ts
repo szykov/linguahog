@@ -5,6 +5,8 @@ import { MatOption, MatSelect } from '@angular/material/select';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { moduleMetadata } from '@storybook/angular-vite';
 
+import './select.scss';
+
 /** Opens the list as soon as the story shows. */
 @Directive({ selector: '[lhOpenAtOnce]' })
 class OpenAtOnceDirective {
@@ -69,7 +71,7 @@ export const Open: Story = { render: () => open };
 const disabled = {
     template: `
         <div style="display: flex; flex-direction: column; gap: 8px; max-width: 320px; padding: 24px; background: var(--mat-sys-surface-container)">
-            <span class="lh-text--label-large" id="fixed-language" style="color: var(--lh-disabled-text)">Translate into</span>
+            <span class="lh-text--label-large select-label--disabled" id="fixed-language">Translate into</span>
             <mat-form-field appearance="outline" subscriptSizing="dynamic">
                 <mat-select aria-labelledby="fixed-language" value="en" disabled>
                     <mat-option value="en">English</mat-option>

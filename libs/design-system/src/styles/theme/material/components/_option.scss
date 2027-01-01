@@ -1,5 +1,6 @@
 @use '@angular/material' as mat;
 @use '../../../variables/color';
+@use '../../../variables/extended';
 @use '../../../variables/system';
 
 // Material drops the fill of the selected row while it has hover or the keyboard's focus, and an opened list puts the
@@ -18,7 +19,7 @@
 @mixin styles {
     @include mat.option-overrides(
         (
-            hover-state-layer-color: system.$color-state-hover,
+            hover-state-layer-color: extended.$color-state-hover,
             // Material mixes the size of `body-large` with the rest of `label-large`.
             label-text-line-height: system.$text-body-large-line-height,
             label-text-tracking: system.$text-body-large-tracking

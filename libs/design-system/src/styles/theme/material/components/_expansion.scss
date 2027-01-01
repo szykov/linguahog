@@ -1,6 +1,7 @@
 @use '@angular/material' as mat;
 @use '../../../primitives/corner';
 @use '../../../primitives/spacing';
+@use '../../../variables/extended';
 @use '../../../variables/focus';
 @use '../../../variables/height';
 @use '../../../variables/system';
@@ -24,8 +25,8 @@ $-line: 0 0 0 1px system.$color-outline-variant;
             header-text-tracking: system.$text-label-large-tracking,
             header-text-weight: system.$text-label-large-weight,
             header-indicator-color: system.$color-primary,
-            header-hover-state-layer-color: system.$color-state-hover,
-            header-disabled-state-text-color: system.$color-disabled-text
+            header-hover-state-layer-color: extended.$color-state-hover,
+            header-disabled-state-text-color: extended.$color-disabled-text
         )
     );
 

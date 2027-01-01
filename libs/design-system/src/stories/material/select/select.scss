@@ -1,0 +1,5 @@
+@use '../../../styles' as lh;
+
+.select-label--disabled {
+    color: lh.$color-disabled-text;
+}

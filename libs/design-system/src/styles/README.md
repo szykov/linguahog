@@ -29,8 +29,8 @@ An arrow means "is used by". Imports never go the other way, because Sass stops 
 | `_index.scss`       | Forwards what other projects may use                                                                          |                            |
 
 - **Import the file you need** with a relative path, such as `@use '../../../primitives/corner';`. Inside `styles/`, never import `_index.scss`: that makes a circle.
-- **Files in one folder don't import each other,** except an `_index.scss`, which collects them, and `_theme.scss`, which puts the files beside it together. Any file in `variables/` may import `_system.scss`.
-- **Colours in component files come from `variables/_system.scss`,** such as `system.$color-primary`, never from `variables/_color.scss`: a raw colour doesn't follow later changes to the theme. The strength of a wash is a number, not a colour, so it may be imported from that file.
+- **Files in one folder don't import each other,** except an `_index.scss`, which collects them, and `_theme.scss`, which puts the files beside it together. Any file in `variables/` may import `_system.scss`, and `_extended.scss` imports `_color.scss`.
+- **Colours in component files come from `variables/_system.scss`,** such as `system.$color-primary`, or from `variables/_extended.scss` if Material has no role for it, such as `extended.$color-disabled-text`. Never from `$color-roles` in `variables/_color.scss`: a fixed value doesn't follow later changes to the theme. The strength of a wash is a number, not a colour, so it may be imported from that file.
 - **Stories import `styles/`,** never the other way round. Other projects import only the package, `@linguahog/design-system/styles`.
 
 ## Using it from another project
@@ -67,6 +67,7 @@ html {
 ## Where does a new value go?
 
 1. Material already has a variable for it, such as `--mat-sys-primary`: use its Sass variable, `$color-primary`. If it isn't in `variables/_system.scss` yet, add that one line.
-2. It has a meaning, or differs between light and dark: `variables/`.
-3. It is a plain step on a scale: `primitives/`.
-4. Only one component needs it: keep it in that component's file.
+2. It is a colour that Material has no role for: `variables/_extended.scss`.
+3. It has a meaning, or differs between light and dark: `variables/`.
+4. It is a plain step on a scale: `primitives/`.
+5. Only one component needs it: keep it in that component's file.

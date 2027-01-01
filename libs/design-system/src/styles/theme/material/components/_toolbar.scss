@@ -7,7 +7,7 @@ $-link: (
     text-horizontal-padding: spacing.$spacing-16
 );
 
-// Material gives buttons in a toolbar the text colour of the toolbar, and that is stronger than the button's own token.
+// Through the toolbar, because its text colour is stronger than the button's own token.
 @mixin -link-color($color) {
     @include mat.toolbar-overrides(
         (
@@ -16,11 +16,11 @@ $-link: (
     );
 }
 
-// Logo and account first, the pages below them. Both heights, because Material changes from one to the other at 599px, and
-// a zoomed window can be 599.5px wide.
+// Two rows: the logo and the account button, then the pages.
 @mixin -narrow {
     @include mat.toolbar-overrides(
         (
+            // Both, because Material switches at 599px, and a zoomed window can be 599.5px wide.
             standard-height: auto,
             mobile-height: auto
         )
@@ -31,10 +31,10 @@ $-link: (
     gap: spacing.$spacing-4;
     padding: spacing.$spacing-8;
 
-    // The Tab key goes the way people see it, and not the way of the markup, where the account button is last.
+    // The Tab key follows the screen. In the markup, the account button is last.
     reading-flow: grid-rows;
 
-    // The padding is that of the links. The logo needs more.
+    // The links stand closer to the edge than the logo.
     > :first-child {
         margin-inline-start: spacing.$spacing-8;
     }
@@ -62,6 +62,7 @@ $-link: (
     }
 }
 
+/// `lh-toolbar`, for the top of a page: the logo, a `nav` with the pages as text buttons, and the account button.
 @mixin styles {
     @include mat.toolbar-overrides(
         (
@@ -70,7 +71,6 @@ $-link: (
         )
     );
 
-    // For the top of a page: the logo, a `nav` with the pages as text buttons, and the account button.
     .lh-toolbar {
         @include mat.button-overrides($-link);
 
@@ -90,7 +90,6 @@ $-link: (
             @include -narrow;
         }
 
-        // The page people are on.
         [aria-current='page'] {
             @include -current;
         }

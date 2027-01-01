@@ -2,7 +2,7 @@
 @use '../../../primitives/spacing';
 @use '../../../variables/shadow';
 
-/// The space after an icon is in `custom/_icon.scss`: Material's tokens for icons reach only `mat-icon`.
+// The space after an icon is in `custom/_icon.scss`: Material's tokens for icons reach only `mat-icon`.
 @mixin styles {
     @include mat.menu-overrides(
         (

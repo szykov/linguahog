@@ -1,0 +1,37 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as TooltipStories from './tooltip.stories';
+
+<Meta of={TooltipStories} />
+
+# Tooltip
+
+The name of an icon button. On pages, every icon button has one.
+
+## When not to use it
+
+- **Anything people need to know.** Many never see a tooltip: write it on the page.
+- **A button with text.** It already says what it does.
+
+## Stories
+
+Point at the button, or reach it with the Tab key.
+
+<Canvas of={TooltipStories.Default} />
+
+The story Open is only in the sidebar: here the tooltip would lie over the page.
+
+The button also needs an `aria-label` with the same text. Material then doesn't read the tooltip out a second time.
+
+## On the word card
+
+No. It is an overlay. The icon buttons there have only an `aria-label`.
+
+## Which file to edit
+
+None: it is right with the theme alone. Its text is `body-small` in `src/styles/variables/_typescale.scss`.
+
+## Links
+
+- [Material Design 3: tooltips](https://m3.material.io/components/tooltips/overview)
+- [Angular Material: tooltip](https://material.angular.dev/components/tooltip/overview)

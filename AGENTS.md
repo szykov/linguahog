@@ -16,6 +16,13 @@ The card runs on other people's pages, inside a shadow root. Code that it uses, 
 
 Components of our own go in the project that uses them, or in `libs/ui` once two do.
 
+## Comments
+
+- One line if possible. Say what the code is for, not what it already shows, such as its numbers.
+- What one class, function, constant or mixin is: `/** */` in TypeScript, `///` in SCSS. Why the code is written this way, or a note on several lines: `//`.
+- SCSS variables and private mixins and functions, such as `-width`, always take `//`.
+- Never `/* */`, which Sass copies into the built CSS. Only a `.css` file needs it: CSS has no `//`.
+
 ## Commands
 
 - `pnpm check`: format, lint, types, tests and build. Run it before you call work done.

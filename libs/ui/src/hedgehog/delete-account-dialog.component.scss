@@ -6,5 +6,6 @@
     align-self: flex-end;
 
     // Lifts him over the edge, so that only his paws lie on the dialog.
-    margin: -22px lh.$spacing-24 0 0;
+    margin-block-start: -22px;
+    margin-inline-end: lh.$spacing-24;
 }

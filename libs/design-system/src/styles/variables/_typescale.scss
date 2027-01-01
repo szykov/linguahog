@@ -87,8 +87,7 @@ $brand-text-styles: -variables(rem, typeface.$literata);
 // For a shadow root on any page. px: rem would follow the root font size of that page.
 $plain-text-styles: -variables(px, typeface.$computer);
 
-// Single values of a text style, and a whole style for `font`. The theme decides the value, so they hold Material's variable.
-// For a whole style, the mixin `text` is shorter. `theme/_variables-check.scss` stops the build on a typo here.
+// Single values, and a whole style for `font`. They hold Material's variable, because the two themes differ.
 $body-large: var(--mat-sys-body-large);
 $body-large-font: var(--mat-sys-body-large-font);
 $body-large-line-height: var(--mat-sys-body-large-line-height);

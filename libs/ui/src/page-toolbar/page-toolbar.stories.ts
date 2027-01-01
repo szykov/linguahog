@@ -1,4 +1,5 @@
 import { MatButton, MatIconButton } from '@angular/material/button';
+import { MatTooltip } from '@angular/material/tooltip';
 
 import { LucideUser } from '@lucide/angular';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
@@ -7,7 +8,7 @@ import { expect, within } from 'storybook/test';
 
 import { PageToolbarComponent } from './page-toolbar.component';
 
-const imports = [LucideUser, MatButton, MatIconButton, PageToolbarComponent];
+const imports = [LucideUser, MatButton, MatIconButton, MatTooltip, PageToolbarComponent];
 
 // From edge to edge, as on a page.
 const parameters = { layout: 'fullscreen' };
@@ -28,7 +29,7 @@ const toolbar = {
         <lh-page-toolbar label="Pages">
             <a matButton aria-current="page" href="#saved-words">Saved words</a>
             <a matButton href="#settings">Settings</a>
-            <button matIconButton type="button" aria-label="Account"><svg lucideUser></svg></button>
+            <button matIconButton matTooltip="Account" aria-label="Account" type="button"><svg lucideUser></svg></button>
         </lh-page-toolbar>`
 };
 

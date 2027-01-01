@@ -1,0 +1,34 @@
+// Lower in the narrow toolbar, which has two rows.
+:host {
+    display: block;
+    flex: none;
+    width: fit-content;
+    height: 32px;
+
+    @media (width >= 600px) {
+        height: 34px;
+    }
+}
+
+// The same in every window: the word card doesn't change with the page it is on.
+:host(.logo--small) {
+    height: 20px;
+}
+
+.logo__drawing {
+    display: block;
+    height: 100%;
+}
+
+// Colours are here and not in the `.svg` file: the word card renames our variables, and Angular does that only in styles.
+.logo__name {
+    fill: var(--mat-sys-on-surface);
+}
+
+.logo__block {
+    fill: var(--mat-sys-primary);
+}
+
+.logo__hog {
+    fill: var(--mat-sys-on-primary);
+}

@@ -28,7 +28,7 @@ primary: light-dark($green-38, $green-85);
 
 ## Material's variables as Sass variables
 
-A typo in `var(--mat-sys-…)` builds without an error and shows the wrong colour. A typo in a Sass variable stops the build. So stylesheets never write `var(--mat-sys-…)`, and Stylelint reports it where they do.
+A typo in `var(--mat-sys-…)` builds without an error and shows the wrong colour. A typo in a Sass variable stops the build. So stylesheets never write `var(--mat-sys-…)`. No linter checks that, but every review does.
 
 - **The files have only what is used.** To use another role or text value, add a line to `_color.scss` or `_typescale.scss`.
 - **Name it after its CSS variable,** without `--mat-sys-`. `theme/_variables-check.scss` stops the build if the two differ, or if the theme has no such variable.

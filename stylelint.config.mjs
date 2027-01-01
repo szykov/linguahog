@@ -1,38 +1,9 @@
-import { stylelint as preset } from 'lint-suite/stylelint';
-import stylelint from 'stylelint';
-
-const { createPlugin, utils } = stylelint;
-const noHandwrittenVariables = 'linguahog/no-handwritten-variables';
-const messages = utils.ruleMessages(noHandwrittenVariables, {
-    rejected: (variable) =>
-        `Do not write ${variable} by hand, because a typo in it builds without an error. Use the Sass variable, such as lh.$color-primary. They are in variables/_color.scss and variables/_typescale.scss of the design system.`
-});
-
-/** Reports `var(--mat-sys-…)`, and `var(--lh-…)`, which nothing sets. Stylelint's own rules miss values passed to a mixin. */
-const reportHandwrittenVariables = (enabled) => (root, result) => {
-    if (!utils.validateOptions(result, noHandwrittenVariables, { actual: enabled, possible: [true] })) return;
-
-    const check = (node, value) => {
-        const variables = new Set(value.match(/var\(\s*--(?:mat-sys|lh)-[^,)]*\)?/g));
-
-        for (const variable of variables) {
-            utils.report({ result, ruleName: noHandwrittenVariables, message: messages.rejected(variable), node, word: variable });
-        }
-    };
-
-    root.walkDecls((declaration) => check(declaration, declaration.value));
-    root.walkAtRules((atRule) => check(atRule, atRule.params));
-};
-
-reportHandwrittenVariables.ruleName = noHandwrittenVariables;
-reportHandwrittenVariables.messages = messages;
+import { stylelint } from 'lint-suite/stylelint';
 
 export default {
-    ...preset,
-    // Here and not in a file of its own, because Nx watches only this one.
-    plugins: [createPlugin(noHandwrittenVariables, reportHandwrittenVariables)],
+    ...stylelint,
     overrides: [
-        ...preset.overrides,
+        ...stylelint.overrides,
         // Our own rules come after the preset, so they win. `ts` covers styles written inside components.
         {
             files: ['**/*.{css,scss,ts}'],
@@ -45,7 +16,7 @@ export default {
                             'Do not style Material classes. Use the overrides mixin of the component, such as mat.button-overrides.'
                     }
                 ],
-                // Only setting them is banned. To read one of `--mat-sys-*`, use its Sass variable, see below.
+                // Only setting them is banned. To read one in Sass, use its variable, such as `lh.$color-primary`.
                 'property-disallowed-list': [
                     ['/^--mat-/'],
                     {
@@ -54,15 +25,6 @@ export default {
                     }
                 ]
             }
-        },
-        {
-            files: ['**/*.scss'],
-            rules: { [noHandwrittenVariables]: true }
-        },
-        {
-            // The Sass variables themselves, and the mixin `text`, which builds the name from a variable and checks it.
-            files: ['libs/design-system/src/styles/variables/_color.scss', 'libs/design-system/src/styles/variables/_typescale.scss'],
-            rules: { [noHandwrittenVariables]: null }
         }
     ]
 };

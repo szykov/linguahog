@@ -1,6 +1,6 @@
 @use '../../primitives/spacing';
 
-// What Material does only for its own `mat-icon`, for an `svg` and a spinner.
+/// What Material does only for its own `mat-icon`, for an `svg` and a spinner.
 @mixin icons {
     // Space beside the text of a button.
     :is(svg, mat-spinner)[matButtonIcon] {

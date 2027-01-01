@@ -8,20 +8,24 @@ $color-gold: light-dark($gold-81, $gold-81);
 $color-gold-pale: light-dark($gold-94, $moss-37);
 $color-on-gold: light-dark($olive-14, $olive-14);
 
-// Tabs and toggles. `segment` lies behind those that are not selected: see-through in light, but written as a colour, so
-// the Colour page can show its value.
+// The selected tab or toggle.
 $color-selected-tab: light-dark($green-38, $green-48);
 $color-on-selected-tab: light-dark($white, $white);
+
+// Behind what is not selected. See-through in light, but written as a colour, so the Colour page can show its value.
 $color-segment: light-dark(rgb($olive-14, 0%), $moss-9);
 
-// Surfaces, text and lines. `on-ink` is the text of a selected chip, which is filled with on-surface. `line` is the edge of
-// an outlined card, and the thin lines in drawings.
+// Surfaces, small text and lines.
 $color-ground: light-dark($green-87, $moss-25);
 $color-selected-row: light-dark($green-92, $green-34);
-$color-on-ink: light-dark($white, $moss-9);
 $color-credits: light-dark($olive-34, $moss-82);
 $color-panel-line: light-dark($olive-91, $moss-34);
+
+// The edge of an outlined card, and the thin lines in drawings.
 $color-line: light-dark($olive-34, $moss-74);
+
+// Text of a selected chip, which is filled with on-surface.
+$color-on-ink: light-dark($white, $moss-9);
 
 // Disabled controls. The fill is for filled buttons and toggles.
 $color-disabled-text: light-dark($olive-49, $moss-64);

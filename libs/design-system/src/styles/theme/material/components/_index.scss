@@ -11,6 +11,7 @@
 @use 'icon-button';
 @use 'list';
 @use 'option';
+@use 'progress-spinner';
 @use 'radio';
 @use 'select';
 @use 'slide-toggle';
@@ -31,6 +32,7 @@
     @include icon-button.styles;
     @include list.styles;
     @include option.styles;
+    @include progress-spinner.styles;
     @include radio.styles;
     @include select.styles;
     @include slide-toggle.styles;

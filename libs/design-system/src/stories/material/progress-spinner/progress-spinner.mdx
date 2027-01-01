@@ -1,0 +1,40 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as ProgressSpinnerStories from './progress-spinner.stories';
+
+<Meta of={ProgressSpinnerStories} />
+
+# Progress spinner
+
+Only inside a button that waits. The text of the button says what is going on: "Deleting".
+
+## When not to use it
+
+- **While a page or the word card loads.** Show bars in `--lh-placeholder` in place of the text.
+
+## Stories
+
+It stands before the text and has its colour, in every kind of button.
+
+<Canvas of={ProgressSpinnerStories.Default} />
+
+## How to use it
+
+- **Not with `showProgress`,** Material's own input for this. It hides the text of the button, also from screen readers, so nothing says what is going on.
+- **`matButtonIcon`** puts it where an icon stands. Take the icon away while the button waits.
+- **`aria-hidden="true"`** because the text already says it.
+- **`[attr.tabindex]="null"`** because Material makes the spinner focusable, and nothing inside a button may be.
+- **`disabledInteractive`** beside `disabled` keeps the focus on the button while it waits. Such a button still sends clicks, so ignore them in your code.
+
+## On the word card
+
+Yes, in a button.
+
+## Which file to edit
+
+`src/styles/theme/material/components/_progress-spinner.scss` for the colour, and `src/styles/theme/custom/_icon.scss` for the space before the text.
+
+## Links
+
+- [Material Design 3: progress indicators](https://m3.material.io/components/progress-indicators/overview)
+- [Angular Material: progress spinner](https://material.angular.dev/components/progress-spinner/overview)

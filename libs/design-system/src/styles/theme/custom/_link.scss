@@ -8,21 +8,21 @@
         color: color.$primary;
         text-decoration: underline;
 
-        @include motion.motion {
-            transition: color motion.$motion-out;
+        @include motion.allowed {
+            transition: color motion.$out;
         }
 
         &:hover {
             color: color.$on-surface;
 
-            @include motion.motion {
-                transition-duration: motion.$motion-in;
+            @include motion.allowed {
+                transition-duration: motion.$in;
             }
         }
 
         // The same ring as on Material's components.
         &:focus-visible {
-            outline: focus.$focus-width solid focus.$focus-color;
+            outline: focus.$width solid focus.$color;
             outline-offset: 2px;
         }
     }

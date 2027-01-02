@@ -15,7 +15,7 @@ $-kinds-with-fill: (filled, tonal, protected);
     @each $kind in $-kinds {
         @include mat.button-overrides(
             (
-                #{$kind}-container-height: height.$height-button,
+                #{$kind}-container-height: height.$button,
                 #{$kind}-container-shape: corner.$size-8,
                 #{$kind}-horizontal-padding: spacing.$size-16,
                 #{$kind}-disabled-label-text-color: color.$disabled-text,
@@ -64,10 +64,10 @@ $-kinds-with-fill: (filled, tonal, protected);
     @include mat.button-overrides(
         (
             protected-container-color: color.$surface-container,
-            protected-container-elevation-shadow: shadow.$shadow-middle,
-            protected-hover-container-elevation-shadow: shadow.$shadow-middle,
-            protected-focus-container-elevation-shadow: shadow.$shadow-middle,
-            protected-pressed-container-elevation-shadow: shadow.$shadow-middle
+            protected-container-elevation-shadow: shadow.$middle,
+            protected-hover-container-elevation-shadow: shadow.$middle,
+            protected-focus-container-elevation-shadow: shadow.$middle,
+            protected-pressed-container-elevation-shadow: shadow.$middle
         )
     );
 }

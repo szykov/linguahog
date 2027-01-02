@@ -2,9 +2,9 @@
 
 // Not every component follows these: menus, opened lists and dialogs each have a setting of their own.
 $shadows: (
-    level1: shadow.$shadow-low,
-    level2: shadow.$shadow-middle,
-    level3: shadow.$shadow-high,
-    level4: shadow.$shadow-high,
-    level5: shadow.$shadow-high
+    level1: shadow.$low,
+    level2: shadow.$middle,
+    level3: shadow.$high,
+    level4: shadow.$high,
+    level5: shadow.$high
 );

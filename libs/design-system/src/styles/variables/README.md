@@ -2,16 +2,16 @@
 
 Values with a meaning. A name here says what a value is for, so its value can change without renaming it everywhere.
 
-| File              | What it holds                                                                                                                              |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `_color.scss`     | Every colour a stylesheet may use: Material's roles, such as `$primary`, and our own, such as `$gold`                                      |
-| `_state.scss`     | How strong hover and pressed are                                                                                                           |
-| `_typescale.scss` | Material's 15 text styles with our values, and the two sets made from them. Also single values, such as `$body-large-size`                 |
-| `_shadow.scss`    | Shadows by height: `$shadow-low` for panels, `$shadow-middle` for menus and elevated buttons, `$shadow-high` for the word card and dialogs |
-| `_height.scss`    | Heights of controls and rows, such as `$height-button`                                                                                     |
-| `_focus.scss`     | Width and colour of the focus ring                                                                                                         |
-| `_icon.scss`      | Icon sizes for Material's size tokens: `$icon-chip`, `$icon-text` and `$icon-alone`                                                        |
-| `_motion.scss`    | Durations, and a mixin that turns animations off for people who don't want them                                                            |
+| File              | What it holds                                                                                                              |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `_color.scss`     | Every colour a stylesheet may use: Material's roles, such as `$primary`, and our own, such as `$gold`                      |
+| `_state.scss`     | How strong hover and pressed are                                                                                           |
+| `_typescale.scss` | Material's 15 text styles with our values, and the two sets made from them. Also single values, such as `$body-large-size` |
+| `_shadow.scss`    | Shadows by height: `$low` for panels, `$middle` for menus and elevated buttons, `$high` for the word card and dialogs      |
+| `_height.scss`    | Heights of controls and rows, such as `$button`                                                                            |
+| `_focus.scss`     | Width and colour of the focus ring                                                                                         |
+| `_icon.scss`      | Icon sizes for Material's size tokens: `$chip`, `$text` and `$alone`                                                       |
+| `_motion.scss`    | Durations, and a mixin that turns animations off for people who don't want them                                            |
 
 ## Colours
 
@@ -48,4 +48,4 @@ Each style sets all six of Material's variables, because Material doesn't build 
 
 - May import from `primitives/`, never from `core/` or `theme/`. Two files also import a neighbour: `_color.scss` needs `_state.scss`, and `_focus.scss` needs `_color.scss`.
 - Don't add a file that only forwards a primitive.
-- Mixins are fine if they only help to use the values, such as `motion` in `_motion.scss` and `text` in `_typescale.scss`.
+- Mixins are fine if they only help to use the values, such as `allowed` in `_motion.scss` and `text` in `_typescale.scss`.

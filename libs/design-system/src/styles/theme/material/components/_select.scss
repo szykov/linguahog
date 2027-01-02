@@ -6,7 +6,7 @@
 @mixin styles {
     @include mat.select-overrides(
         (
-            container-elevation-shadow: shadow.$shadow-middle,
+            container-elevation-shadow: shadow.$middle,
             focused-arrow-color: color.$on-surface-variant,
             disabled-trigger-text-color: color.$disabled-text,
             disabled-arrow-color: color.$disabled-text

@@ -21,11 +21,11 @@
         )
     );
 
-    box-shadow: inset 0 (-(height.$height-current-line)) 0 color.$primary;
+    box-shadow: inset 0 (-(height.$current-line)) 0 color.$primary;
 
     // High contrast removes shadows. Not a border everywhere, because it would push the text up.
     @media (forced-colors: active) {
-        border-block-end: height.$height-current-line solid;
+        border-block-end: height.$current-line solid;
     }
 }
 
@@ -33,7 +33,7 @@
     @include -link-color(color.$primary);
     @include mat.button-overrides(
         (
-            text-container-height: height.$height-icon-button,
+            text-container-height: height.$icon-button,
             text-horizontal-padding: spacing.$size-16
         )
     );
@@ -58,7 +58,7 @@
     @include mat.toolbar-overrides(
         (
             // Material makes it lower in a narrow window.
-            mobile-height: height.$height-toolbar
+            mobile-height: height.$toolbar
         )
     );
 

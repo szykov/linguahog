@@ -7,12 +7,12 @@
 @mixin styles {
     @include mat.form-field-overrides(
         (
-            container-height: height.$height-field,
+            container-height: height.$field,
             // Goes with the height: with Material's own 16px, the field is 56px high again.
             container-vertical-padding: 10px,
             // The border is the focus ring, also after a mouse click. With an error it keeps the colour of errors.
-            outlined-focus-outline-color: focus.$focus-color,
-            outlined-focus-outline-width: focus.$focus-width,
+            outlined-focus-outline-color: focus.$color,
+            outlined-focus-outline-width: focus.$width,
             outlined-disabled-outline-color: color.$outline-variant,
             outlined-disabled-input-text-color: color.$disabled-text,
             disabled-input-text-placeholder-color: color.$disabled-text,

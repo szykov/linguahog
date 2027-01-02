@@ -18,7 +18,7 @@
         (
             elevated-container-color: color.$surface,
             elevated-container-shape: corner.$size-16,
-            elevated-container-elevation: shadow.$shadow-high
+            elevated-container-elevation: shadow.$high
         )
     );
 }
@@ -29,7 +29,7 @@
         (
             elevated-container-color: color.$surface-container,
             elevated-container-shape: corner.$size-12,
-            elevated-container-elevation: shadow.$shadow-low
+            elevated-container-elevation: shadow.$low
         )
     );
 }

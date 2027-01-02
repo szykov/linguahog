@@ -5,15 +5,15 @@
 @use 'custom/link';
 @use 'custom/text';
 @use 'material';
+@use 'variables-check';
 
 // What both themes share.
 @mixin -theme($text-styles) {
     // For all text that sets no colour of its own, such as the text in a card: Material has no token for that.
-    color: var(--mat-sys-on-surface);
+    color: color.$on-surface;
     color-scheme: light dark;
 
     @include material.styles($text-styles);
-    @include color.tokens;
     @include text.styles;
     @include link.styles;
     @include icon.icons;

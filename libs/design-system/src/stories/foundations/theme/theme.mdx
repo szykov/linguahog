@@ -25,7 +25,7 @@ html {
 }
 
 body {
-    background: var(--mat-sys-background);
+    background: lh.$color-background;
 
     @include lh.text(body-medium);
 }
@@ -43,7 +43,7 @@ The theme must be on the root element. Menus, dialogs and snack bars open at the
 
 - **Encapsulation:** Material gets the theme in any case. But with Angular's default encapsulation, headings, `lh-` classes and the place of icons work only in the template of the component that includes the theme, not in the components inside it. With `ViewEncapsulation.ShadowDom` they work everywhere in the shadow root.
 - **Styles in the page:** Angular also adds the styles of Material's components to the `<head>` of the page. On other people's pages that must not happen: `mount-word-card.ts` in `libs/card` prevents it.
-- **Variables of the page:** they come through a shadow root, also with `all: initial`. A page that sets `--mat-button-filled-container-color` would change our buttons, because the theme sets every `--mat-sys-*` and `--lh-*` variable, but not those of single components. Provide Angular's `provideCssVarNamespacing()` and an `APP_ID` of your own: Angular then puts that ID before every variable in the styles of the app.
+- **Variables of the page:** they come through a shadow root, also with `all: initial`. A page that sets `--mat-button-filled-container-color` would change our buttons, because the theme sets every `--mat-sys-*` variable, but not those of single components. Provide Angular's `provideCssVarNamespacing()` and an `APP_ID` of your own: Angular then puts that ID before every variable in the styles of the app.
 
 Don't include both themes on one element, and don't call `mat.theme` yourself.
 
@@ -81,12 +81,13 @@ A page can still change a few sizes inside Material's own styles that are in rem
 
 All in `src/styles/`:
 
-- **A colour role, or a colour of ours:** `variables/_color.scss`.
+- **A colour role:** `theme/material/_colors.scss`.
+- **A colour of our own:** `variables/_color.scss`.
 - **A text style:** `variables/_typescale.scss`, for both themes.
 - **The focus ring:** `variables/_focus.scss`, for Material's components, the border of a focused field, and links. Its colour on a selected button toggle and in a snack bar is in their files in `theme/material/components/`.
 - **Corners:** `theme/material/_corners.scss`.
 - **Shadows:** `theme/material/_shadows.scss`.
-- **The strength of hover and pressed:** `variables/_color.scss`, for Material's components and for ours.
+- **The strength of hover and pressed:** `variables/_state.scss`, for Material's components and for ours.
 - **One component, everywhere:** the mixin `styles` in its file in `theme/material/components/`.
 - **One component, sometimes:** a variant class in the same file, such as `lh-button--danger`. It goes on Material's own element.
 - **Plain HTML:** `theme/custom/`.

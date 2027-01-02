@@ -10,6 +10,8 @@ It is one theme with two typographies: `brand-theme` for pages and `plain-theme`
 | `material/`   | Everything that changes Angular Material                                      |
 | `custom/`     | Our own classes, for plain HTML such as headings and links                    |
 
+`_variables-check.scss` stops the build on a typo in the colours and text values in `variables/`.
+
 `_index.scss` sets the colour of text and chooses what differs between the two: the text styles and the files of Literata. The call to `mat.theme` is in `material/_theme.scss`.
 
 ## One theme, two typographies
@@ -37,11 +39,12 @@ On a page it must be on `html`. Menus, dialogs, tooltips and snack bars open at 
 
 | To change                          | Edit                                                                                                           |
 | ---------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| A colour everywhere                | `variables/_color.scss`                                                                                        |
+| A colour role everywhere           | `material/_colors.scss`                                                                                        |
+| A colour of our own everywhere     | `variables/_color.scss`                                                                                        |
 | A text style everywhere            | `variables/_typescale.scss`                                                                                    |
 | Corners of all Material components | `material/_corners.scss`                                                                                       |
 | Shadows of all Material components | `material/_shadows.scss`                                                                                       |
-| How strong hover and pressed are   | `variables/_color.scss`                                                                                        |
+| How strong hover and pressed are   | `variables/_state.scss`                                                                                        |
 | The focus ring                     | `variables/_focus.scss`. On a selected button toggle and in a snack bar: their files in `material/components/` |
 | One Material component everywhere  | Its file in `material/components/`                                                                             |
 | One Material component, sometimes  | A class in that same file, such as `lh-button--danger`                                                         |

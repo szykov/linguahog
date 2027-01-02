@@ -5,8 +5,8 @@
     all: initial;
     display: block;
     padding: lh.$spacing-24;
-    font: var(--mat-sys-body-large);
-    background: var(--mat-sys-surface);
+    font: lh.$text-body-large;
+    background: lh.$color-surface;
 }
 
 // Only one of the two at a time, as in a real project.

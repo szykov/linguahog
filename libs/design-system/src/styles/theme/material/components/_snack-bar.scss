@@ -1,11 +1,12 @@
 @use '@angular/material' as mat;
+@use '../../../variables/color';
 
 /// The focus ring of its button: ink can't be seen on this background.
 @mixin styles {
     mat-snack-bar-container {
         @include mat.strong-focus-indicators(
             (
-                border-color: var(--mat-sys-inverse-on-surface)
+                border-color: color.$inverse-on-surface
             )
         );
     }

@@ -1,0 +1,11 @@
+// How strong the wash of `primary` is. The theme gives Material the same numbers.
+$hover-strength: 12%;
+$pressed-strength: 22%;
+
+// The same for the red text button, whose wash is `error`.
+$hover-danger-strength: 12%;
+$pressed-danger-strength: 18%;
+
+// The same for tonal, elevated and all filled buttons, whose wash is dark in light and white in dark.
+$hover-filled-strength: 13%;
+$pressed-filled-strength: 26%;

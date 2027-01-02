@@ -1,142 +1,77 @@
 @use '../primitives/color' as *;
+@use 'state';
 
-// Material's colour roles, for `mat.theme-overrides`.
-$color-roles: (
-    primary: light-dark($green-38, $green-85),
-    on-primary: light-dark($white, $moss-9),
-    primary-container: light-dark($green-87, $green-40),
-    error: light-dark($red-38, $red-74),
-    surface: light-dark($olive-94, $moss-9),
-    surface-container: light-dark($white, $moss-18),
-    surface-variant: light-dark($olive-91, $moss-27),
-    inverse-surface: light-dark($moss-22, $olive-94),
-    on-surface: light-dark($olive-14, $olive-96),
-    on-surface-variant: light-dark($olive-34, $moss-79),
-    outline: light-dark($olive-54, $moss-67),
-    outline-variant: light-dark($olive-74, $moss-46),
-    on-error: light-dark($white, $moss-9),
-    error-container: light-dark($red-90, $red-27),
-    inverse-primary: light-dark($green-85, $green-38),
-    on-primary-container: light-dark($olive-14, $white),
+// Every colour a stylesheet may use. `theme/_variables-check.scss` stops the build on a typo in this file.
 
-    // The same as primary-container
-    secondary-container: light-dark($green-87, $green-40),
-    tertiary-container: light-dark($green-87, $green-40),
+// Material's colour roles. They hold the variable, and its value comes from `theme/material/_colors.scss`.
+$background: var(--mat-sys-background);
+$error: var(--mat-sys-error);
+$inverse-on-surface: var(--mat-sys-inverse-on-surface);
+$on-error: var(--mat-sys-on-error);
+$on-primary: var(--mat-sys-on-primary);
+$on-primary-container: var(--mat-sys-on-primary-container);
+$on-surface: var(--mat-sys-on-surface);
+$on-surface-variant: var(--mat-sys-on-surface-variant);
+$outline: var(--mat-sys-outline);
+$outline-variant: var(--mat-sys-outline-variant);
+$primary: var(--mat-sys-primary);
+$primary-container: var(--mat-sys-primary-container);
+$surface: var(--mat-sys-surface);
+$surface-container: var(--mat-sys-surface-container);
 
-    on-error-container: light-dark($red-27, $red-90),
-    inverse-on-surface: light-dark($olive-96, $olive-14),
+// From here on our own colours: Material has no role for these. They hold the value, because both themes have the same one.
 
-    // Each role below, up to the fixed ones, repeats the role named in its comment.
-    // on-primary-container
-    on-secondary-container: light-dark($olive-14, $white),
-    on-tertiary-container: light-dark($olive-14, $white),
+// Gold marks the form people clicked. Text on it is dark in both themes, because gold is equally light in both.
+$gold: light-dark($gold-81, $gold-81);
+$gold-pale: light-dark($gold-94, $moss-37);
+$on-gold: light-dark($olive-14, $olive-14);
 
-    // on-surface-variant: Material's secondary is a greyer, quieter primary
-    secondary: light-dark($olive-34, $moss-79),
+// The selected tab or toggle.
+$selected-tab: light-dark($green-38, $green-48);
+$on-selected-tab: light-dark($white, $white);
 
-    // primary: Material makes tertiary from the primary palette when it gets one palette
-    tertiary: light-dark($green-38, $green-85),
-    surface-tint: light-dark($green-38, $green-85),
+// Behind what is not selected. See-through in light, but written as a colour, so the Colour page can show its value.
+$segment: light-dark(rgb($olive-14, 0%), $moss-9);
 
-    // on-primary
-    on-secondary: light-dark($white, $moss-9),
-    on-tertiary: light-dark($white, $moss-9),
+// Surfaces, small text and lines.
+$ground: light-dark($green-87, $moss-25);
+$selected-row: light-dark($green-92, $green-34);
+$credits: light-dark($olive-34, $moss-82);
+$panel-line: light-dark($olive-91, $moss-34);
 
-    // surface
-    surface-bright: light-dark($olive-94, $moss-9),
-    surface-dim: light-dark($olive-94, $moss-9),
+// The edge of an outlined card, and the thin lines in drawings.
+$line: light-dark($olive-34, $moss-74);
 
-    // on-surface
-    on-background: light-dark($olive-14, $olive-96),
+// Text of a selected chip, which is filled with on-surface.
+$on-ink: light-dark($white, $moss-9);
 
-    // surface-container: one colour for pages and for everything that lies on the surface
-    background: light-dark($white, $moss-18),
-    surface-container-lowest: light-dark($white, $moss-18),
-    surface-container-low: light-dark($white, $moss-18),
-    surface-container-high: light-dark($white, $moss-18),
+// Disabled controls. The fill is for filled buttons and toggles.
+$disabled-text: light-dark($olive-49, $moss-64);
+$disabled-fill: light-dark(rgb($olive-14, 12%), rgb($olive-96, 12%));
 
-    // surface-variant: nearest in tone
-    surface-container-highest: light-dark($olive-91, $moss-27),
+// Washes on see-through and pale controls. A slide toggle has state-pressed on hover and state-halo when pressed.
+$state-hover: light-dark(rgb($green-38, state.$hover-strength), rgb($green-85, state.$hover-strength));
+$state-pressed: light-dark(rgb($green-38, state.$pressed-strength), rgb($green-85, state.$pressed-strength));
+$state-halo: light-dark(rgb($green-38, 40%), rgb($green-85, 40%));
 
-    // "Fixed" roles look the same in both themes, so both take a light value: primary-container, inverse-primary,
-    // on-primary-container and primary
-    primary-fixed: light-dark($green-87, $green-87),
-    secondary-fixed: light-dark($green-87, $green-87),
-    tertiary-fixed: light-dark($green-87, $green-87),
-    primary-fixed-dim: light-dark($green-85, $green-85),
-    secondary-fixed-dim: light-dark($green-85, $green-85),
-    tertiary-fixed-dim: light-dark($green-85, $green-85),
-    on-primary-fixed: light-dark($olive-14, $olive-14),
-    on-secondary-fixed: light-dark($olive-14, $olive-14),
-    on-tertiary-fixed: light-dark($olive-14, $olive-14),
-    on-primary-fixed-variant: light-dark($green-38, $green-38),
-    on-secondary-fixed-variant: light-dark($green-38, $green-38),
-    on-tertiary-fixed-variant: light-dark($green-38, $green-38),
+// Washes on the red text button.
+$state-hover-danger: light-dark(rgb($red-38, state.$hover-danger-strength), rgb($red-74, state.$hover-danger-strength));
+$state-pressed-danger: light-dark(rgb($red-38, state.$pressed-danger-strength), rgb($red-74, state.$pressed-danger-strength));
 
-    // Black, as in Material: tone 0 of the neutral palette
-    scrim: light-dark($black, $black),
-    shadow: light-dark($black, $black)
-);
+// Washes on top of filled buttons.
+$state-hover-filled: light-dark(rgb($olive-14, state.$hover-filled-strength), rgb($white, state.$hover-filled-strength));
+$state-pressed-filled: light-dark(rgb($olive-14, state.$pressed-filled-strength), rgb($white, state.$pressed-filled-strength));
 
-// How strong the wash of `primary` is. The theme gives Material the same numbers.
-$hover-strength: 12%;
-$pressed-strength: 22%;
+// Bars that stand in for text while something loads.
+$placeholder: light-dark($olive-84, $moss-33);
 
-// The same for the red text button, whose wash is `error`.
-$hover-danger-strength: 12%;
-$pressed-danger-strength: 18%;
+// The hedgehog. Its features are the eyes, the nose and the closed eyelids.
+$hog-spines: light-dark($olive-34, $moss-54);
+$hog-face: light-dark($olive-94, $olive-92);
+$hog-features: light-dark($olive-34, $moss-14);
 
-// The same for tonal, elevated and all filled buttons, whose wash is dark in light and white in dark.
-$hover-filled-strength: 13%;
-$pressed-filled-strength: 26%;
-
-// Our own colours: Material has no role for these. Other files read them as `var(--lh-gold)`.
-$own-colors: (
-    'gold': light-dark($gold-81, $gold-81),
-    gold-pale: light-dark($gold-94, $moss-37),
-    // The light theme's text colour in both themes: gold is equally light in both.
-    on-gold: light-dark($olive-14, $olive-14),
-    selected-tab: light-dark($green-38, $green-48),
-    on-selected-tab: light-dark($white, $white),
-    // Behind joined tabs and toggles that are not selected. See-through in light, but written as a colour, so the Colour
-    // page can show its value.
-    segment: light-dark(rgb($olive-14, 0%), $moss-9),
-    // Text of a selected chip, which is filled with on-surface.
-    on-ink: light-dark($white, $moss-9),
-    selected-row: light-dark($green-92, $green-34),
-    panel-line: light-dark($olive-91, $moss-34),
-    ground: light-dark($green-87, $moss-25),
-    credits: light-dark($olive-34, $moss-82),
-    disabled-text: light-dark($olive-49, $moss-64),
-    // Behind a disabled filled button.
-    disabled-fill: light-dark(rgb($olive-14, 12%), rgb($olive-96, 12%)),
-    // Washes on see-through and pale controls. A slide toggle has state-pressed on hover and state-halo when pressed.
-    state-hover: light-dark(rgb($green-38, $hover-strength), rgb($green-85, $hover-strength)),
-    state-pressed: light-dark(rgb($green-38, $pressed-strength), rgb($green-85, $pressed-strength)),
-    state-halo: light-dark(rgb($green-38, 40%), rgb($green-85, 40%)),
-    // Washes on the red text button.
-    state-hover-danger: light-dark(rgb($red-38, $hover-danger-strength), rgb($red-74, $hover-danger-strength)),
-    state-pressed-danger: light-dark(rgb($red-38, $pressed-danger-strength), rgb($red-74, $pressed-danger-strength)),
-    // Washes on top of filled buttons.
-    state-hover-filled: light-dark(rgb($olive-14, $hover-filled-strength), rgb($white, $hover-filled-strength)),
-    state-pressed-filled: light-dark(rgb($olive-14, $pressed-filled-strength), rgb($white, $pressed-filled-strength)),
-    // Bars that stand in for text while something loads.
-    placeholder: light-dark($olive-84, $moss-33),
-    line: light-dark($olive-34, $moss-74),
-    hog-spines: light-dark($olive-34, $moss-54),
-    hog-face: light-dark($olive-94, $olive-92),
-    // Eyes, nose and closed eyelids.
-    hog-features: light-dark($olive-34, $moss-14),
-    leaf-pale: light-dark($white, $green-91),
-    leaf-middle: light-dark($green-87, $green-80),
-    leaf-dark: light-dark($green-66, $green-56),
-    // Outline and veins of the leaves.
-    leaf-line: light-dark($olive-14, $moss-9)
-);
-
-/// Writes our own colours as `--lh-*` variables. The themes call it once; nothing else sets these variables.
-@mixin tokens {
-    @each $name, $value in $own-colors {
-        --lh-#{$name}: #{$value};
-    }
-}
+// The leaves. `leaf-line` is for their outline and veins.
+$leaf-pale: light-dark($white, $green-91);
+$leaf-middle: light-dark($green-87, $green-80);
+$leaf-dark: light-dark($green-66, $green-56);
+$leaf-line: light-dark($olive-14, $moss-9);

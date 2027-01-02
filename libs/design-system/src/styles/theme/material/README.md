@@ -6,6 +6,7 @@ Everything that changes Angular Material. We style it only through its own setti
 | ----------------- | -------------------------------------------------------------------------------------- |
 | `_index.scss`     | Puts the theme and the components together, in that order                              |
 | `_theme.scss`     | Calls `mat.theme`, then sets our colours, text styles, corners, shadows and focus ring |
+| `_colors.scss`    | Our value for each of Material's colour roles                                          |
 | `_corners.scss`   | Which of our corners each of Material's sizes gets                                     |
 | `_shadows.scss`   | Which of our shadows each of Material's levels gets                                    |
 | `_states.scss`    | Hands Material our strength of hover and pressed, and turns its focus wash off         |
@@ -24,7 +25,7 @@ Change something as early in this list as you can. If all corners are wrong, tha
 
 `_theme.scss` only puts things together. Each group of settings is a map for the wrapper, in a file of its own:
 
-- Corners, shadows and states are here, because they only translate our values into Material's names.
+- Colours, corners, shadows and states are here, because they only give our values to Material's names.
 - The palette in `primitives/` is five plain lists, not settings for the wrapper. `mat.theme` wants one map, with primary at the top and the others inside it. `_theme.scss` makes it, because that shape is Material's:
 
     ```scss
@@ -39,7 +40,7 @@ Change something as early in this list as you can. If all corners are wrong, tha
     );
     ```
 
-- `$color-roles` in `variables/` is a map for the wrapper. Don't write the roles as `--mat-sys-*` on `:root`: Stylelint reports it, and `:root` matches nothing in styles inside the word card's shadow root.
+- Don't write the colour roles as `--mat-sys-*` on `:root`: Stylelint reports it, and `:root` matches nothing in styles inside the word card's shadow root.
 - The text styles in `variables/` set all 15 styles in full, so `mat.theme` gets no `typography`.
 
 ## Why the wrapper
@@ -50,7 +51,7 @@ It compares with the names in `mat.define-theme()`, because Material has no publ
 
 ## Rules
 
-- **Never style `.mat-*` classes or set `--mat-*` variables by hand.** Stylelint reports both. Reading them, such as `var(--mat-sys-primary)`, is fine.
+- **Never style `.mat-*` classes or set `--mat-*` variables by hand.** Stylelint reports both. To read one of `--mat-sys-*`, use its Sass variable, such as `color.$primary`.
 - **Density stays at 0.** Set heights in the file of the component.
 - **If Material has no token for something,** first ask if the difference matters. We accept some, listed on the Start here page in Storybook.
 

@@ -1,4 +1,5 @@
 @use '@angular/material' as mat;
+@use '../../../variables/color';
 @use '../../../variables/shadow';
 
 /// The box around it is in `_form-field.scss`, the rows of its list in `_option.scss`.
@@ -6,9 +7,9 @@
     @include mat.select-overrides(
         (
             container-elevation-shadow: shadow.$shadow-middle,
-            focused-arrow-color: var(--mat-sys-on-surface-variant),
-            disabled-trigger-text-color: var(--lh-disabled-text),
-            disabled-arrow-color: var(--lh-disabled-text)
+            focused-arrow-color: color.$on-surface-variant,
+            disabled-trigger-text-color: color.$disabled-text,
+            disabled-arrow-color: color.$disabled-text
         )
     );
 }

@@ -6,16 +6,15 @@
     gap: lh.$spacing-8;
     max-width: 320px;
     padding: lh.$spacing-24;
-    background: var(--mat-sys-surface-container);
+    background: lh.$color-surface-container;
 }
 
 .language-field__label {
-    font: var(--mat-sys-label-large);
-    letter-spacing: var(--mat-sys-label-large-tracking);
+    @include lh.text(label-large);
 }
 
 .language-field__hint {
-    color: var(--mat-sys-on-surface-variant);
+    color: lh.$color-on-surface-variant;
 }
 
 .language-field__error {

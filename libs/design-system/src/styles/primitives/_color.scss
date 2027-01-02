@@ -1,4 +1,4 @@
-// Every colour value, once. Only `variables/` reads them; everything else takes a role or an `--lh-*` variable.
+// Every colour value, once, for `variables/` and `theme/material/_colors.scss`. The rest uses `variables/_color.scss`.
 // The number is the lightness, from 0 for black to 100 for white, as in Material's tones.
 // The tones in `_palette.scss` are separate: they are made for Material, and no role uses them.
 

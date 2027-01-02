@@ -1,4 +1,5 @@
 @use '@angular/material' as mat;
+@use '../../../variables/color';
 @use '../../../variables/height';
 @use '../../../variables/icon';
 
@@ -19,9 +20,9 @@
             state-layer-size: height.$height-icon-button,
             icon-size: icon.$icon-alone,
             touch-target-display: block,
-            icon-color: var(--mat-sys-primary),
-            state-layer-color: var(--mat-sys-primary),
-            disabled-icon-color: var(--lh-disabled-text),
+            icon-color: color.$primary,
+            state-layer-color: color.$primary,
+            disabled-icon-color: color.$disabled-text,
             disabled-state-layer-color: transparent
         )
     );

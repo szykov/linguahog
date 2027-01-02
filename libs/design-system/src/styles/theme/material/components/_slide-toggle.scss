@@ -1,16 +1,18 @@
 @use '@angular/material' as mat;
+@use '../../../variables/color';
+@use '../../../variables/typescale';
 
 // Stronger than elsewhere, because the wash lies around the green track. The colours already have their strength.
 @mixin -washes {
     @include mat.slide-toggle-overrides(
         (
-            selected-hover-state-layer-color: var(--lh-state-pressed),
+            selected-hover-state-layer-color: color.$state-pressed,
             selected-hover-state-layer-opacity: 1,
-            selected-pressed-state-layer-color: var(--lh-state-halo),
+            selected-pressed-state-layer-color: color.$state-halo,
             selected-pressed-state-layer-opacity: 1,
-            unselected-hover-state-layer-color: var(--lh-state-pressed),
+            unselected-hover-state-layer-color: color.$state-pressed,
             unselected-hover-state-layer-opacity: 1,
-            unselected-pressed-state-layer-color: var(--lh-state-halo),
+            unselected-pressed-state-layer-color: color.$state-halo,
             unselected-pressed-state-layer-opacity: 1
         )
     );
@@ -21,9 +23,9 @@
 @mixin -knob {
     @include mat.slide-toggle-overrides(
         (
-            selected-hover-handle-color: var(--mat-sys-on-primary),
-            selected-focus-handle-color: var(--mat-sys-on-primary),
-            selected-pressed-handle-color: var(--mat-sys-on-primary),
+            selected-hover-handle-color: color.$on-primary,
+            selected-focus-handle-color: color.$on-primary,
+            selected-pressed-handle-color: color.$on-primary,
             pressed-handle-size: 24px,
             // These go with the size: they keep the knob in its place.
             selected-pressed-handle-horizontal-margin: 0 24px,
@@ -36,13 +38,13 @@
 @mixin -disabled {
     @include mat.slide-toggle-overrides(
         (
-            disabled-label-text-color: var(--lh-disabled-text),
+            disabled-label-text-color: color.$disabled-text,
             disabled-track-opacity: 1,
             disabled-selected-track-color: transparent,
             disabled-unselected-track-color: transparent,
-            disabled-unselected-track-outline-color: var(--mat-sys-outline-variant),
-            disabled-selected-handle-color: var(--lh-disabled-text),
-            disabled-unselected-handle-color: var(--lh-disabled-text),
+            disabled-unselected-track-outline-color: color.$outline-variant,
+            disabled-selected-handle-color: color.$disabled-text,
+            disabled-unselected-handle-color: color.$disabled-text,
             disabled-unselected-handle-opacity: 1
         )
     );
@@ -51,9 +53,9 @@
 @mixin styles {
     @include mat.slide-toggle-overrides(
         (
-            label-text-size: var(--mat-sys-body-large-size),
-            label-text-line-height: var(--mat-sys-body-large-line-height),
-            label-text-tracking: var(--mat-sys-body-large-tracking)
+            label-text-size: typescale.$body-large-size,
+            label-text-line-height: typescale.$body-large-line-height,
+            label-text-tracking: typescale.$body-large-tracking
         )
     );
     @include -washes;

@@ -1,10 +1,11 @@
+@use '../../variables/color';
 @use '../../variables/focus';
 @use '../../variables/motion';
 
 /// `lh-link`, for a link in text. A class and not every `a`, because Material's link buttons and rows are links too.
 @mixin styles {
     .lh-link {
-        color: var(--mat-sys-primary);
+        color: color.$primary;
         text-decoration: underline;
 
         @include motion.motion {
@@ -12,7 +13,7 @@
         }
 
         &:hover {
-            color: var(--mat-sys-on-surface);
+            color: color.$on-surface;
 
             @include motion.motion {
                 transition-duration: motion.$motion-in;

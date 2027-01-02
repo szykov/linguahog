@@ -11,11 +11,11 @@ These rules come on top of the general ones in `code-standards:stack-review`, an
 
 ## Which file to read
 
-| File                                            | Read it when the change has                                            |
-| ----------------------------------------------- | ---------------------------------------------------------------------- |
-| [change.md](references/change.md)               | anything                                                               |
-| [typescript.md](references/typescript.md)       | `.ts` files                                                            |
-| [design-system.md](references/design-system.md) | files in `libs/design-system`, stories, or anything that uses Material |
+| File                                            | Read it when the change has                                                           |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------- |
+| [change.md](references/change.md)               | anything                                                                              |
+| [typescript.md](references/typescript.md)       | `.ts` files                                                                           |
+| [design-system.md](references/design-system.md) | files in `libs/design-system`, stories, `.scss` files, or anything that uses Material |
 
 When the user narrows the review to some stacks, skip `typescript.md` if TypeScript is not one of them. The other two still count.
 

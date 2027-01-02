@@ -10,11 +10,12 @@ One small mixin per variant, then `styles`, which sets the defaults and holds th
 
 ```scss
 @use '@angular/material' as mat;
+@use '../../../variables/color';
 
 @mixin -outlined {
     @include mat.button-overrides(
         (
-            outlined-outline-color: var(--mat-sys-primary)
+            outlined-outline-color: color.$primary
         )
     );
 }
@@ -22,8 +23,8 @@ One small mixin per variant, then `styles`, which sets the defaults and holds th
 @mixin -danger {
     @include mat.button-overrides(
         (
-            filled-container-color: var(--mat-sys-error),
-            filled-label-text-color: var(--mat-sys-on-error)
+            filled-container-color: color.$error,
+            filled-label-text-color: color.$on-error
         )
     );
 }
@@ -43,7 +44,7 @@ If a component needs a second look, give it a class, such as `lh-icon-button--sm
 ## Rules
 
 - **Only the overrides mixin,** such as `mat.button-overrides`. It stops the build on a wrong name. The `-base`, `-color`, `-theme` and `-density` mixins don't. One exception: `mat.strong-focus-indicators` inside a selector, for a focus ring of another colour, because only the form field has a token for it. It gives no error on a wrong name, so check the ring in the browser.
-- **Colours as variables,** such as `var(--mat-sys-error)` or `var(--lh-gold)`. A fixed value doesn't follow later changes to the theme.
+- **Colours from `variables/_color.scss`,** such as `color.$error` or `color.$disabled-text`. Never a hex value.
 - **Classes are named `lh-<component>--<look>`** and set tokens. A class for a part of a component has one dash: `lh-autocomplete-typed`. Plain CSS only where Material has no token, with a comment that says so.
 - **Overlays need the class on their panel.** Dialogs, menus and snack bars open at the end of the page, so pass it through `panelClass` or the input the component has for it.
 

@@ -1,4 +1,5 @@
 @use '@angular/material' as mat;
+@use '../../../variables/color';
 @use '../../../variables/height';
 
 /// Page tabs: `mat-tab-nav-bar`.
@@ -7,12 +8,12 @@
         (
             container-height: height.$height-field,
             active-indicator-height: height.$height-current-line,
-            divider-color: var(--mat-sys-outline-variant),
-            inactive-label-text-color: var(--mat-sys-on-surface-variant),
-            inactive-hover-label-text-color: var(--mat-sys-on-surface-variant),
-            inactive-focus-label-text-color: var(--mat-sys-on-surface-variant),
+            divider-color: color.$outline-variant,
+            inactive-label-text-color: color.$on-surface-variant,
+            inactive-hover-label-text-color: color.$on-surface-variant,
+            inactive-focus-label-text-color: color.$on-surface-variant,
             // The wash of hover. Material fixes its strength at 4%.
-            inactive-ripple-color: var(--mat-sys-primary),
+            inactive-ripple-color: color.$primary,
             // A click on the open tab does nothing, so it has no wash.
             active-ripple-color: transparent
         )

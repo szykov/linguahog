@@ -23,7 +23,7 @@ Add `"@linguahog/design-system": "workspace:*"` to the dependencies of the proje
 - **Material components:** import them from `@angular/material`. There are no wrappers.
 - **Our own components:** one that several projects use goes in `libs/ui`, any other in the project that uses it. `pnpm storybook:ui` shows those in `libs/ui`.
 - **Icons:** from [Lucide](https://lucide.dev), with `@lucide/angular`. Foundations shows which ones we use, and for what.
-- **Colours:** Sass variables, such as `color.$primary`. Foundations shows each name and value. If one isn't there yet, `src/styles/variables/README.md` says how to add it.
+- **Colours:** Sass variables, such as `color.$primary`. Foundations shows each name and value. If one has no Sass name yet, `src/styles/variables/README.md` says how to add it.
 - **Text:** a class such as `lh-text--body-large`, or `@include typescale.text(body-large);` in a stylesheet. Foundations shows each style and when to use it. `h1` to `h6` have a style of their own.
 - **Links in text:** the class `lh-link`.
 - **Spacing:** Sass variables, such as `spacing.$size-16`. `src/styles/primitives/_spacing.scss` says what each one is for.

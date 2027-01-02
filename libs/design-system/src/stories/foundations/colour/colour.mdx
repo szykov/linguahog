@@ -13,14 +13,17 @@ Material's colour roles with our values, and the few colours of our own that Mat
 - **Use a role**, such as `color.$primary`, for everything Material has a role for.
 - **Use one of our own**, such as `color.$disabled-text`, only for what it is named after. Gold marks the form people clicked, and nothing else.
 - **Don't use** a hex value or a tone of the palette. They don't follow later changes to the theme.
-- **Write the Sass variable,** not `var(--mat-sys-primary)`, because only a typo in a Sass variable stops the build. Only `style="…"` in a template needs `var(…)`. If a role has no Sass variable yet, add a line to `src/styles/variables/_color.scss`. Our own colours have no CSS variable, so in a template give the element a class.
+- **Write the Sass variable,** not `var(--mat-sys-primary)`, because only a typo in a Sass variable stops the build. Our own colours have no CSS variable, so in a template give the element a class.
 - **Don't mix pairs.** Put a colour only on the role it belongs to, such as `on-primary` on `primary`. Any other pair needs a check first: text has at least 4.5:1.
 
 ## Stories
 
 The tables show the mode picked in the toolbar, light or dark.
 
-Every role, grouped by name. Their values are in `src/styles/theme/material/_colors.scss`, for `mat.theme-overrides`.
+Every role, grouped by name. Their values are in `src/styles/theme/material/_colors.scss`, for `mat.theme-overrides`. A role has one or two names:
+
+- **`color.$primary`** is for stylesheets. If a role doesn't show this name, it has no Sass variable yet: add a line to `src/styles/variables/_color.scss`.
+- **`--mat-sys-primary`** is only for `style="…"` in a template. Write it as `var(--mat-sys-primary)`.
 
 <Canvas of={ColourStories.MaterialRoles} sourceState="none" />
 

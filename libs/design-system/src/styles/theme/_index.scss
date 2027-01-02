@@ -20,12 +20,12 @@
 }
 
 /// For a shadow root on any page: sizes in px and the computer's font. Works on `:host`.
-@mixin plain-theme {
+@mixin plain {
     @include -theme(typescale.$plain-text-styles);
 }
 
 /// For pages: text sizes in rem, and big titles in Literata. Include it on `html`, so that menus and dialogs get it too.
-@mixin brand-theme {
+@mixin brand {
     @include literata.literata;
     @include -theme(typescale.$brand-text-styles);
 }

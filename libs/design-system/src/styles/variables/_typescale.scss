@@ -69,7 +69,7 @@ $-styles: (
     @return $variables;
 }
 
-/// One of the 15 styles, for text in a component: `@include lh.text(body-large);`. The theme decides the font and the unit.
+/// One of the 15 styles, for text in a component: `@include typescale.text(body-large);`. The theme decides the font and the unit.
 @mixin text($name) {
     @if not map.has-key($plain-text-styles, #{$name}-tracking) {
         @error 'There is no text style `#{$name}`.';

@@ -16,7 +16,7 @@ export default {
                             'Do not style Material classes. Use the overrides mixin of the component, such as mat.button-overrides.'
                     }
                 ],
-                // Only setting them is banned. To read one in Sass, use its variable, such as `lh.$color-primary`.
+                // Only setting them is banned. To read one in Sass, use its variable, such as `color.$primary`.
                 'property-disallowed-list': [
                     ['/^--mat-/'],
                     {

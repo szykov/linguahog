@@ -37,7 +37,7 @@ A drawing is an `.svg` file, which its component uses as the template, such as i
 ## Rules
 
 - **It must work in the word card,** if the card uses it: inside a shadow root, sizes in px, nothing loaded from a server, and no Material overlays such as menus or tooltips.
-- **Colours and sizes come from the design system,** such as `lh.$color-primary` and `lh.$spacing-16`.
+- **Colours and sizes come from the design system,** such as `color.$primary` and `spacing.$size-16`.
 - **Text comes from outside,** so it can be translated: as content, or as an input when nobody sees it, such as an `aria-label`.
 - **Test the behaviour** with `play` in the stories: this is our code, unlike Material's.
 

@@ -2,21 +2,21 @@
 
 Puts our values on Angular Material and on plain HTML. This is the only folder that decides how something looks on screen.
 
-It is one theme with two typographies: `brand-theme` for pages and `plain-theme` for the word card. Storybook shows both.
+It is one theme with two typographies: `theme.brand` for pages and `theme.plain` for the word card. Storybook shows both.
 
 | Place         | What it holds                                                                 |
 | ------------- | ----------------------------------------------------------------------------- |
-| `_index.scss` | `plain-theme` and `brand-theme`. Each puts `material/` and `custom/` together |
+| `_index.scss` | `theme.plain` and `theme.brand`. Each puts `material/` and `custom/` together |
 | `material/`   | Everything that changes Angular Material                                      |
 | `custom/`     | Our own classes, for plain HTML such as headings and links                    |
 
-`_variables-check.scss` stops the build on a typo in the colours and text values in `variables/`.
+`_variables-check.scss` stops the build on a typo in the colours and text values.
 
 `_index.scss` sets the colour of text and chooses what differs between the two: the text styles and the files of Literata. The call to `mat.theme` is in `material/_theme.scss`.
 
 ## One theme, two typographies
 
-|               | `plain-theme`                          | `brand-theme` |
+|               | `theme.plain`                          | `theme.brand` |
 | ------------- | -------------------------------------- | ------------- |
 | For           | The word card, on other people's pages | Our own pages |
 | Text sizes    | px                                     | rem           |
@@ -26,10 +26,10 @@ It is one theme with two typographies: `brand-theme` for pages and `plain-theme`
 Nothing else differs. Both have every component, and both have light and dark. A project will include one of them, once:
 
 ```scss
-@use '@linguahog/design-system/styles' as lh;
+@use '@linguahog/design-system/theme';
 
 html {
-    @include lh.brand-theme;
+    @include theme.brand;
 }
 ```
 

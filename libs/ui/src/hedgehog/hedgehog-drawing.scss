@@ -1,4 +1,4 @@
-@use '@linguahog/design-system/styles' as lh;
+@use '@linguahog/design-system/color';
 
 // For the `.svg` file of every drawing. Colours are here and not in those files: the word card renames our variables, and
 // Angular does that only in styles.
@@ -11,34 +11,34 @@
 }
 
 .hedgehog-drawing__spines {
-    fill: lh.$color-hog-spines;
+    fill: color.$hog-spines;
 }
 
 .hedgehog-drawing__face {
-    fill: lh.$color-hog-face;
+    fill: color.$hog-face;
 }
 
 // Eyes and nose.
 .hedgehog-drawing__features {
-    fill: lh.$color-hog-features;
+    fill: color.$hog-features;
 }
 
 .hedgehog-drawing__outline {
-    stroke: lh.$color-hog-spines;
+    stroke: color.$hog-spines;
 }
 
 .hedgehog-drawing__nose-edge {
-    stroke: lh.$color-hog-face;
+    stroke: color.$hog-face;
 }
 
 // The ear and the closed eye.
 .hedgehog-drawing__line {
     fill: none;
-    stroke: lh.$color-hog-features;
+    stroke: color.$hog-features;
 }
 
 // The "z z z".
 .hedgehog-drawing__snore {
     fill: none;
-    stroke: lh.$color-line;
+    stroke: color.$line;
 }

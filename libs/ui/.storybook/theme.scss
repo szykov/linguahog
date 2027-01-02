@@ -1,25 +1,27 @@
-@use '@linguahog/design-system/styles' as lh;
+@use '@linguahog/design-system/color';
+@use '@linguahog/design-system/theme';
+@use '@linguahog/design-system/typescale';
 
 // `apply-globals.ts` sets the attribute, on the page and on each story of a docs page. The page never has both themes:
 // brand would hide what is missing from plain.
 html:not([data-lh-theme='plain']),
 [data-lh-theme='brand'] {
-    @include lh.brand-theme;
+    @include theme.brand;
 }
 
 [data-lh-theme='plain'] {
-    @include lh.plain-theme;
+    @include theme.plain;
 }
 
 // Puts stories on the theme's background.
 body {
-    background: lh.$color-background;
+    background: color.$background;
 
-    @include lh.text(body-medium);
+    @include typescale.text(body-medium);
 }
 
 // The same for the box around each story on a docs page. The page itself keeps Storybook's background. Two classes, to be
 // stronger than Storybook's own style.
 .sbdocs.sbdocs-preview {
-    background: lh.$color-background;
+    background: color.$background;
 }

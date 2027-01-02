@@ -1,26 +1,29 @@
-@use '../../../styles' as lh;
+@use '../../../styles/primitives/spacing';
+@use '../../../styles/theme';
+@use '../../../styles/variables/color';
+@use '../../../styles/variables/typescale';
 
 :host {
     // Stops the styles this would inherit from the page, such as its font. Variables still come through.
     all: initial;
     display: block;
-    padding: lh.$spacing-24;
-    font: lh.$text-body-large;
-    background: lh.$color-surface;
+    padding: spacing.$size-24;
+    font: typescale.$body-large;
+    background: color.$surface;
 }
 
 // Only one of the two at a time, as in a real project.
 :host(:not([data-lh-theme='plain'])) {
-    @include lh.brand-theme;
+    @include theme.brand;
 }
 
 :host([data-lh-theme='plain']) {
-    @include lh.plain-theme;
+    @include theme.plain;
 }
 
 .row {
     display: flex;
     flex-wrap: wrap;
-    gap: lh.$spacing-16;
+    gap: spacing.$size-16;
     align-items: center;
 }

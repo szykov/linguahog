@@ -5,7 +5,7 @@ import { angular, angularTemplate, recommended, storybook, vitest } from 'lint-s
 
 const gitignore = fileURLToPath(new URL('.gitignore', import.meta.url));
 // Absolute, because the rule looks from the folder of the project.
-const designSystemStyles = fileURLToPath(new URL('libs/design-system/src/styles/_index.scss', import.meta.url));
+const designSystemStyles = fileURLToPath(new URL('libs/design-system/src/styles/theme/_index.scss', import.meta.url));
 
 // Shared by every project. A project with rules of its own has an `eslint.config.mjs` that extends this one.
 export default defineConfig([

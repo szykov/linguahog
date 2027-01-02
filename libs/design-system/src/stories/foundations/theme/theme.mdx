@@ -8,26 +8,28 @@ import * as ThemeStories from './theme.stories';
 
 Gives Angular Material our colours, text, corners, shadows and focus ring, and adds our classes for plain HTML. It is one theme with two typographies, one for pages and one for the word card. Each has its own mixin, and a button in the toolbar switches between them:
 
-- **`lh.brand-theme`** is for pages: text sizes in rem, and big titles in Literata.
-- **`lh.plain-theme`** is for the word card: text sizes in px, and everything in the computer's font.
+- **`theme.brand`** is for pages: text sizes in rem, and big titles in Literata.
+- **`theme.plain`** is for the word card: text sizes in px, and everything in the computer's font.
 
 Nothing else differs. Both style every component, also those the word card may not use, and set the colour of text.
 
 ## When to use it
 
-**On a page,** include `brand-theme` once, on the root element:
+**On a page,** include `theme.brand` once, on the root element:
 
 ```scss
-@use '@linguahog/design-system/styles' as lh;
+@use '@linguahog/design-system/color';
+@use '@linguahog/design-system/theme';
+@use '@linguahog/design-system/typescale';
 
 html {
-    @include lh.brand-theme;
+    @include theme.brand;
 }
 
 body {
-    background: lh.$color-background;
+    background: color.$background;
 
-    @include lh.text(body-medium);
+    @include typescale.text(body-medium);
 }
 ```
 
@@ -39,7 +41,7 @@ Also add this to the `<head>`, so that a dark page isn't white until its styles 
 
 The theme must be on the root element. Menus, dialogs and snack bars open at the end of the page, outside your component. With the theme further in, they get no colours at all.
 
-**In a shadow root,** include `plain-theme` on `:host`. Three things to know:
+**In a shadow root,** include `theme.plain` on `:host`. Three things to know:
 
 - **Encapsulation:** Material gets the theme in any case. But with Angular's default encapsulation, headings, `lh-` classes and the place of icons work only in the template of the component that includes the theme, not in the components inside it. With `ViewEncapsulation.ShadowDom` they work everywhere in the shadow root.
 - **Styles in the page:** Angular also adds the styles of Material's components to the `<head>` of the page. On other people's pages that must not happen: `mount-word-card.ts` in `libs/card` prevents it.
@@ -71,7 +73,7 @@ The theme in a shadow root, as on the word card. The toolbar switches it, so pic
 
 ## On the word card
 
-`plain-theme` only. It loads no font, and its text sizes are in px, so they don't follow the font size of the website.
+`theme.plain` only. It loads no font, and its text sizes are in px, so they don't follow the font size of the website.
 
 The shadow root keeps out the rules of the page, and `mount-word-card.ts` in `libs/card` its variables. The theme is on an element inside the shadow root, so no rule of the page is stronger than `:host`.
 

@@ -1,18 +1,21 @@
-@use '../../../styles' as lh;
+@use '../../../styles/primitives/corner';
+@use '../../../styles/primitives/spacing';
+@use '../../../styles/variables/color';
+@use '../../../styles/variables/typescale';
 
 .palette {
-    margin-bottom: lh.$spacing-32;
+    margin-bottom: spacing.$size-32;
 
     h3 {
-        margin: 0 0 lh.$spacing-8;
-        font: lh.$text-title-medium;
+        margin: 0 0 spacing.$size-8;
+        font: typescale.$title-medium;
     }
 }
 
 .palette__tones {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
-    gap: lh.$spacing-12 lh.$spacing-8;
+    gap: spacing.$size-12 spacing.$size-8;
     padding: 0;
     margin: 0;
     list-style: none;
@@ -20,8 +23,8 @@
 
 // The value stands under the colour, not on it, so it can be read next to every tone.
 .palette__swatch {
-    height: lh.$spacing-48;
-    margin-bottom: lh.$spacing-4;
-    border: 1px solid lh.$color-outline;
-    border-radius: lh.$corner-8;
+    height: spacing.$size-48;
+    margin-bottom: spacing.$size-4;
+    border: 1px solid color.$outline;
+    border-radius: corner.$size-8;
 }

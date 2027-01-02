@@ -1,5 +1,5 @@
-@use '../../../styles' as lh;
+@use '../../../styles/variables/color';
 
 .form-field-label--disabled {
-    color: lh.$color-disabled-text;
+    color: color.$disabled-text;
 }

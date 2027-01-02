@@ -13,8 +13,8 @@
 
     display: grid;
     grid-template-columns: 1fr auto;
-    gap: spacing.$spacing-4;
-    padding: spacing.$spacing-8;
+    gap: spacing.$size-4;
+    padding: spacing.$size-8;
 
     // The Tab key follows the screen. In the markup, the account button is last.
     reading-flow: grid-rows;
@@ -26,8 +26,8 @@
 
 // Material has no token for the space inside.
 .page-toolbar {
-    gap: spacing.$spacing-24;
-    padding-inline: spacing.$spacing-24;
+    gap: spacing.$size-24;
+    padding-inline: spacing.$size-24;
 
     @media (width < 600px) {
         @include -narrow;
@@ -37,14 +37,14 @@
 // The links stand closer to the edge than the logo.
 .page-toolbar__logo {
     @media (width < 600px) {
-        margin-inline-start: spacing.$spacing-8;
+        margin-inline-start: spacing.$size-8;
     }
 }
 
 .page-toolbar__pages {
     display: flex;
     flex: 1;
-    gap: spacing.$spacing-4;
+    gap: spacing.$size-4;
 
     @media (width < 600px) {
         flex-wrap: wrap;

@@ -34,7 +34,7 @@
     @include mat.button-overrides(
         (
             text-container-height: height.$height-icon-button,
-            text-horizontal-padding: spacing.$spacing-16
+            text-horizontal-padding: spacing.$size-16
         )
     );
 

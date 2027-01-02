@@ -4,10 +4,10 @@
 @use '../../../styles/variables/typescale';
 
 .palette {
-    margin-bottom: spacing.$spacing-32;
+    margin-bottom: spacing.$size-32;
 
     h3 {
-        margin: 0 0 spacing.$spacing-8;
+        margin: 0 0 spacing.$size-8;
         font: typescale.$title-medium;
     }
 }
@@ -15,7 +15,7 @@
 .palette__tones {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
-    gap: spacing.$spacing-12 spacing.$spacing-8;
+    gap: spacing.$size-12 spacing.$size-8;
     padding: 0;
     margin: 0;
     list-style: none;
@@ -23,8 +23,8 @@
 
 // The value stands under the colour, not on it, so it can be read next to every tone.
 .palette__swatch {
-    height: spacing.$spacing-48;
-    margin-bottom: spacing.$spacing-4;
+    height: spacing.$size-48;
+    margin-bottom: spacing.$size-4;
     border: 1px solid color.$outline;
-    border-radius: corner.$corner-8;
+    border-radius: corner.$size-8;
 }

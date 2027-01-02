@@ -5,9 +5,9 @@
 :host {
     display: flex;
     flex-direction: column;
-    gap: spacing.$spacing-8;
+    gap: spacing.$size-8;
     max-width: 320px;
-    padding: spacing.$spacing-24;
+    padding: spacing.$size-24;
     background: color.$surface-container;
 }
 
@@ -25,5 +25,5 @@
 
 .language-field__error-icon {
     flex: none;
-    margin-inline-end: spacing.$spacing-8;
+    margin-inline-end: spacing.$size-8;
 }

@@ -16,8 +16,8 @@ $-kinds-with-fill: (filled, tonal, protected);
         @include mat.button-overrides(
             (
                 #{$kind}-container-height: height.$height-button,
-                #{$kind}-container-shape: corner.$corner-8,
-                #{$kind}-horizontal-padding: spacing.$spacing-16,
+                #{$kind}-container-shape: corner.$size-8,
+                #{$kind}-horizontal-padding: spacing.$size-16,
                 #{$kind}-disabled-label-text-color: color.$disabled-text,
                 // With `disabledInteractive`, a disabled button still gets the wash of hover.
                 #{$kind}-disabled-state-layer-color: transparent
@@ -53,8 +53,8 @@ $-kinds-with-fill: (filled, tonal, protected);
 @mixin -text {
     @include mat.button-overrides(
         (
-            text-horizontal-padding: spacing.$spacing-12,
-            text-with-icon-horizontal-padding: spacing.$spacing-12
+            text-horizontal-padding: spacing.$size-12,
+            text-with-icon-horizontal-padding: spacing.$size-12
         )
     );
 }

@@ -40,7 +40,7 @@
     @include mat.list-overrides(
         (
             // The corners of every row of `mat-nav-list`, also of its hover wash and its focus ring.
-            active-indicator-shape: corner.$corner-8,
+            active-indicator-shape: corner.$size-8,
             list-item-hover-state-layer-color: color.$primary,
             // The same as without the mouse. Material leaves it empty, and the icon then takes the colour of the row.
             list-item-hover-leading-icon-color: color.$on-surface-variant,

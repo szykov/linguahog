@@ -5,19 +5,19 @@
 
 .colour-table {
     width: 100%;
-    margin-bottom: spacing.$spacing-32;
+    margin-bottom: spacing.$size-32;
     text-align: start;
     border-collapse: collapse;
 
     caption {
-        padding: spacing.$spacing-8 0;
+        padding: spacing.$size-8 0;
         font: typescale.$title-medium;
         text-align: start;
     }
 
     th,
     td {
-        padding: spacing.$spacing-8 spacing.$spacing-12;
+        padding: spacing.$size-8 spacing.$size-12;
         text-align: start;
     }
 }
@@ -32,10 +32,10 @@
 // The value stands beside the colour, not on it, so it can be read next to every colour.
 .colour-table__swatch {
     display: inline-block;
-    width: spacing.$spacing-48;
-    height: spacing.$spacing-24;
-    margin-inline-end: spacing.$spacing-12;
+    width: spacing.$size-48;
+    height: spacing.$size-24;
+    margin-inline-end: spacing.$size-12;
     vertical-align: middle;
     border: 1px solid color.$outline;
-    border-radius: corner.$corner-8;
+    border-radius: corner.$size-8;
 }

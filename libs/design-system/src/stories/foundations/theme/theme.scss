@@ -7,7 +7,7 @@
     // Stops the styles this would inherit from the page, such as its font. Variables still come through.
     all: initial;
     display: block;
-    padding: spacing.$spacing-24;
+    padding: spacing.$size-24;
     font: typescale.$body-large;
     background: color.$surface;
 }
@@ -24,6 +24,6 @@
 .row {
     display: flex;
     flex-wrap: wrap;
-    gap: spacing.$spacing-16;
+    gap: spacing.$size-16;
     align-items: center;
 }

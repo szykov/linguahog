@@ -8,7 +8,7 @@
 @mixin styles {
     @include mat.menu-overrides(
         (
-            container-elevation-shadow: shadow.$shadow-middle,
+            container-elevation-shadow: shadow.$middle,
             divider-color: color.$outline-variant,
             item-hover-state-layer-color: color.$state-hover,
             item-leading-spacing: spacing.$size-16,

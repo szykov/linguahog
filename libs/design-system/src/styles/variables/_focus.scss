@@ -1,5 +1,5 @@
 @use 'color';
 
 // The ring around what has the keyboard's focus, on Material's components and on our own. On a field, its border is the ring.
-$focus-width: 3px;
-$focus-color: color.$on-surface;
+$width: 3px;
+$color: color.$on-surface;

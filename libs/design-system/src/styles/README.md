@@ -5,7 +5,7 @@ All Sass of the design system: our values, and the Angular Material theme built 
 | Folder        | What goes there                                           | Example                                  |
 | ------------- | --------------------------------------------------------- | ---------------------------------------- |
 | `primitives/` | Raw values, named after what they are                     | `$size-16`, the tones of the palette     |
-| `variables/`  | Values with a meaning, named after what they are for      | The colour role `primary`, `$shadow-low` |
+| `variables/`  | Values with a meaning, named after what they are for      | The colour role `primary`, `shadow.$low` |
 | `core/`       | What a page needs before any component                    | The Literata font, a reset               |
 | `theme/`      | The Material theme, component changes and our own classes | `theme.brand`, `lh-text--body-large`     |
 

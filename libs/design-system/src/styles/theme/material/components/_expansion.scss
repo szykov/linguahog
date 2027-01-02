@@ -16,8 +16,8 @@ $-line: 0 0 0 1px color.$outline-variant;
         (
             container-background-color: color.$surface-container,
             container-elevation-shadow: $-line,
-            header-collapsed-state-height: height.$height-row,
-            header-expanded-state-height: height.$height-row,
+            header-collapsed-state-height: height.$row,
+            header-expanded-state-height: height.$row,
             header-text-color: color.$primary,
             header-text-font: typescale.$label-large-font,
             header-text-size: typescale.$label-large-size,
@@ -42,7 +42,7 @@ $-line: 0 0 0 1px color.$outline-variant;
     mat-expansion-panel-header {
         @include mat.strong-focus-indicators(
             (
-                border-color: focus.$focus-color,
+                border-color: focus.$color,
                 border-radius: corner.$size-12
             )
         );

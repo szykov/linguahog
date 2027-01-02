@@ -6,8 +6,8 @@
 @mixin styles {
     @include mat.tabs-overrides(
         (
-            container-height: height.$height-field,
-            active-indicator-height: height.$height-current-line,
+            container-height: height.$field,
+            active-indicator-height: height.$current-line,
             divider-color: color.$outline-variant,
             inactive-label-text-color: color.$on-surface-variant,
             inactive-hover-label-text-color: color.$on-surface-variant,

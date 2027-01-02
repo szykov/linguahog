@@ -5,17 +5,17 @@
 // The snack bar keeps Material's own shadow: no setting changes it.
 
 // Panels. Dark has none.
-$shadow-low:
+$low:
     0 0 0 1px light-dark(rgb($olive-14, 4%), transparent),
     0 1px 3px 1px light-dark(rgb($olive-14, 7%), transparent);
 
 // Menus, opened lists and elevated buttons.
-$shadow-middle:
+$middle:
     0 0 0 1px light-dark(rgb($olive-14, 8%), rgb($white, 20%)),
     0 3px 12px 1px light-dark(rgb($olive-14, 16%), transparent),
     0 3px 14px 2px light-dark(transparent, rgb($black, 55%));
 
 // Windows, such as dialogs.
-$shadow-high:
+$high:
     0 0 0 1px light-dark(rgb($olive-14, 14%), rgb($white, 18%)),
     0 0 14px 5px light-dark(rgb($olive-14, 13%), rgb($black, 40%));

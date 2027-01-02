@@ -30,7 +30,7 @@ $-width: min(480px, calc(100vw - 2 * #{spacing.$size-16}));
 @mixin styles {
     @include mat.dialog-overrides(
         (
-            container-elevation-shadow: shadow.$shadow-high,
+            container-elevation-shadow: shadow.$high,
             supporting-text-size: typescale.$body-large-size,
             supporting-text-line-height: typescale.$body-large-line-height,
             supporting-text-tracking: typescale.$body-large-tracking

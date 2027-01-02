@@ -1,14 +1,14 @@
 // Material keeps its own timing inside its components.
 
 // Something appears, such as hover.
-$motion-in: 0.15s;
+$in: 0.15s;
 
 // Something goes away.
-$motion-out: 0.1s;
+$out: 0.1s;
 
 /// Put every transition and animation of ours in here, so there is none when the person has turned animations off:
-/// `@include motion.motion { transition: opacity motion.$motion-in; }`
-@mixin motion {
+/// `@include motion.allowed { transition: opacity motion.$in; }`
+@mixin allowed {
     @media (prefers-reduced-motion: no-preference) {
         @content;
     }

@@ -35,8 +35,8 @@ $-palette: map.merge(
     @include overrides.theme-overrides(states.$states);
     @include mat.strong-focus-indicators(
         (
-            border-color: focus.$focus-color,
-            border-width: focus.$focus-width
+            border-color: focus.$color,
+            border-width: focus.$width
         )
     );
 }

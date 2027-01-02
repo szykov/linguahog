@@ -7,8 +7,8 @@
 @mixin -small {
     @include mat.icon-button-overrides(
         (
-            state-layer-size: height.$height-chip,
-            icon-size: icon.$icon-text,
+            state-layer-size: height.$chip,
+            icon-size: icon.$text,
             touch-target-display: none
         )
     );
@@ -17,8 +17,8 @@
 @mixin styles {
     @include mat.icon-button-overrides(
         (
-            state-layer-size: height.$height-icon-button,
-            icon-size: icon.$icon-alone,
+            state-layer-size: height.$icon-button,
+            icon-size: icon.$alone,
             touch-target-display: block,
             icon-color: color.$primary,
             state-layer-color: color.$primary,

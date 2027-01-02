@@ -6,7 +6,7 @@
 @mixin styles {
     @include mat.autocomplete-overrides(
         (
-            container-elevation-shadow: shadow.$shadow-middle
+            container-elevation-shadow: shadow.$middle
         )
     );
 

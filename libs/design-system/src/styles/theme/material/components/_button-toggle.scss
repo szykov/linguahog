@@ -16,7 +16,7 @@
     @include mat.button-toggle-overrides(
         (
             // Without the border: with it, the group is 2px higher.
-            height: height.$height-button,
+            height: height.$button,
             shape: corner.$size-8,
             divider-color: color.$outline-variant,
             background-color: color.$segment,

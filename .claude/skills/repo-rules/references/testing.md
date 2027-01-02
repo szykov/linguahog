@@ -8,4 +8,4 @@
 ## ui/stable-test-ids
 
 - **Rule:** write `data-qa` as `<feature>--<element>`, such as `settings--save`. One fixed value, used once on a page. Add it only to what an end-to-end test needs.
-- **Exceptions:** the rows of a list may share one.
+- **Exceptions:** the rows of a list may share one, and so may a control that every row has, such as `words--remove`. The test finds the row first, then the control inside it.

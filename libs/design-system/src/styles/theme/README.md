@@ -2,11 +2,11 @@
 
 Puts our values on Angular Material and on plain HTML. This is the only folder that decides how something looks on screen.
 
-It is one theme with two typographies: `brand-theme` for pages and `plain-theme` for the word card. Storybook shows both.
+It is one theme with two typographies: `theme.brand` for pages and `theme.plain` for the word card. Storybook shows both.
 
 | Place         | What it holds                                                                 |
 | ------------- | ----------------------------------------------------------------------------- |
-| `_index.scss` | `plain-theme` and `brand-theme`. Each puts `material/` and `custom/` together |
+| `_index.scss` | `theme.plain` and `theme.brand`. Each puts `material/` and `custom/` together |
 | `material/`   | Everything that changes Angular Material                                      |
 | `custom/`     | Our own classes, for plain HTML such as headings and links                    |
 
@@ -16,7 +16,7 @@ It is one theme with two typographies: `brand-theme` for pages and `plain-theme`
 
 ## One theme, two typographies
 
-|               | `plain-theme`                          | `brand-theme` |
+|               | `theme.plain`                          | `theme.brand` |
 | ------------- | -------------------------------------- | ------------- |
 | For           | The word card, on other people's pages | Our own pages |
 | Text sizes    | px                                     | rem           |
@@ -29,7 +29,7 @@ Nothing else differs. Both have every component, and both have light and dark. A
 @use '@linguahog/design-system/theme';
 
 html {
-    @include theme.brand-theme;
+    @include theme.brand;
 }
 ```
 

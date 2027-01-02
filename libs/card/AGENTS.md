@@ -5,7 +5,7 @@ It runs on other people's pages.
 - Nothing may leak into the page. `mount-word-card.ts` keeps Angular's styles in the shadow root and sets its own `APP_ID`; the `LeavesPageStylesAlone` story guards both. One empty `<style>` per click still reaches `<head>`: it comes from Angular CDK and is harmless.
 - The page's CSS variables must not change the card. `provideCssVarNamespacing()` in `mount-word-card.ts` puts `linguahog_` before every variable in our styles, so in the browser `--mat-sys-primary` is `--linguahog_mat-sys-primary`. In Sass, change nothing: `color.$primary` holds the normal name. To set or read one in TypeScript, use Angular's `CssVarNamespacer`. The `IgnoresPageVariables` story guards this.
 - No Material overlays (menu, dialog, select, tooltip): they render outside the shadow root. ESLint blocks them.
-- Sizes in px, not rem: rem follows the page's root font size. Text sizes come from `theme.plain-theme`. Check a new Material component for sizes in rem of its own.
+- Sizes in px, not rem: rem follows the page's root font size. Text sizes come from `theme.plain`. Check a new Material component for sizes in rem of its own.
 - No remote fonts, icons or scripts.
 
 ## Tests

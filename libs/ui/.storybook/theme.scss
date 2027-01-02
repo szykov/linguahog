@@ -6,11 +6,11 @@
 // brand would hide what is missing from plain.
 html:not([data-lh-theme='plain']),
 [data-lh-theme='brand'] {
-    @include theme.brand-theme;
+    @include theme.brand;
 }
 
 [data-lh-theme='plain'] {
-    @include theme.plain-theme;
+    @include theme.plain;
 }
 
 // Puts stories on the theme's background.

@@ -9,7 +9,7 @@
     // `all` leaves this one out, so a page in Arabic or Hebrew would turn the card around.
     direction: ltr;
 
-    @include theme.plain-theme;
+    @include theme.plain;
 }
 
 .word-card__heading {

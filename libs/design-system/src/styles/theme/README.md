@@ -10,7 +10,7 @@ It is one theme with two typographies: `brand-theme` for pages and `plain-theme`
 | `material/`   | Everything that changes Angular Material                                      |
 | `custom/`     | Our own classes, for plain HTML such as headings and links                    |
 
-`_variables-check.scss` stops the build on a typo in the colours and text values in `variables/`.
+`_variables-check.scss` stops the build on a typo in the colours and text values.
 
 `_index.scss` sets the colour of text and chooses what differs between the two: the text styles and the files of Literata. The call to `mat.theme` is in `material/_theme.scss`.
 

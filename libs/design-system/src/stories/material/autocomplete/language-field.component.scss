@@ -1,20 +1,22 @@
-@use '../../../styles' as lh;
+@use '../../../styles/primitives/spacing';
+@use '../../../styles/variables/color';
+@use '../../../styles/variables/typescale';
 
 :host {
     display: flex;
     flex-direction: column;
-    gap: lh.$spacing-8;
+    gap: spacing.$spacing-8;
     max-width: 320px;
-    padding: lh.$spacing-24;
-    background: lh.$color-surface-container;
+    padding: spacing.$spacing-24;
+    background: color.$surface-container;
 }
 
 .language-field__label {
-    @include lh.text(label-large);
+    @include typescale.text(label-large);
 }
 
 .language-field__hint {
-    color: lh.$color-on-surface-variant;
+    color: color.$on-surface-variant;
 }
 
 .language-field__error {
@@ -23,5 +25,5 @@
 
 .language-field__error-icon {
     flex: none;
-    margin-inline-end: lh.$spacing-8;
+    margin-inline-end: spacing.$spacing-8;
 }

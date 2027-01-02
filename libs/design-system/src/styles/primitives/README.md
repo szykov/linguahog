@@ -21,4 +21,4 @@ Raw values: the scales everything else picks from. A name here says what a value
 
 ## Using them
 
-Spacing and corners are used directly, also by other projects: `lh.$spacing-16`. The raw colours are only for `variables/` and `theme/material/_colors.scss`, and the palette is only for the theme. Everywhere else, use a colour role, never a raw colour or a tone: `color.$primary` in the files of `styles/`, `lh.$color-primary` outside.
+Spacing and corners are used directly, such as `spacing.$spacing-16`. Other projects can import only spacing for now. The raw colours are only for `variables/` and `theme/material/_colors.scss`, and the palette is only for the theme. Everywhere else, use a colour role, never a raw colour or a tone: `color.$primary`.

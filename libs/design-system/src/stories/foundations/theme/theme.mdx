@@ -19,15 +19,17 @@ Nothing else differs. Both style every component, also those the word card may n
 
 ```scss
 @use '@linguahog/design-system/styles' as lh;
+@use '@linguahog/design-system/color';
+@use '@linguahog/design-system/typescale';
 
 html {
     @include lh.brand-theme;
 }
 
 body {
-    background: lh.$color-background;
+    background: color.$background;
 
-    @include lh.text(body-medium);
+    @include typescale.text(body-medium);
 }
 ```
 

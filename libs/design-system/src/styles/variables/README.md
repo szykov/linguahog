@@ -32,7 +32,7 @@ A typo in `var(--mat-sys-…)` builds without an error and shows the wrong colou
 
 - **The files have only what is used.** To use another role or text value, add a line to `_color.scss` or `_typescale.scss`.
 - **Name it after its CSS variable,** without `--mat-sys-`. `theme/_variables-check.scss` stops the build if the two differ, or if the theme has no such variable.
-- **Other projects** get the same names with a prefix, because `lh` holds everything at once: `lh.$color-primary`, `lh.$text-body-large-size`.
+- **Other projects** use the same names, `color.$primary` and `typescale.$body-large-size`, from `@linguahog/design-system/color` and `@linguahog/design-system/typescale`.
 - **In a template,** `style="…"` keeps `var(--mat-sys-…)`, because Sass can't reach it. Our own colours can't be used there: give the element a class.
 
 ## Text styles

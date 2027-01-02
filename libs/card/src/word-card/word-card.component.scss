@@ -1,4 +1,5 @@
 @use '@linguahog/design-system/styles' as lh;
+@use '@linguahog/design-system/spacing';
 
 :host {
     // Stops inherited page styles (font, colour, line height) at the card's edge.
@@ -12,6 +13,6 @@
 }
 
 .word-card__heading {
-    padding: lh.$spacing-16;
+    padding: spacing.$spacing-16;
     overflow-wrap: anywhere;
 }

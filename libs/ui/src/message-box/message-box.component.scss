@@ -1,17 +1,18 @@
-@use '@linguahog/design-system/styles' as lh;
+@use '@linguahog/design-system/spacing';
+@use '@linguahog/design-system/typescale';
 
 :host {
     position: relative;
     display: block;
 
     // Room for the hedgehog, who stands on the top edge.
-    margin-top: lh.$spacing-24;
+    margin-top: spacing.$spacing-24;
 }
 
 // He holds on to the top edge. The lowest 4 px of his drawing hold only the paws, and they lie over the box.
 .message-box__hedgehog {
     position: absolute;
-    right: lh.$spacing-24;
+    right: spacing.$spacing-24;
     bottom: calc(100% - 4px);
 }
 
@@ -19,14 +20,14 @@
     // Danish has very long words. `break-word` would not help in a flex row.
     overflow-wrap: anywhere;
 
-    @include lh.text(body-large);
+    @include typescale.text(body-large);
 }
 
 .message-box__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: lh.$spacing-8;
-    margin-top: lh.$spacing-12;
+    gap: spacing.$spacing-8;
+    margin-top: spacing.$spacing-12;
 
     // Most limits have nothing to click.
     &:empty {

@@ -1,4 +1,4 @@
-@use '../../../styles' as lh;
+@use '../../../styles/primitives/spacing';
 
 .typography-table {
     width: 100%;
@@ -7,7 +7,7 @@
 
     th,
     td {
-        padding: lh.$spacing-8 lh.$spacing-12;
+        padding: spacing.$spacing-8 spacing.$spacing-12;
         text-align: start;
     }
 }

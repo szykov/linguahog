@@ -38,7 +38,7 @@ Without buttons, for a limit that only time lifts. A short message needs no head
 ## How to use it
 
 - **The heading** is optional: an `h2` to `h6` before the text, one level below the heading above the box. An `h2` looks right as it is. Give any other level the class `lh-text--title-medium`, such as an `h3` on the word card.
-- **In a component inside the word card,** the class doesn't work. Use `margin: 0` and `@include lh.text(title-medium);` in its styles.
+- **In a component inside the word card,** the class doesn't work. Use `margin: 0` and `@include typescale.text(title-medium);` in its styles.
 - **The text** goes inside.
 - **Buttons:** inside too, at most two. Everything with `matButton` lands in the row under the text, links as well. First the outlined one, whose text says exactly what it does, then "Not now" as a text button.
 - **In an `@if` or `@for`,** each button needs a block of its own. Angular puts a block with several elements into the text.

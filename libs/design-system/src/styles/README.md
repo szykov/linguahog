@@ -26,27 +26,28 @@ An arrow means "is used by". Imports never go the other way, because Sass stops 
 | `theme/material/`   | `primitives/`, `variables/`, `@angular/material`                                                                 | `core/`, `theme/custom/`   |
 | `theme/custom/`     | `primitives/`, `variables/`                                                                                      | `core/`, `theme/material/` |
 | `theme/_index.scss` | `theme/material/`, `theme/custom/`, `theme/_variables-check.scss`, `variables/`, `core/fonts/` for `brand-theme` |                            |
-| `_index.scss`       | Forwards what other projects may use                                                                             |                            |
+| `_index.scss`       | `theme/`, and nothing else: it loads Angular Material                                                            |                            |
 
 - **Import the file you need** with a relative path, such as `@use '../../../primitives/corner';`. Inside `styles/`, never import `_index.scss`: that makes a circle.
 - **Files in one folder don't import each other,** except an `_index.scss`, which collects them, and `_theme.scss`, which puts the files beside it together. In `variables/`, `_color.scss` also imports `_state.scss`, and `_focus.scss` imports `_color.scss`.
 - **Colours in component files come from `variables/_color.scss`,** such as `color.$primary` or `color.$disabled-text`. Never from `theme/material/_colors.scss`: a fixed value doesn't follow later changes to the theme.
-- **Stories import `styles/`,** never the other way round. Other projects import only the package, `@linguahog/design-system/styles`.
+- **Stories import `styles/`,** never the other way round. Other projects import only what `package.json` exports.
 
 ## Using it from another project
 
-`_index.scss` is the only file other projects import. It forwards what they may use:
+The two themes come from `styles`, as `lh`. Everything else is a file of its own:
 
 ```scss
-@use '@linguahog/design-system/styles' as lh;
+@use '@linguahog/design-system/color';
+@use '@linguahog/design-system/spacing';
 
 .panel {
-    padding: lh.$spacing-16;
-    color: lh.$color-on-surface;
+    padding: spacing.$spacing-16;
+    color: color.$on-surface;
 }
 ```
 
-When you add a file that others need, forward it there. Don't forward what only the theme uses, such as the raw colours, the palette, the values of the colour roles and the fonts. Our own stories import those files directly.
+When another project needs one more file, add it to `exports` in `package.json`. Don't export what only the theme uses, such as the raw colours, the palette, the values of the colour roles and the fonts. Our own stories import those files directly.
 
 ## No CSS outside a mixin
 

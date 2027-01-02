@@ -8,6 +8,15 @@
         ".": "./src/index.ts",
         "./styles": {
             "sass": "./src/styles/_index.scss"
+        },
+        "./color": {
+            "sass": "./src/styles/variables/_color.scss"
+        },
+        "./spacing": {
+            "sass": "./src/styles/primitives/_spacing.scss"
+        },
+        "./typescale": {
+            "sass": "./src/styles/variables/_typescale.scss"
         }
     },
     "scripts": {

@@ -1,4 +1,4 @@
-@use '@linguahog/design-system/styles' as lh;
+@use '@linguahog/design-system/color';
 
 .hedgehog-leaves {
     display: block;
@@ -9,27 +9,27 @@
 
 // Sets each leaf apart from what is behind it. The colour of the ground he stands on.
 .hedgehog-leaves__edge {
-    fill: lh.$color-surface;
-    stroke: lh.$color-surface;
+    fill: color.$surface;
+    stroke: color.$surface;
 }
 
 .hedgehog-leaves__blade {
-    stroke: lh.$color-leaf-line;
+    stroke: color.$leaf-line;
 }
 
 .hedgehog-leaves__blade--pale {
-    fill: lh.$color-leaf-pale;
+    fill: color.$leaf-pale;
 }
 
 .hedgehog-leaves__blade--middle {
-    fill: lh.$color-leaf-middle;
+    fill: color.$leaf-middle;
 }
 
 .hedgehog-leaves__blade--dark {
-    fill: lh.$color-leaf-dark;
+    fill: color.$leaf-dark;
 }
 
 .hedgehog-leaves__veins {
     fill: none;
-    stroke: lh.$color-leaf-line;
+    stroke: color.$leaf-line;
 }

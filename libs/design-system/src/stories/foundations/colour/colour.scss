@@ -1,20 +1,23 @@
-@use '../../../styles' as lh;
+@use '../../../styles/primitives/corner';
+@use '../../../styles/primitives/spacing';
+@use '../../../styles/variables/color';
+@use '../../../styles/variables/typescale';
 
 .colour-table {
     width: 100%;
-    margin-bottom: lh.$spacing-32;
+    margin-bottom: spacing.$spacing-32;
     text-align: start;
     border-collapse: collapse;
 
     caption {
-        padding: lh.$spacing-8 0;
-        font: lh.$text-title-medium;
+        padding: spacing.$spacing-8 0;
+        font: typescale.$title-medium;
         text-align: start;
     }
 
     th,
     td {
-        padding: lh.$spacing-8 lh.$spacing-12;
+        padding: spacing.$spacing-8 spacing.$spacing-12;
         text-align: start;
     }
 }
@@ -22,17 +25,17 @@
 // The theme's own background, because a see-through colour looks different on another one.
 .colour-table__value {
     width: 50%;
-    color: lh.$color-on-surface;
-    background: lh.$color-background;
+    color: color.$on-surface;
+    background: color.$background;
 }
 
 // The value stands beside the colour, not on it, so it can be read next to every colour.
 .colour-table__swatch {
     display: inline-block;
-    width: lh.$spacing-48;
-    height: lh.$spacing-24;
-    margin-inline-end: lh.$spacing-12;
+    width: spacing.$spacing-48;
+    height: spacing.$spacing-24;
+    margin-inline-end: spacing.$spacing-12;
     vertical-align: middle;
-    border: 1px solid lh.$color-outline;
-    border-radius: lh.$corner-8;
+    border: 1px solid color.$outline;
+    border-radius: corner.$corner-8;
 }

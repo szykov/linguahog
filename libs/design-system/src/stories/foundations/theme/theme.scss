@@ -1,12 +1,15 @@
 @use '../../../styles' as lh;
+@use '../../../styles/primitives/spacing';
+@use '../../../styles/variables/color';
+@use '../../../styles/variables/typescale';
 
 :host {
     // Stops the styles this would inherit from the page, such as its font. Variables still come through.
     all: initial;
     display: block;
-    padding: lh.$spacing-24;
-    font: lh.$text-body-large;
-    background: lh.$color-surface;
+    padding: spacing.$spacing-24;
+    font: typescale.$body-large;
+    background: color.$surface;
 }
 
 // Only one of the two at a time, as in a real project.
@@ -21,6 +24,6 @@
 .row {
     display: flex;
     flex-wrap: wrap;
-    gap: lh.$spacing-16;
+    gap: spacing.$spacing-16;
     align-items: center;
 }

@@ -20,11 +20,18 @@
         padding: spacing.$size-8 spacing.$size-12;
         text-align: start;
     }
+
+    code {
+        display: block;
+
+        // Names such as `color.$background` have no hyphen to break at, and are too long for a phone.
+        overflow-wrap: anywhere;
+    }
 }
 
 // The theme's own background, because a see-through colour looks different on another one.
 .colour-table__value {
-    width: 50%;
+    width: 40%;
     color: color.$on-surface;
     background: color.$background;
 }

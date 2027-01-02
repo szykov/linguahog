@@ -15,6 +15,8 @@
     @each $name, $value in meta.module-variables('color') {
         @if not map.has-key(colors.$colors, $name) {
             own__#{$name}: #{$value};
+        } @else {
+            variable__#{$name}: #{$value};
         }
     }
 

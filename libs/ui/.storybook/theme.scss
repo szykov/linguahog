@@ -1,16 +1,16 @@
-@use '@linguahog/design-system/styles' as lh;
 @use '@linguahog/design-system/color';
+@use '@linguahog/design-system/theme';
 @use '@linguahog/design-system/typescale';
 
 // `apply-globals.ts` sets the attribute, on the page and on each story of a docs page. The page never has both themes:
 // brand would hide what is missing from plain.
 html:not([data-lh-theme='plain']),
 [data-lh-theme='brand'] {
-    @include lh.brand-theme;
+    @include theme.brand-theme;
 }
 
 [data-lh-theme='plain'] {
-    @include lh.plain-theme;
+    @include theme.plain-theme;
 }
 
 // Puts stories on the theme's background.

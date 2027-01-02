@@ -1,5 +1,5 @@
-@use '@linguahog/design-system/styles' as lh;
 @use '@linguahog/design-system/spacing';
+@use '@linguahog/design-system/theme';
 
 :host {
     // Stops inherited page styles (font, colour, line height) at the card's edge.
@@ -9,7 +9,7 @@
     // `all` leaves this one out, so a page in Arabic or Hebrew would turn the card around.
     direction: ltr;
 
-    @include lh.plain-theme;
+    @include theme.plain-theme;
 }
 
 .word-card__heading {

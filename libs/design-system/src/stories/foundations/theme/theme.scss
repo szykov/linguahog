@@ -1,5 +1,5 @@
-@use '../../../styles' as lh;
 @use '../../../styles/primitives/spacing';
+@use '../../../styles/theme';
 @use '../../../styles/variables/color';
 @use '../../../styles/variables/typescale';
 
@@ -14,11 +14,11 @@
 
 // Only one of the two at a time, as in a real project.
 :host(:not([data-lh-theme='plain'])) {
-    @include lh.brand-theme;
+    @include theme.brand-theme;
 }
 
 :host([data-lh-theme='plain']) {
-    @include lh.plain-theme;
+    @include theme.plain-theme;
 }
 
 .row {

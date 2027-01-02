@@ -13,13 +13,13 @@ The toolbar has two switches: light or dark, and the brand or the plain theme. E
 Add `"@linguahog/design-system": "workspace:*"` to the dependencies of the project, then import what the stylesheet uses:
 
 ```scss
-@use '@linguahog/design-system/styles' as lh; // only for the two themes
 @use '@linguahog/design-system/color';
 @use '@linguahog/design-system/spacing';
+@use '@linguahog/design-system/theme'; // only where you include a theme
 @use '@linguahog/design-system/typescale';
 ```
 
-- **Theme:** `@include lh.brand-theme;` on `html` for pages, `@include lh.plain-theme;` on `:host` for the word card. Foundations/Theme has the details, and how to turn the ripple off.
+- **Theme:** `@include theme.brand-theme;` on `html` for pages, `@include theme.plain-theme;` on `:host` for the word card. Foundations/Theme has the details, and how to turn the ripple off.
 - **Material components:** import them from `@angular/material`. There are no wrappers.
 - **Our own components:** one that several projects use goes in `libs/ui`, any other in the project that uses it. `pnpm storybook:ui` shows those in `libs/ui`.
 - **Icons:** from [Lucide](https://lucide.dev), with `@lucide/angular`. Foundations shows which ones we use, and for what.

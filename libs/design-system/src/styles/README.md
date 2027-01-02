@@ -12,7 +12,7 @@ All Sass of the design system: our values, and the Angular Material theme built 
 ## Who imports what
 
 ```
-primitives  →  variables  →  theme/material, theme/custom  →  theme/_index.scss  →  _index.scss
+primitives  →  variables  →  theme/material, theme/custom  →  theme/_index.scss
                              core  ───────────────────────────↗
 ```
 
@@ -26,16 +26,15 @@ An arrow means "is used by". Imports never go the other way, because Sass stops 
 | `theme/material/`   | `primitives/`, `variables/`, `@angular/material`                                                                 | `core/`, `theme/custom/`   |
 | `theme/custom/`     | `primitives/`, `variables/`                                                                                      | `core/`, `theme/material/` |
 | `theme/_index.scss` | `theme/material/`, `theme/custom/`, `theme/_variables-check.scss`, `variables/`, `core/fonts/` for `brand-theme` |                            |
-| `_index.scss`       | `theme/`, and nothing else: it loads Angular Material                                                            |                            |
 
-- **Import the file you need** with a relative path, such as `@use '../../../primitives/corner';`. Inside `styles/`, never import `_index.scss`: that makes a circle.
+- **Import the file you need** with a relative path, such as `@use '../../../primitives/corner';`. Inside `styles/`, never import `theme/_index.scss`: that makes a circle.
 - **Files in one folder don't import each other,** except an `_index.scss`, which collects them, and `_theme.scss`, which puts the files beside it together. In `variables/`, `_color.scss` also imports `_state.scss`, and `_focus.scss` imports `_color.scss`.
 - **Colours in component files come from `variables/_color.scss`,** such as `color.$primary` or `color.$disabled-text`. Never from `theme/material/_colors.scss`: a fixed value doesn't follow later changes to the theme.
 - **Stories import `styles/`,** never the other way round. Other projects import only what `package.json` exports.
 
 ## Using it from another project
 
-The two themes come from `styles`, as `lh`. Everything else is a file of its own:
+Import each file by name. The two themes are in `theme`, the only one that loads Angular Material:
 
 ```scss
 @use '@linguahog/design-system/color';

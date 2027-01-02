@@ -26,10 +26,10 @@ It is one theme with two typographies: `brand-theme` for pages and `plain-theme`
 Nothing else differs. Both have every component, and both have light and dark. A project will include one of them, once:
 
 ```scss
-@use '@linguahog/design-system/styles' as lh;
+@use '@linguahog/design-system/theme';
 
 html {
-    @include lh.brand-theme;
+    @include theme.brand-theme;
 }
 ```
 

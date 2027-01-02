@@ -1,15 +1,15 @@
-@use '../src/styles' as lh;
+@use '../src/styles/theme';
 @use '../src/styles/variables/color';
 @use '../src/styles/variables/typescale';
 
 // `apply-globals.ts` sets the attribute, on the page and on each story of a docs page. The page never has both themes.
 html:not([data-lh-theme='plain']),
 [data-lh-theme='brand'] {
-    @include lh.brand-theme;
+    @include theme.brand-theme;
 }
 
 [data-lh-theme='plain'] {
-    @include lh.plain-theme;
+    @include theme.plain-theme;
 }
 
 // Puts stories on the theme's background.

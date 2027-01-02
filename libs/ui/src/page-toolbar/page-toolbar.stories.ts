@@ -55,12 +55,13 @@ const smallestWindow = { viewport };
 export const Narrow: Story = {
     render: () => toolbar,
     globals: smallestWindow,
-    play: async ({ canvas }) => {
+    play: async ({ canvas, canvasElement }) => {
         const logo = canvas.getByRole('img', { name: 'LinguaHog' }).getBoundingClientRect();
         const account = canvas.getByRole('button', { name: 'Account' }).getBoundingClientRect();
         const pages = canvas.getAllByRole('link').map((link) => link.getBoundingClientRect());
         const controls = [account, ...pages];
         const rightEdges = controls.map(({ right }) => right);
+        const toolbarBottom = canvasElement.getBoundingClientRect().bottom;
 
         await expect(window.innerWidth).toBe(320);
         await expect(logo.height).toBe(32);
@@ -69,5 +70,7 @@ export const Narrow: Story = {
         // Side by side, in the row below.
         await expect(new Set(pages.map(({ top }) => top)).size).toBe(1);
         await expect(pages[0]?.top).toBeGreaterThanOrEqual(account.bottom);
+        // The toolbar grows with its rows, so what comes below it doesn't cover the pages.
+        await expect(toolbarBottom).toBeGreaterThanOrEqual(pages[0]?.bottom ?? Infinity);
     }
 };

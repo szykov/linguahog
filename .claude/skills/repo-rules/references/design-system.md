@@ -13,3 +13,9 @@ Do not report a difference that the design system has already accepted.
 - **Look for:** `var(--mat-sys-…)` or `var(--lh-…)` in a `.scss` file, also in a map, a mixin argument or `color-mix()`.
 - **Rule:** use the Sass variable: `color.$primary` or `typescale.$body-large-size`. A typo in `var(…)` builds without an error and shows the wrong colour. Nothing sets `--lh-*`.
 - **Exceptions:** `_color.scss` and `_typescale.scss` in `libs/design-system/src/styles/variables`, which hold the variables. `style="…"` in a template, which Sass can't reach.
+
+## styling/no-library-overrides
+
+- **Look for:** an overrides mixin of Material, such as `mat.toolbar-overrides`, or `mat.strong-focus-indicators`, outside `libs/design-system/src/styles/theme`.
+- **Rule:** move it to the file of that component in `libs/design-system/src/styles/theme/material/components`. If only some places need the look, give it a class there, such as `lh-card--window`, and use that class. Otherwise nobody sees in one place how we change Material.
+- **Exceptions:** none. That Material documents an option for a single use is no reason here.

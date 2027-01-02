@@ -16,9 +16,12 @@ The card runs on other people's pages, inside a shadow root. Code that it uses, 
 
 Components of our own go in the project that uses them, or in `libs/ui` once two do.
 
+Each feature gets a folder, such as `settings/`, with only the folders it needs: `feature/` (pages, and components that inject a service of ours), `ui/` (all other components), `domain-logic/` (services with rules or state), `data-access/` (only calls to an API or to the browser's storage), `utils/` (pure functions) and `common/` (types and constants). Lint checks the imports between them, and knows no other names. `libs/ui`, `libs/design-system` and `libs/core` have a layout of their own.
+
 ## Comments
 
 - One line if possible. Say what the code is for, not what it already shows, such as its numbers.
+- **JSDoc is the exception:** it may take more lines. Give an exported helper an `@example` of what goes in and comes out, unless its name and types say it all.
 - **`/** */` in TypeScript, `///` in SCSS:** what one class, function, constant or mixin is.
 - **`//` in both:** why the code is written this way, or one comment for a group, such as two constants. Also for SCSS variables, and for private mixins and functions, such as `-width`.
 - **`/* */` only in `.css` files, `<!-- -->` in templates:** they have nothing else. In SCSS, `/* */` ends up in the built CSS.

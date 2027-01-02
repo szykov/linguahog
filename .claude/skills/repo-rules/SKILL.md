@@ -1,6 +1,6 @@
 ---
 name: repo-rules
-description: 'The review rules that only LinguaHog has: what we write our own way in comments, TypeScript and the design system. A source for code reviews, which REVIEW.md links to. Also use it when the user asks what an id such as `repo/comments` means, or wants to add or change a rule for reviews. To review changes, start code-standards:branch-review instead.'
+description: 'The review rules that only LinguaHog has: what we write our own way in comments, TypeScript, folders, end-to-end tests and the design system. A source for code reviews, which REVIEW.md links to. Also use it when the user asks what an id such as `repo/comments` means, or wants to add or change a rule for reviews. To review changes, start code-standards:branch-review instead.'
 ---
 
 # LinguaHog's own rules
@@ -15,9 +15,10 @@ These rules come on top of the general ones in `code-standards:stack-review`, an
 | ----------------------------------------------- | ------------------------------------------------------------------------------------- |
 | [change.md](references/change.md)               | anything                                                                              |
 | [typescript.md](references/typescript.md)       | `.ts` files                                                                           |
+| [testing.md](references/testing.md)             | end-to-end tests, a Playwright config, or `data-qa`                                   |
 | [design-system.md](references/design-system.md) | files in `libs/design-system`, stories, `.scss` files, or anything that uses Material |
 
-When the user narrows the review to some stacks, skip `typescript.md` if TypeScript is not one of them. The other two still count.
+When the user narrows the review to some stacks, read `typescript.md` only for `typescript`, and `testing.md` only for `testing` or `ui`. The other two still count.
 
 ## How to apply them
 

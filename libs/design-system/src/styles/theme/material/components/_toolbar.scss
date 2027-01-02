@@ -43,6 +43,16 @@
     }
 }
 
+// As high as its rows. Both heights, because Material switches at 599px, and a zoomed window can be 599.5px wide.
+@mixin -two-rows {
+    @include mat.toolbar-overrides(
+        (
+            standard-height: auto,
+            mobile-height: auto
+        )
+    );
+}
+
 /// Every toolbar, and the links to pages in its `nav`. The layout of a page's toolbar is in `lh-page-toolbar`.
 @mixin styles {
     @include mat.toolbar-overrides(
@@ -54,5 +64,11 @@
 
     mat-toolbar nav {
         @include -links;
+    }
+
+    .lh-toolbar--two-rows {
+        @media (width < 600px) {
+            @include -two-rows;
+        }
     }
 }

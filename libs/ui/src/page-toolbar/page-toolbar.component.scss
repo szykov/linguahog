@@ -1,16 +1,7 @@
-@use '@angular/material' as mat;
 @use '@linguahog/design-system/spacing';
 
-// Two rows: the logo and the account button, then the pages.
+// Two rows: the logo and the account button, then the pages. `lh-toolbar--two-rows` makes room for them, at the same width.
 @mixin -narrow {
-    @include mat.toolbar-overrides(
-        (
-            // Both, because Material switches at 599px, and a zoomed window can be 599.5px wide.
-            standard-height: auto,
-            mobile-height: auto
-        )
-    );
-
     display: grid;
     grid-template-columns: 1fr auto;
     gap: spacing.$size-4;

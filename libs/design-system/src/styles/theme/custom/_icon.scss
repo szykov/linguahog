@@ -4,22 +4,22 @@
 @mixin icons {
     // Space beside the text of a button.
     :is(svg, mat-spinner)[matButtonIcon] {
-        margin-inline-end: spacing.$spacing-8;
+        margin-inline-end: spacing.$size-8;
     }
 
     svg[matButtonIcon][iconPositionEnd] {
-        margin-inline: spacing.$spacing-8 0;
+        margin-inline: spacing.$size-8 0;
     }
 
     // Space around an icon at the start of a field. Material adds the last 4px before the text.
     svg[matIconPrefix] {
-        margin-inline: spacing.$spacing-16 spacing.$spacing-8;
+        margin-inline: spacing.$size-16 spacing.$size-8;
     }
 
     // Space before the text of a menu row.
     svg[matMenuItemIcon] {
         flex-shrink: 0;
-        margin-inline-end: spacing.$spacing-12;
+        margin-inline-end: spacing.$size-12;
     }
 
     // In the middle of the holder. Otherwise it stands on the line of the text, a little too high.

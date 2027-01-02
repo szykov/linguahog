@@ -18,7 +18,7 @@
         (
             // The same as Material's own, which are fixed: without these two, chips would not follow our values.
             container-height: height.$height-chip,
-            container-shape-radius: corner.$corner-8,
+            container-shape-radius: corner.$size-8,
             label-text-color: color.$on-surface,
             with-trailing-icon-trailing-icon-color: color.$on-surface,
             hover-state-layer-color: color.$primary,

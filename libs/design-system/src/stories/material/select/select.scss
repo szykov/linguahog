@@ -1,5 +1,5 @@
-@use '../../../styles' as lh;
+@use '../../../styles/variables/color';
 
 .select-label--disabled {
-    color: lh.$color-disabled-text;
+    color: color.$disabled-text;
 }

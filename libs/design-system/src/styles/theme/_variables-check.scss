@@ -1,4 +1,4 @@
-// Stops the build on a typo in the colours and text values that hold one of Material's variables. Writes no CSS.
+// Stops the build on a typo in the colours and text values. Writes no CSS.
 @use 'sass:map';
 @use 'sass:meta';
 @use 'sass:string';
@@ -17,12 +17,25 @@
     }
 }
 
+// Stops if any part of a colour is in quotation marks: browsers ignore it then.
+@mixin -check-quotes($file, $name, $value) {
+    @if string.index(meta.inspect($value), '"') {
+        @error '#{$file}: `#{$name}` must not have quotation marks: `#{meta.inspect($value)}`.';
+    }
+}
+
 @each $name, $value in meta.module-variables('color') {
     @if map.has-key(colors.$colors, $name) {
         @include -check('_color.scss', $name, $value);
     } @else if string.index('#{$value}', 'var(') {
         @error 'variables/_color.scss: Material has no colour role for `$#{$name}`, so it can\'t be `#{$value}`. Check the spelling.';
+    } @else {
+        @include -check-quotes('variables/_color.scss', '$#{$name}', $value);
     }
+}
+
+@each $name, $value in colors.$colors {
+    @include -check-quotes('theme/material/_colors.scss', $name, $value);
 }
 
 @each $name, $value in meta.module-variables('typescale') {

@@ -2,16 +2,16 @@
 
 // Material has five sizes, we have three.
 $corners: (
-    corner-extra-small: corner.$corner-8,
-    corner-small: corner.$corner-8,
-    corner-medium: corner.$corner-12,
-    corner-large: corner.$corner-12,
-    corner-extra-large: corner.$corner-16,
+    corner-extra-small: corner.$size-8,
+    corner-small: corner.$size-8,
+    corner-medium: corner.$size-12,
+    corner-large: corner.$size-12,
+    corner-extra-large: corner.$size-16,
 
     // The same sizes, for parts that are round on one side only. Material doesn't build them from the sizes above.
-    corner-extra-small-top: corner.$corner-8 corner.$corner-8 0 0,
-    corner-large-top: corner.$corner-12 corner.$corner-12 0 0,
-    corner-large-start: corner.$corner-12 0 0 corner.$corner-12,
-    corner-large-end: 0 corner.$corner-12 corner.$corner-12 0,
-    corner-extra-large-top: corner.$corner-16 corner.$corner-16 0 0
+    corner-extra-small-top: corner.$size-8 corner.$size-8 0 0,
+    corner-large-top: corner.$size-12 corner.$size-12 0 0,
+    corner-large-start: corner.$size-12 0 0 corner.$size-12,
+    corner-large-end: 0 corner.$size-12 corner.$size-12 0,
+    corner-extra-large-top: corner.$size-16 corner.$size-16 0 0
 );

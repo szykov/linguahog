@@ -70,7 +70,7 @@ const roleTables = Object.entries(Object.groupBy(roles, ([role]) => familyOf(rol
 
 export const MaterialRoles: StoryObj = { render: (_args, { globals }) => show(roleTables, globals) };
 
-const ownColours = sassValues('own').map(([name, value]) => toColour(`lh.$color-${name}`, value, value));
+const ownColours = sassValues('own').map(([name, value]) => toColour(`color.$${name}`, value, value));
 const ownTables: ColourTable[] = [{ title: 'Our own', colours: ownColours }];
 
 export const OwnColours: StoryObj = { render: (_args, { globals }) => show(ownTables, globals) };

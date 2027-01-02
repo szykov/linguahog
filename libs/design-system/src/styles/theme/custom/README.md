@@ -24,4 +24,4 @@ Our own classes for plain HTML, where Material has no component, and how icons s
 
 - A change to a Material component, also when it needs a class: `material/components/`.
 - Anything with a template or behaviour is a component: `libs/ui` if more than one project uses it, otherwise the project that does.
-- Helper classes for margins or layout: nowhere. Write that in the styles of the component, with `lh.$spacing-16`.
+- Helper classes for margins or layout: nowhere. Write that in the styles of the component, with `spacing.$size-16`.

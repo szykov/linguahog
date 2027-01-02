@@ -4,15 +4,15 @@ All Sass of the design system: our values, and the Angular Material theme built 
 
 | Folder        | What goes there                                           | Example                                  |
 | ------------- | --------------------------------------------------------- | ---------------------------------------- |
-| `primitives/` | Raw values, named after what they are                     | `$spacing-16`, the tones of the palette  |
+| `primitives/` | Raw values, named after what they are                     | `$size-16`, the tones of the palette     |
 | `variables/`  | Values with a meaning, named after what they are for      | The colour role `primary`, `$shadow-low` |
 | `core/`       | What a page needs before any component                    | The Literata font, a reset               |
-| `theme/`      | The Material theme, component changes and our own classes | `brand-theme`, `lh-text--body-large`     |
+| `theme/`      | The Material theme, component changes and our own classes | `theme.brand`, `lh-text--body-large`     |
 
 ## Who imports what
 
 ```
-primitives  →  variables  →  theme/material, theme/custom  →  theme/_index.scss  →  _index.scss
+primitives  →  variables  →  theme/material, theme/custom  →  theme/_index.scss
                              core  ───────────────────────────↗
 ```
 
@@ -25,28 +25,28 @@ An arrow means "is used by". Imports never go the other way, because Sass stops 
 | `core/`             | Nothing of ours                                                                                                  | Anything else here         |
 | `theme/material/`   | `primitives/`, `variables/`, `@angular/material`                                                                 | `core/`, `theme/custom/`   |
 | `theme/custom/`     | `primitives/`, `variables/`                                                                                      | `core/`, `theme/material/` |
-| `theme/_index.scss` | `theme/material/`, `theme/custom/`, `theme/_variables-check.scss`, `variables/`, `core/fonts/` for `brand-theme` |                            |
-| `_index.scss`       | Forwards what other projects may use                                                                             |                            |
+| `theme/_index.scss` | `theme/material/`, `theme/custom/`, `theme/_variables-check.scss`, `variables/`, `core/fonts/` for `theme.brand` |                            |
 
-- **Import the file you need** with a relative path, such as `@use '../../../primitives/corner';`. Inside `styles/`, never import `_index.scss`: that makes a circle.
+- **Import the file you need** with a relative path, such as `@use '../../../primitives/corner';`. Inside `styles/`, never import `theme/_index.scss`: that makes a circle.
 - **Files in one folder don't import each other,** except an `_index.scss`, which collects them, and `_theme.scss`, which puts the files beside it together. In `variables/`, `_color.scss` also imports `_state.scss`, and `_focus.scss` imports `_color.scss`.
 - **Colours in component files come from `variables/_color.scss`,** such as `color.$primary` or `color.$disabled-text`. Never from `theme/material/_colors.scss`: a fixed value doesn't follow later changes to the theme.
-- **Stories import `styles/`,** never the other way round. Other projects import only the package, `@linguahog/design-system/styles`.
+- **Stories import `styles/`,** never the other way round. Other projects import only what `package.json` exports.
 
 ## Using it from another project
 
-`_index.scss` is the only file other projects import. It forwards what they may use:
+Import each file by name. The two themes are in `theme`, the only one that loads Angular Material:
 
 ```scss
-@use '@linguahog/design-system/styles' as lh;
+@use '@linguahog/design-system/color';
+@use '@linguahog/design-system/spacing';
 
 .panel {
-    padding: lh.$spacing-16;
-    color: lh.$color-on-surface;
+    padding: spacing.$size-16;
+    color: color.$on-surface;
 }
 ```
 
-When you add a file that others need, forward it there. Don't forward what only the theme uses, such as the raw colours, the palette, the values of the colour roles and the fonts. Our own stories import those files directly.
+When another project needs one more file, add it to `exports` in `package.json`. Don't export what only the theme uses, such as the raw colours, the palette, the values of the colour roles and the fonts. Our own stories import those files directly.
 
 ## No CSS outside a mixin
 
